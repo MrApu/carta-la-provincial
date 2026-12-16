@@ -76,10 +76,10 @@
       this.currentLang = 'es';
       this.activeFilter = 'all';
       this.searchQuery = '';
-      this.favSectionOpen = true;
-      this.recommendedOpen = true;
+      this.favSectionOpen = false;
+      this.recommendedOpen = false;
       this.openSections = {};
-      this.data.MENU.sections.forEach((_, idx) => { this.openSections[idx] = true; });
+      this.data.MENU.sections.forEach((_, idx) => { this.openSections[idx] = false; });
 
       const rawFavs = readStore(global.localStorage, STORAGE_KEYS.FAVS, []);
       this.favorites = Array.isArray(rawFavs) ? rawFavs.filter(k => typeof k === 'string') : [];

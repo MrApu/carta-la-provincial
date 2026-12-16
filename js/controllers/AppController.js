@@ -296,7 +296,10 @@
         case 'toggle-fav-sec': {
           m.toggleFavSection();
           const favEl = document.getElementById('favs-section');
-          if (favEl) favEl.classList.toggle('open', m.favSectionOpen);
+          if (favEl) {
+            favEl.classList.toggle('open', m.favSectionOpen);
+            if (m.favSectionOpen) v.updateSectionCards(favEl, m, this.handleOpenDetail.bind(this));
+          }
           break;
         }
         case 'clear-favs':
