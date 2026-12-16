@@ -6,26 +6,11 @@
     CART: 'la-provincial-cart',
     OVERRIDES: 'la_provincial_menu_overrides_v1',
     CUSTOM_DISHES: 'la_provincial_custom_dishes_v1',
-    QR_CONFIG: 'la_provincial_qr_config_v1',
     STORE_CONFIG: 'la_provincial_store_config_v1',
     ADMIN_AUTH: 'la_provincial_admin_auth_v1',
     ADMIN_PIN_LEGACY: 'la_provincial_admin_pin_v1',
     ADMIN_SESSION: 'la_provincial_admin_session_v1'
   };
-
-  function getLocalYMD(dateObj) {
-    const d = dateObj || new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
-  }
-
-  function addDaysYMD(days) {
-    const d = new Date();
-    d.setDate(d.getDate() + days);
-    return getLocalYMD(d);
-  }
 
   function safeJsonParse(raw, fallback) {
     if (!raw) return fallback;
@@ -53,21 +38,6 @@
     const num = Number(clean);
     if (!Number.isFinite(num) || num < 1 || num > 99) return '';
     return String(num).padStart(2, '0');
-  }
-
-  function appendQueryParam(baseUrl, key, val) {
-    const cleanBase = String(baseUrl || '').split('#')[0];
-    const sep = cleanBase.includes('?') ? '&' : '?';
-    try {
-      const u = new URL(cleanBase);
-      if (val === '' || val == null) u.searchParams.delete(key);
-      else u.searchParams.set(key, String(val));
-      return u.toString();
-    } catch (e) {
-      const stripped = cleanBase.replace(new RegExp(`([?&])${key}=[^&]*`, 'g'), '$1').replace(/[?&]$/, '');
-      if (val === '' || val == null) return stripped;
-      return `${stripped}${stripped.includes('?') ? '&' : '?'}${encodeURIComponent(key)}=${encodeURIComponent(val)}`;
-    }
   }
 
   class MenuModel {
@@ -102,21 +72,8 @@
 
       this.storeConfig = Object.assign({
         minOrderAmount: 20,
-        whatsappPhone: data.WHATSAPP_PHONE || '51960400760',
-        tableCount: 20
+        whatsappPhone: data.WHATSAPP_PHONE || '51960400760'
       }, readStore(global.localStorage, STORAGE_KEYS.STORE_CONFIG, {}));
-
-      const defaultQrUrl = (global.location && global.location.protocol && global.location.protocol.startsWith('http'))
-        ? global.location.href.split('#')[0].split('?')[0]
-        : 'https://laprovincial.pe/carta';
-
-      this.qrConfig = Object.assign({
-        url: defaultQrUrl,
-        permanent: true,
-        expiresAt: addDaysYMD(365),
-        customQrImg: '',
-        color: '#A80F0F'
-      }, readStore(global.localStorage, STORAGE_KEYS.QR_CONFIG, {}));
 
       const savedAuth = readStore(global.localStorage, STORAGE_KEYS.ADMIN_AUTH, null);
       const legacyPin = readStore(global.localStorage, STORAGE_KEYS.ADMIN_PIN_LEGACY, null);
@@ -141,10 +98,9 @@
       this.detailSelection = null;
       this.customizeSelection = null;
 
-      this.adminTab = 'dishes'; // 'dishes' | 'qr' | 'config'
+      this.adminTab = 'dishes'; // 'dishes' | 'config'
       this.adminSectionFilter = 'all';
       this.adminSearch = '';
-      this.adminSelectedTable = 'general';
       this.adminEditingKey = null; // null | 'new' | dishKey ('1-2' or 'c-...')
       this.adminEditLang = 'es';
     }
@@ -228,11 +184,6 @@
     getMinOrderAmount() {
       const n = Number(this.storeConfig.minOrderAmount);
       return Number.isFinite(n) && n >= 0 ? n : 0;
-    }
-
-    getTableCount() {
-      const n = Number(this.storeConfig.tableCount);
-      return (Number.isFinite(n) && n >= 1 && n <= 99) ? Math.round(n) : 20;
     }
 
     updateStoreConfig(patch) {
@@ -468,46 +419,6 @@
       return writeStore(global.localStorage, STORAGE_KEYS.OVERRIDES, this.overrides);
     }
 
-    /* ═══ QR CONFIG, PER-TABLE URLS & EXPIRATION ═══ */
-    isQrExpired() {
-      if (this.qrConfig.permanent) return false;
-      if (!this.qrConfig.expiresAt) return true;
-      return this.qrConfig.expiresAt < getLocalYMD();
-    }
-
-    updateQrConfig(patch) {
-      this.qrConfig = Object.assign({}, this.qrConfig, patch);
-      return writeStore(global.localStorage, STORAGE_KEYS.QR_CONFIG, this.qrConfig);
-    }
-
-    renewQr(option) {
-      if (option === 'permanent') {
-        return this.updateQrConfig({ permanent: true });
-      }
-      const days = Number(option) || 365;
-      return this.updateQrConfig({ permanent: false, expiresAt: addDaysYMD(days) });
-    }
-
-    simulateExpiredQr() {
-      return this.updateQrConfig({ permanent: false, expiresAt: addDaysYMD(-1) });
-    }
-
-    getTableUrl(tableKey) {
-      const base = (this.qrConfig.url || 'https://laprovincial.pe/carta').trim();
-      const t = (tableKey && tableKey !== 'general') ? normalizeTableNum(tableKey) : '';
-      return t ? appendQueryParam(base, 'mesa', t) : appendQueryParam(base, 'mesa', '');
-    }
-
-    getQrImageSrc(tableKey) {
-      const key = tableKey || (this.detectedTable || 'general');
-      if (key === 'general' && (this.qrConfig.customQrImg || '').trim()) {
-        return this.qrConfig.customQrImg.trim();
-      }
-      const targetUrl = this.getTableUrl(key);
-      const hexColor = (this.qrConfig.color || '#A80F0F').replace('#', '');
-      return `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(targetUrl)}&color=${hexColor}&bgcolor=FFFFFF`;
-    }
-
     /* ═══ ADMIN AUTH & BACKEND-READY PAYLOAD (PHP/MySQL READY) ═══ */
     verifyAdminCredentials(username, password) {
       const cleanUser = String(username || '').trim().toLowerCase();
@@ -546,7 +457,6 @@
         version: 2,
         exportedAt: new Date().toISOString(),
         storeConfig: this.storeConfig,
-        qrConfig: this.qrConfig,
         overrides: this.overrides,
         customDishes: this.customDishes,
         effectiveMenu: {
@@ -564,9 +474,6 @@
       if (!payload || typeof payload !== 'object') return false;
       if (payload.storeConfig && typeof payload.storeConfig === 'object') {
         this.updateStoreConfig(payload.storeConfig);
-      }
-      if (payload.qrConfig && typeof payload.qrConfig === 'object') {
-        this.updateQrConfig(payload.qrConfig);
       }
       if (payload.overrides && typeof payload.overrides.dishes === 'object') {
         this.overrides = payload.overrides;

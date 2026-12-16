@@ -55,7 +55,6 @@
       setTxt('footer-maps-btn', u.footerMaps);
       setTxt('footer-call-btn', u.footerCall);
       setTxt('footer-wa-btn', u.footerWA);
-      setTxt('scan-txt', u.scanTxt);
       setTxt('upsell-title', u.upsellTitle);
 
       const tblPill = document.getElementById('table-indicator-pill');
@@ -68,11 +67,6 @@
         }
       }
 
-      const qrRenewBtn = document.getElementById('qr-expired-renew-btn');
-      if (qrRenewBtn) {
-        qrRenewBtn.style.display = model.isAdmin ? 'inline-block' : 'none';
-      }
-
       const waTel = model.getWhatsAppPhone();
       const footerWa = document.getElementById('footer-wa-btn');
       if (footerWa) footerWa.href = `https://wa.me/${waTel}`;
@@ -83,29 +77,6 @@
       if (refInput) refInput.placeholder = u.refPlaceholders[model.orderMeta.mode] || u.refPlaceholders.mesa;
       const noteInput = document.getElementById('cart-note-input');
       if (noteInput) noteInput.placeholder = u.notePlaceholder;
-    }
-
-    renderQrSection(model) {
-      const qrImg = document.getElementById('footer-qr-img');
-      const statusEl = document.getElementById('footer-qr-status');
-      const urlEl = document.getElementById('footer-qr-url');
-      const banner = document.getElementById('qr-expired-banner');
-      const expired = model.isQrExpired();
-      const activeTableKey = model.detectedTable || 'general';
-
-      if (qrImg) qrImg.src = model.getQrImageSrc(activeTableKey);
-      if (urlEl) urlEl.textContent = model.getTableUrl(activeTableKey);
-      if (statusEl) {
-        statusEl.className = `qr-status-pill ${expired ? 'expired' : 'valid'}`;
-        if (expired) {
-          statusEl.textContent = `⚠️ QR caducado (${model.qrConfig.expiresAt || 'sin fecha'})`;
-        } else if (model.qrConfig.permanent) {
-          statusEl.textContent = model.detectedTable ? `✅ QR Mesa ${model.detectedTable} · Vigente` : '✅ QR permanente · Vigente';
-        } else {
-          statusEl.textContent = `✅ QR vigente hasta ${model.qrConfig.expiresAt}`;
-        }
-      }
-      if (banner) banner.classList.toggle('show', expired);
     }
 
     renderToolbar(model) {

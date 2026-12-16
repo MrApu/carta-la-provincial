@@ -49,12 +49,10 @@
         </div>
         <div class="admin-tabs">
           <button type="button" class="admin-tab-btn ${model.adminTab === 'dishes' ? 'active' : ''}" data-action="admin-tab" data-tab="dishes">🍽️ Platos (CMS)</button>
-          <button type="button" class="admin-tab-btn ${model.adminTab === 'qr' ? 'active' : ''}" data-action="admin-tab" data-tab="qr">📱 Mesas y QR</button>
           <button type="button" class="admin-tab-btn ${model.adminTab === 'config' ? 'active' : ''}" data-action="admin-tab" data-tab="config">⚙️ Configuración</button>
         </div>
         <div class="admin-feedback" id="admin-feedback">${esc(feedbackMsg || '')}</div>
         ${model.adminTab === 'dishes' ? this.renderDishesTab(model) : ''}
-        ${model.adminTab === 'qr' ? this.renderQrTab(model) : ''}
         ${model.adminTab === 'config' ? this.renderConfigTab(model) : ''}
       `;
     }
@@ -311,85 +309,6 @@
       `;
     }
 
-    renderQrTab(model) {
-      const expired = model.isQrExpired();
-      const selTable = model.adminSelectedTable || 'general';
-      const qrSrc = model.getQrImageSrc(selTable);
-      const targetUrl = model.getTableUrl(selTable);
-      const count = model.getTableCount();
-
-      const tableOptions = [`<option value="general" ${selTable === 'general' ? 'selected' : ''}>🌐 QR General (Sin mesa fija)</option>`];
-      for (let i = 1; i <= count; i++) {
-        const pad = String(i).padStart(2, '0');
-        tableOptions.push(`<option value="${pad}" ${selTable === pad ? 'selected' : ''}>🪑 Mesa ${pad} (?mesa=${pad})</option>`);
-      }
-
-      return `
-        <div class="admin-qr-panel">
-          <div class="admin-qr-box">
-            <img id="admin-qr-preview" src="${esc(qrSrc)}" alt="QR de la carta"/>
-            <div style="margin-top:.55rem;color:#111;font-family:'Cinzel',serif;font-weight:700;font-size:.86rem;">
-              ${selTable === 'general' ? 'CARTA GENERAL' : `MESA ${esc(selTable)}`}
-            </div>
-            <div style="margin-top:.35rem;">
-              <span class="qr-status-pill ${expired ? 'expired' : 'valid'}" style="margin-top:0;">
-                ${expired ? '⚠️ Caducado' : (model.qrConfig.permanent ? '✅ Permanente' : `✅ Vence ${esc(model.qrConfig.expiresAt)}`)}
-              </span>
-            </div>
-            <div style="margin-top:.65rem;display:flex;flex-direction:column;gap:.4rem;">
-              <a class="admin-btn-sm primary" style="display:block;text-decoration:none;text-align:center;" href="${esc(qrSrc)}" target="_blank" rel="noopener" download="laprovincial-qr-${esc(selTable)}.png">⬇️ Abrir / Descargar QR</a>
-              ${selTable !== 'general' ? `<button type="button" class="admin-btn-sm success" data-action="admin-test-table" data-table="${esc(selTable)}">🧪 Probar vista Mesa ${esc(selTable)}</button>` : ''}
-            </div>
-          </div>
-
-          <div class="admin-qr-form">
-            <div class="res-field">
-              <label for="admin-qr-table-sel">Seleccionar QR por Mesa (1 – ${count})</label>
-              <select id="admin-qr-table-sel" class="admin-select" style="width:100%;">${tableOptions.join('')}</select>
-              <div style="font-size:.72rem;color:#999;margin-top:4px;word-break:break-all;">Enlace codificado: <code>${esc(targetUrl)}</code></div>
-            </div>
-
-            <div class="res-field">
-              <label for="admin-qr-url">URL base del dominio</label>
-              <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
-                <input type="url" id="admin-qr-url" class="admin-input" style="flex:1;min-width:190px;" value="${esc(model.qrConfig.url)}" placeholder="https://laprovincial.pe/carta"/>
-                <button type="button" class="admin-btn-sm" data-action="admin-use-current-url">📍 Usar URL actual</button>
-              </div>
-            </div>
-
-            <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
-              <label style="display:inline-flex;align-items:center;gap:6px;font-size:.84rem;color:#eee;cursor:pointer;">
-                <input type="checkbox" id="admin-qr-permanent" ${model.qrConfig.permanent ? 'checked' : ''}/>
-                ♾️ QR Permanente (No caduca nunca)
-              </label>
-              <div class="res-field" style="flex:1;min-width:150px;">
-                <label for="admin-qr-expires">Fecha de caducidad</label>
-                <input type="date" id="admin-qr-expires" class="admin-input" value="${esc(model.qrConfig.expiresAt || '')}" ${model.qrConfig.permanent ? 'disabled' : ''}/>
-              </div>
-            </div>
-
-            <div style="display:flex;gap:.45rem;flex-wrap:wrap;">
-              <button type="button" class="admin-btn-sm primary" data-action="admin-save-qr">💾 Guardar QR</button>
-              <button type="button" class="admin-btn-sm success" data-action="admin-renew-qr" data-days="permanent">♾️ Renovar permanente</button>
-              <button type="button" class="admin-btn-sm" data-action="admin-renew-qr" data-days="30">🔄 +30 días</button>
-              <button type="button" class="admin-btn-sm" data-action="admin-expire-qr">⚠️ Probar caducado</button>
-            </div>
-
-            <div class="res-field">
-              <label for="admin-qr-custom">Imagen QR general personalizada (opcional)</label>
-              <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;">
-                <input type="text" id="admin-qr-custom" class="admin-input" style="flex:1;min-width:180px;" value="${esc(model.qrConfig.customQrImg || '')}" placeholder="Dejar vacío para generar QR automático"/>
-                <label class="admin-upload-lbl">
-                  📁 Subir QR
-                  <input type="file" accept="image/*" style="display:none;" data-action="admin-upload-qr-img"/>
-                </label>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
     renderConfigTab(model) {
       return `
         <div class="admin-config-grid">
@@ -402,10 +321,6 @@
             <div class="res-field">
               <label for="admin-wa-phone">WhatsApp de recepción de pedidos (con código país)</label>
               <input type="text" id="admin-wa-phone" class="admin-input" value="${esc(model.getWhatsAppPhone())}" placeholder="51960400760"/>
-            </div>
-            <div class="res-field">
-              <label for="admin-table-count">Cantidad de mesas con QR</label>
-              <input type="number" min="1" max="99" id="admin-table-count" class="admin-input" value="${esc(model.getTableCount())}"/>
             </div>
             <button type="button" class="admin-btn-sm primary" data-action="admin-save-store-config">💾 Guardar configuración</button>
           </div>
@@ -432,7 +347,7 @@
               </label>
             </div>
             <div class="admin-note-banner">
-              La exportación incluye platos modificados, nuevos platos creados, reglas de pedido mínimo y configuración de QRs por mesa.
+              La exportación incluye platos modificados, nuevos platos creados y reglas de pedido mínimo.
             </div>
           </div>
         </div>

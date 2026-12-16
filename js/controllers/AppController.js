@@ -53,7 +53,7 @@
     init() {
       this.bindEvents();
       this.menuView.initLangDropdown(this.model);
-      this.refreshMenuAndQr();
+      this.refreshMenu();
 
       // Secret route boot (?admin=1 / #admin / #gestion)
       if (this.model.openAdminOnBoot) {
@@ -61,10 +61,9 @@
       }
     }
 
-    refreshMenuAndQr() {
+    refreshMenu() {
       this.menuView.updateStaticUI(this.model);
       this.menuView.renderToolbar(this.model);
-      this.menuView.renderQrSection(this.model);
       this.menuView.renderMenu(this.model, this.handleOpenDetail.bind(this));
       this.menuView.renderCart(this.model);
     }
@@ -191,7 +190,7 @@
         }
         m.adminEditingKey = null;
         m.adminDraft = null;
-        this.refreshMenuAndQr();
+        this.refreshMenu();
         this.adminView.render(m, `✓ Nuevo plato creado: ${d.name.es}`);
         return true;
       }
@@ -224,7 +223,7 @@
 
       m.adminEditingKey = null;
       m.adminDraft = null;
-      this.refreshMenuAndQr();
+      this.refreshMenu();
       this.adminView.render(m, `✓ Plato actualizado: ${d.name.es}`);
       return true;
     }
@@ -240,7 +239,7 @@
           v.initLangDropdown(m);
           const dd = document.getElementById('lang-menu-dropdown');
           if (dd) dd.classList.remove('show');
-          this.refreshMenuAndQr();
+          this.refreshMenu();
           if (document.getElementById('promos-modal').classList.contains('open')) v.openPromosModal(m);
           if (document.getElementById('reserve-modal').classList.contains('open')) v.openReserveModal(m);
           if (document.getElementById('detail-modal').classList.contains('open') && m.detailSelection) {
@@ -554,7 +553,7 @@
           const errEl = document.getElementById('admin-login-err');
           if (m.verifyAdminCredentials(uInp ? uInp.value : '', pInp ? pInp.value : '')) {
             av.render(m, '✓ Sesión de Administrador iniciada');
-            this.refreshMenuAndQr();
+            this.refreshMenu();
           } else if (errEl) {
             errEl.textContent = '❌ Usuario o contraseña incorrectos.';
           }
@@ -563,7 +562,7 @@
         case 'admin-logout':
           m.logoutAdmin();
           av.closeModal();
-          this.refreshMenuAndQr();
+          this.refreshMenu();
           break;
 
         case 'admin-tab':
@@ -607,7 +606,7 @@
           if (m.deleteCustomDish(key)) {
             m.adminEditingKey = null;
             m.adminDraft = null;
-            this.refreshMenuAndQr();
+            this.refreshMenu();
             av.render(m, '🗑️ Plato personalizado eliminado');
           }
           break;
@@ -617,7 +616,7 @@
           m.resetDishOverride(key);
           m.adminEditingKey = null;
           m.adminDraft = null;
-          this.refreshMenuAndQr();
+          this.refreshMenu();
           av.render(m, '↺ Plato restaurado a valores originales');
           break;
         }
@@ -625,71 +624,25 @@
           m.resetAllOverrides();
           m.adminEditingKey = null;
           m.adminDraft = null;
-          this.refreshMenuAndQr();
+          this.refreshMenu();
           av.render(m, '↺ Platos base restaurados');
           break;
 
-        case 'admin-test-table': {
-          const tbl = target.dataset.table;
-          m.setDetectedTable(tbl);
-          this.refreshMenuAndQr();
-          av.closeModal();
-          v.showToast(`🪑 Modo Mesa ${tbl} activado`);
-          break;
-        }
         case 'admin-clear-table':
           m.setDetectedTable('');
-          this.refreshMenuAndQr();
+          this.refreshMenu();
           av.render(m, '✓ Vista de mesa específica desactivada');
-          break;
-
-        case 'admin-use-current-url': {
-          const inp = document.getElementById('admin-qr-url');
-          if (inp && global.location && global.location.href) {
-            inp.value = global.location.href.split('#')[0].split('?')[0];
-          }
-          break;
-        }
-        case 'admin-save-qr': {
-          const url = (document.getElementById('admin-qr-url').value || '').trim();
-          const perm = !!document.getElementById('admin-qr-permanent').checked;
-          const exp = document.getElementById('admin-qr-expires').value || '';
-          const customQr = (document.getElementById('admin-qr-custom').value || '').trim();
-          m.updateQrConfig({
-            url: url || m.qrConfig.url,
-            permanent: perm,
-            expiresAt: exp,
-            customQrImg: customQr
-          });
-          v.renderQrSection(m);
-          av.render(m, '✓ Configuración de QR guardada');
-          break;
-        }
-        case 'admin-renew-qr': {
-          const days = target.dataset.days === 'permanent' ? 'permanent' : Number(target.dataset.days);
-          m.renewQr(days);
-          v.renderQrSection(m);
-          av.render(m, days === 'permanent' ? '✓ QR renovado como permanente' : `✓ QR renovado por ${days} días`);
-          break;
-        }
-        case 'admin-expire-qr':
-          m.simulateExpiredQr();
-          v.renderQrSection(m);
-          av.render(m, '⚠️ Estado simulado: QR caducado', true);
           break;
 
         case 'admin-save-store-config': {
           const rawMin = Number(document.getElementById('admin-min-order').value);
           const minOrder = Number.isFinite(rawMin) ? Math.max(0, rawMin) : m.getMinOrderAmount();
           const waPhone = (document.getElementById('admin-wa-phone').value || '').replace(/[^0-9]/g, '');
-          const rawTables = Number(document.getElementById('admin-table-count').value);
-          const tableCount = Number.isFinite(rawTables) ? Math.min(99, Math.max(1, Math.round(rawTables))) : m.getTableCount();
           m.updateStoreConfig({
             minOrderAmount: minOrder,
-            whatsappPhone: waPhone || m.data.WHATSAPP_PHONE,
-            tableCount
+            whatsappPhone: waPhone || m.data.WHATSAPP_PHONE
           });
-          this.refreshMenuAndQr();
+          this.refreshMenu();
           av.render(m, `✓ Configuración guardada (Pedido mínimo: S/ ${minOrder.toFixed(2)})`);
           break;
         }
@@ -733,9 +686,6 @@
       if (langBtn) langBtn.addEventListener('click', () => {
         document.getElementById('lang-menu-dropdown').classList.toggle('show');
       });
-
-      const qrRenewBtn = document.getElementById('qr-expired-renew-btn');
-      if (qrRenewBtn) qrRenewBtn.addEventListener('click', () => this.openAdminLoginOrPanel('qr'));
 
       // Hidden Trigger 1: triple-click footer title
       const footerTrigger = document.getElementById('footer-brand-trigger');
@@ -876,30 +826,10 @@
             av.render(m);
             return;
           }
-          if (t.id === 'admin-qr-table-sel') {
-            const urlEl = document.getElementById('admin-qr-url');
-            const permEl = document.getElementById('admin-qr-permanent');
-            const expEl = document.getElementById('admin-qr-expires');
-            const customEl = document.getElementById('admin-qr-custom');
-            m.updateQrConfig({
-              url: (urlEl && urlEl.value.trim()) ? urlEl.value.trim() : m.qrConfig.url,
-              permanent: permEl ? !!permEl.checked : m.qrConfig.permanent,
-              expiresAt: expEl ? expEl.value : m.qrConfig.expiresAt,
-              customQrImg: customEl ? customEl.value.trim() : m.qrConfig.customQrImg
-            });
-            m.adminSelectedTable = t.value;
-            av.render(m);
-            return;
-          }
-          if (t.id === 'admin-qr-permanent') {
-            const expInp = document.getElementById('admin-qr-expires');
-            if (expInp) expInp.disabled = !!t.checked;
-            return;
-          }
           if (t.dataset && t.dataset.action === 'admin-quick-status') {
             const key = t.dataset.key;
             m.updateDishOverride(key, { status: t.value });
-            this.refreshMenuAndQr();
+            this.refreshMenu();
             const item = m.getEffectiveDishByKey(key);
             av.render(m, `✓ Estado actualizado (${t.value}): ${item ? item.name.es : ''}`);
             return;
@@ -914,22 +844,13 @@
             });
             return;
           }
-          if (t.dataset && t.dataset.action === 'admin-upload-qr-img' && t.files && t.files[0]) {
-            compressImageToWebP(t.files[0], 500, 0.9, (res) => {
-              if (!res || !res.dataUrl) return;
-              m.updateQrConfig({ customQrImg: res.dataUrl });
-              v.renderQrSection(m);
-              av.render(m, '✓ Imagen QR personalizada guardada');
-            });
-            return;
-          }
           if (t.dataset && t.dataset.action === 'admin-import-json' && t.files && t.files[0]) {
             const reader = new FileReader();
             reader.onload = (ev) => {
               try {
                 const parsed = JSON.parse(ev.target.result);
                 const validSchema = parsed && typeof parsed === 'object' &&
-                  (parsed.overrides || parsed.qrConfig || parsed.storeConfig || parsed.customDishes);
+                  (parsed.overrides || parsed.storeConfig || parsed.customDishes);
                 if (!validSchema) {
                   av.showFeedback('❌ El archivo JSON no corresponde a un respaldo válido.', true);
                   return;
@@ -937,7 +858,7 @@
                 if (m.importBackendPayload(parsed)) {
                   m.adminEditingKey = null;
                   m.adminDraft = null;
-                  this.refreshMenuAndQr();
+                  this.refreshMenu();
                   av.render(m, '✓ Respaldo JSON importado correctamente');
                 }
               } catch (err) {

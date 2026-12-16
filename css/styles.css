@@ -595,34 +595,6 @@
     .footer-btn-maps { background:#2563eb; color:#fff; }
     .footer-btn-tel { background:#2b2b2b; color:#fff; border:1px solid #444; }
     .footer-btn-wa { background:#25D366; color:#fff; }
-    .qr-wrap { margin-top:.6rem; display:inline-block; background:#fff; border-radius:14px; padding:12px; box-shadow:0 4px 20px rgba(0,0,0,0.5); }
-    .qr-wrap img { width:120px; height:120px; display:block; }
-    .qr-label { font-size:.66rem; letter-spacing:2.5px; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-top:.6rem; }
-
-    /* ═══ QR EXPIRED BANNER & STATUS ═══ */
-    .qr-expired-banner {
-      background:linear-gradient(90deg, #3b0d0d, #6b1414, #3b0d0d);
-      border-bottom:2px solid #f59e0b;
-      color:#fff; padding:.75rem 1.2rem;
-      display:none; justify-content:center; align-items:center; gap:.9rem; flex-wrap:wrap;
-      font-size:.86rem; text-align:center; z-index:250; position:relative;
-    }
-    .qr-expired-banner.show { display:flex; }
-    .qr-renew-pill {
-      background:#f59e0b; color:#111; border:none; border-radius:20px;
-      padding:.35rem .95rem; font-family:'Lato',sans-serif; font-size:.78rem; font-weight:700;
-      cursor:pointer; transition:transform .15s;
-    }
-    .qr-renew-pill:hover { transform:scale(1.04); }
-
-    .qr-status-pill {
-      display:inline-flex; align-items:center; gap:6px; margin-top:.75rem;
-      padding:4px 12px; border-radius:999px; font-size:.74rem; font-weight:700;
-      border:1px solid #333; background:#191919; color:#bbb;
-    }
-    .qr-status-pill.valid { border-color:rgba(34,197,94,0.45); color:#4ade80; background:rgba(34,197,94,0.1); }
-    .qr-status-pill.expired { border-color:rgba(245,158,11,0.65); color:#fbbf24; background:rgba(245,158,11,0.14); }
-    .qr-url-caption { font-size:.72rem; color:rgba(255,255,255,0.42); margin-top:.35rem; word-break:break-all; max-width:340px; margin-inline:auto; }
 
     /* ═══ ADMIN ROLE UI & DASHBOARD ═══ */
     .admin-top-btn {
@@ -701,15 +673,10 @@
       border-radius:10px; font-size:.76rem; font-weight:700; cursor:pointer; display:inline-block;
     }
     .admin-upload-lbl:hover { border-color:var(--rojo); color:#fff; }
-    .admin-qr-panel { display:grid; grid-template-columns:220px 1fr; gap:1.3rem; align-items:start; }
-    .admin-qr-box { background:#fff; padding:12px; border-radius:16px; text-align:center; }
-    .admin-qr-box img { width:180px; height:180px; display:block; margin:0 auto; }
-    .admin-qr-form { display:flex; flex-direction:column; gap:.8rem; }
     .admin-feedback { font-size:.82rem; color:#4ade80; font-weight:700; min-height:1.1rem; }
     .admin-login-box { max-width:380px; margin:0 auto; display:flex; flex-direction:column; gap:.85rem; }
     .admin-login-err { color:#f87171; font-size:.8rem; font-weight:700; min-height:1rem; }
     @media (max-width:680px) {
-      .admin-qr-panel { grid-template-columns:1fr; }
       .admin-dish-fields { justify-content:flex-start; }
     }
 
