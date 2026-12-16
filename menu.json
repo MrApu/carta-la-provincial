@@ -1,0 +1,78 @@
+{
+  "sections": [
+    {
+      "title": {
+        "es": "Entradas",
+        "en": "Starters",
+        "fr": "Entrées"
+      },
+      "items": [
+        {
+          "name": {
+            "es": "Alitas de Pollo BBQ",
+            "en": "BBQ Chicken Wings",
+            "fr": "Ailes de Poulet BBQ"
+          },
+          "description": {
+            "es": "Alitas marinadas en salsa barbacoa ahumada.",
+            "en": "Wings marinated in smoky barbecue sauce.",
+            "fr": "Ailes marinées dans une sauce barbecue fumée."
+          },
+          "price": 8.5,
+          "image": "assets/placeholder-3d.jpg"
+        },
+        {
+          "name": {
+            "es": "Empanadas de Carne",
+            "en": "Beef Empanadas",
+            "fr": "Empanadas au Boeuf"
+          },
+          "description": {
+            "es": "Empanadas rellenas de carne sazonada.",
+            "en": "Spiced beef‑filled pastries.",
+            "fr": "Pâtisseries farcies de boeuf épicé."
+          },
+          "price": 6.0,
+          "image": "assets/placeholder-3d.jpg"
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Platos Principales",
+        "en": "Main Courses",
+        "fr": "Plats Principaux"
+      },
+      "items": [
+        {
+          "name": {
+            "es": "Parrilla Mixta",
+            "en": "Mixed Grill",
+            "fr": "Grill Mixte"
+          },
+          "description": {
+            "es": "Selección de carnes a la parrilla, chorizo, bistec y pollo.",
+            "en": "Assortment of grilled meats: chorizo, steak, chicken.",
+            "fr": "Assortiment de viandes grillées: chorizo, steak, poulet."
+          },
+          "price": 22.0,
+          "image": "assets/placeholder-3d.jpg"
+        },
+        {
+          "name": {
+            "es": "Costilla de Res ahumada",
+            "en": "Smoked Beef Ribs",
+            "fr": "Côtes de Boeuf Fumées"
+          },
+          "description": {
+            "es": "Costilla tierna ahumada por 4 horas.",
+            "en": "Tender ribs smoked for 4 hours.",
+            "fr": "Côtes tendres fumées pendant 4 heures."
+          },
+          "price": 25.5,
+          "image": "assets/placeholder-3d.jpg"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>La Provincial – Colors ★ Bars</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Cinzel:wght@700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+<div class="qr-expired-banner" id="qr-expired-banner" role="alert">
+  <span>⚠️ El código QR de esta carta figura como caducado. Puedes seguir viendo la carta con normalidad.</span>
+  <button type="button" class="qr-renew-pill" id="qr-expired-renew-btn" style="display:none;">🔑 Renovar QR</button>
+</div>
+
+<header class="hero-header">
+  <div class="hero-inner">
+    <div class="hero-brand">
+      <h1>La Provincial</h1>
+      <div class="ribbon"><p>colors <span>★</span> bars</p></div>
+      <p class="deco">— — ✦ — —</p>
+    </div>
+
+    <nav class="top-hero-nav" aria-label="Navegación principal">
+      <div class="top-hero-grid">
+        <div class="top-hero-col">
+          <h4 id="nav-order-title">HAZ TU PEDIDO EN LÍNEA</h4>
+          <div class="top-hero-links">
+            <a href="#app" class="top-hero-link" id="nav-carta-link">Carta</a>
+            <button type="button" class="top-hero-link" id="nav-promos-link">Promociones</button>
+          </div>
+        </div>
+        <div class="top-hero-col">
+          <h4 id="nav-visit-title">VISÍTANOS</h4>
+          <div class="top-hero-links">
+            <a href="#footer-section" class="top-hero-link" id="nav-location-link">Ubicación</a>
+            <button type="button" class="top-hero-link" id="nav-reserve-link">Solicitar reservación</button>
+          </div>
+        </div>
+        <div class="top-hero-col">
+          <h4 id="nav-contact-title">CONTÁCTANOS</h4>
+          <div class="top-hero-socials">
+            <a class="top-hero-social-link" id="nav-fb-link" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7v-7h-2v-3h2V9.5A3.5 3.5 0 0 1 15.5 6H18v3h-2a1 1 0 0 0-1 1v1h3l-.5 3H15v7h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg>
+            </a>
+            <a class="top-hero-social-link" id="nav-ig-link" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a class="top-hero-social-link" id="nav-tiktok-link" href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </a>
+            <a class="top-hero-social-link" id="nav-mail-link" href="mailto:contacto@laprovincial.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="top-bar">
+  <div class="brand-mini">LA PROVINCIAL</div>
+  <div class="menu-summary-info" id="top-summary-info">🔥 DONDE EL FUEGO SE CONVIERTE EN SABOR · LA PROVINCIAL</div>
+  <div class="top-bar-actions">
+    <span class="table-badge-pill" id="table-indicator-pill" style="display:none;"></span>
+    <div class="lang-dropdown-container">
+      <button type="button" class="lang-btn" id="lang-menu-btn">
+        <span id="current-lang-flag">🇵🇪</span>
+        <span id="current-lang-label">Español</span>
+        <span>▼</span>
+      </button>
+      <div class="lang-menu" id="lang-menu-dropdown"></div>
+    </div>
+  </div>
+</div>
+
+<div class="sections-quick-bar">
+  <span style="font-size:0.8rem; color:#888; letter-spacing:1px;" id="quick-bar-text">SELECCIONA O DESPLIEGA CADA SECCIÓN:</span>
+  <div class="quick-bar-tools">
+    <button type="button" class="sec-toggle-all-btn" id="open-all-btn">➕ Abrir todas</button>
+    <button type="button" class="sec-toggle-all-btn" id="close-all-btn">➖ Cerrar todas</button>
+  </div>
+</div>
+
+<div class="interactive-toolbar">
+  <div class="search-filter-row">
+    <div class="search-box-wrap">
+      <span class="search-icon">🔎</span>
+      <input type="text" id="menu-search-input" placeholder="Buscar corte, plato o ingrediente..."/>
+      <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Limpiar">✕</button>
+    </div>
+    <div class="filter-chips-row" id="filter-chips-row"></div>
+  </div>
+</div>
+
+<main id="app"></main>
+
+<footer id="footer-section">
+  <h3 id="footer-brand-trigger">La Provincial</h3>
+  <p id="footer-address">📍 Jr. Lambayeque esquina Jr. Tarapacá – Puno &nbsp;·&nbsp; 📞 +51 960 400 760</p>
+  <div class="footer-actions">
+    <a class="footer-btn footer-btn-maps" id="footer-maps-btn" href="https://maps.google.com/?q=Jr.+Lambayeque+esquina+Jr.+Tarapaca+Puno+Peru" target="_blank" rel="noopener">🗺️ Cómo llegar</a>
+    <a class="footer-btn footer-btn-tel" id="footer-call-btn" href="tel:+51960400760">📞 Llamar</a>
+    <a class="footer-btn footer-btn-wa" id="footer-wa-btn" href="https://wa.me/51960400760" target="_blank" rel="noopener">💬 WhatsApp</a>
+  </div>
+  <div class="qr-wrap">
+    <img id="footer-qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https://laprovincial.pe/carta&color=A80F0F&bgcolor=FFFFFF" alt="QR de la carta"/>
+  </div>
+  <div>
+    <span class="qr-status-pill valid" id="footer-qr-status">✅ QR permanente · Vigente</span>
+  </div>
+  <p class="qr-url-caption" id="footer-qr-url">https://laprovincial.pe/carta</p>
+  <p class="qr-label" id="scan-txt">Escanea para abrir la carta</p>
+</footer>
+
+<!-- ═══ SLIDING CART PANEL ═══ -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<aside class="cart-panel" id="cart-panel" aria-hidden="true">
+  <div class="cart-header">
+    <h3 id="cart-panel-title">🛒 Tu pedido</h3>
+    <button type="button" class="cart-close" id="cart-close-btn" aria-label="Close">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-container"></div>
+  <div class="cart-footer">
+    <div class="cart-order-opts" id="cart-order-opts" style="display:none;">
+      <div class="cart-table-detected-banner" id="cart-table-detected-banner" style="display:none;"></div>
+      <div class="cart-mode-pills" id="cart-mode-pills"></div>
+      <input type="text" class="cart-opt-input" id="cart-ref-input" placeholder="N° de mesa o tu nombre"/>
+      <input type="text" class="cart-opt-input" id="cart-note-input" placeholder="Notas (ej. sin cebolla, chimichurri aparte)"/>
+    </div>
+    <div class="cart-total">
+      <span class="cart-total-label" id="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cart-total-price">S/ 0.00</span>
+    </div>
+    <div class="cart-min-warn" id="cart-min-warn"></div>
+    <div class="cart-wa-preview" id="cart-wa-preview" style="display:none;"></div>
+    <button type="button" class="cart-wa-btn" id="cart-send-wa-btn" style="display:none;">💬 Enviar pedido por WhatsApp</button>
+    <button type="button" class="cart-clear-btn" id="cart-clear-btn" style="display:none;">🗑️ Vaciar pedido</button>
+  </div>
+</aside>
+
+<!-- ═══ UPSELL TOAST ("COMPLETA TU EXPERIENCIA") ═══ -->
+<div class="upsell-toast" id="upsell-toast">
+  <div class="upsell-head">
+    <div class="upsell-title" id="upsell-title">Ya tienes tu corte. ¿Quieres completar el plato?</div>
+    <button type="button" class="upsell-close" id="upsell-close-btn" aria-label="Cerrar">✕</button>
+  </div>
+  <div id="upsell-list"></div>
+</div>
+
+<!-- ═══ NOTIFICATION TOAST ═══ -->
+<div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+
+<!-- ═══ SCROLL TOP & FLOATING CART BUTTON ═══ -->
+<button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Subir">↑</button>
+<button type="button" class="float-cart" id="float-cart-btn">
+  <span id="float-cart-label">🛒 Tu pedido</span>
+  <span class="cart-count-badge" id="float-cart-badge">0</span>
+</button>
+
+<!-- ═══ DISH CUSTOMIZATION MODAL ═══ -->
+<div class="modal-overlay" id="customize-modal">
+  <div class="modal-box">
+    <button type="button" class="modal-close" data-modal-close aria-label="Close">✕</button>
+    <h2 id="customize-modal-title">🔥 Personaliza tu plato</h2>
+    <div id="customize-modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══ PHOTO DETAIL MODAL ═══ -->
+<div class="modal-overlay" id="detail-modal">
+  <div class="modal-box">
+    <button type="button" class="modal-close" data-modal-close aria-label="Close">✕</button>
+    <div id="detail-modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══ PROMOCIONES MODAL ═══ -->
+<div class="modal-overlay" id="promos-modal">
+  <div class="modal-box">
+    <button type="button" class="modal-close" data-modal-close aria-label="Close">✕</button>
+    <h2 id="promos-modal-title">🔥 Promociones &amp; Destacados</h2>
+    <div id="promos-modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══ RESERVACIONES MODAL ═══ -->
+<div class="modal-overlay" id="reserve-modal">
+  <div class="modal-box">
+    <button type="button" class="modal-close" data-modal-close aria-label="Close">✕</button>
+    <h2 id="reserve-modal-title">📅 Solicitar reservación</h2>
+    <div id="reserve-modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══ HIDDEN ADMIN ROLE MODAL ═══ -->
+<div class="modal-overlay" id="admin-modal">
+  <div class="modal-box admin-modal-box">
+    <button type="button" class="modal-close" data-modal-close aria-label="Close">✕</button>
+    <h2 id="admin-modal-title">🔐 Gestión Interna</h2>
+    <div id="admin-modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══ MVC SCRIPTS ═══ -->
+<script defer src="js/data/menuData.js"></script>
+<script defer src="js/models/MenuModel.js"></script>
+<script defer src="js/views/MenuView.js"></script>
+<script defer src="js/views/AdminView.js"></script>
+<script defer src="js/controllers/AppController.js"></script>
+</body>
+</html>
