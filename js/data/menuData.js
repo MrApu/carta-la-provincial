@@ -188,7 +188,7 @@ const MENU = {
           "badge": "✨ Especial",
           "weight": "160 gramos",
           "hasCooking": false,
-          "img": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&h=540&fit=crop&auto=format"
+          "img": "https://images.unsplash.com/photo-1558030006-450675393462?w=800&h=540&fit=crop&auto=format"
         },
         {
           "name": {
@@ -486,7 +486,7 @@ const MENU = {
           "badge": "",
           "weight": "500 gramos",
           "hasCooking": true,
-          "img": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&h=540&fit=crop&auto=format"
+          "img": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&h=540&fit=crop&auto=format"
         },
         {
           "name": {
@@ -505,7 +505,7 @@ const MENU = {
           "badge": "",
           "weight": "450 gramos",
           "hasCooking": true,
-          "img": "https://images.unsplash.com/photo-1540189549336-e6e99eb4b9c7?w=800&h=540&fit=crop&auto=format"
+          "img": "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&h=540&fit=crop&auto=format"
         },
         {
           "name": {
@@ -524,7 +524,7 @@ const MENU = {
           "badge": "",
           "weight": "400 gramos",
           "hasCooking": true,
-          "img": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&h=540&fit=crop&auto=format"
+          "img": "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=800&h=540&fit=crop&auto=format"
         },
         {
           "name": {
@@ -577,7 +577,7 @@ const MENU = {
           "badge": "🔥 Favorito",
           "weight": "500 gramos",
           "hasCooking": true,
-          "img": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&h=540&fit=crop&auto=format"
+          "img": "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&h=540&fit=crop&auto=format"
         },
         {
           "name": {
@@ -748,7 +748,7 @@ const MENU = {
           "badge": "",
           "weight": "400 gramos",
           "hasCooking": true,
-          "img": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&h=540&fit=crop&auto=format"
+          "img": "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=800&h=540&fit=crop&auto=format"
         },
         {
           "name": {
@@ -898,7 +898,7 @@ const MENU = {
           "badge": "✨ Especial Andino",
           "weight": "400 gramos",
           "hasCooking": true,
-          "img": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&h=540&fit=crop&auto=format"
+          "img": "https://images.unsplash.com/photo-1558030006-450675393462?w=800&h=540&fit=crop&auto=format"
         },
         {
           "name": {
