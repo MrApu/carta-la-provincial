@@ -48,7 +48,7 @@
       this.searchQuery = '';
       this.favSectionOpen = false;
       this.recommendedOpen = false;
-      this.proviInfoOpen = true;
+      this.proviInfoOpen = false;
       this.proviSelectedTerm = data.DEFAULT_COOK_ID || 'medio';
       this.openSections = {};
       this.data.MENU.sections.forEach((_, idx) => { this.openSections[idx] = false; });
@@ -164,6 +164,7 @@
 
     toggleAllSections(openState) {
       const state = !!openState;
+      this.proviInfoOpen = state;
       this.recommendedOpen = state;
       this.favSectionOpen = state;
       this.data.MENU.sections.forEach((_, idx) => { this.openSections[idx] = state; });

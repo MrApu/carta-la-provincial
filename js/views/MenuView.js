@@ -105,62 +105,79 @@
       return `<div class="cooking-selector"><p class="cooking-label">${u.cookLabel}</p><div class="cook-opts">${opts}</div><div class="cook-temp-hint">🔥 ${esc(defHint)}</div></div>`;
     }
 
-    buildProviInformaDashboard(model) {
+    buildProviInformaSection(model) {
       const u = model.getUi();
       const lang = model.currentLang;
       const selTerm = model.proviSelectedTerm || model.data.DEFAULT_COOK_ID || 'medio';
       const selObj = model.data.COOKING_LEVELS.find(l => l.id === selTerm) || model.data.COOKING_LEVELS[2] || model.data.COOKING_LEVELS[0];
       const hintObj = model.data.COOK_HINTS[selObj.id] || {};
       const hintTxt = hintObj[lang] || hintObj.es || '';
-      const isOpen = model.proviInfoOpen !== false;
+      const isOpen = !!model.proviInfoOpen;
+      const termDescs = u.proviTermsDesc || {};
 
-      const scaleTiles = model.data.COOKING_LEVELS.map(lvl => {
+      // Alternate sides on desktop (row 1..5 -> left, right, left, right, left), unified right col on mobile
+      const callouts = model.data.COOKING_LEVELS.map((lvl, idx) => {
         const active = lvl.id === selObj.id;
+        const sideCls = idx % 2 === 0 ? 'provi-side-left' : 'provi-side-right';
+        const rowNum = idx + 1;
+        const title = (lvl.name[lang] || lvl.name.es).replace('\n', ' ');
+        const desc = termDescs[lvl.id] || (model.data.COOK_HINTS[lvl.id] && (model.data.COOK_HINTS[lvl.id][lang] || model.data.COOK_HINTS[lvl.id].es)) || '';
         return `
-          <button type="button" class="provi-term-tile ${active ? 'active' : ''}" data-action="select-provi-term" data-term="${lvl.id}">
-            <span class="provi-term-dot" style="background:${esc(lvl.dotColor || '#e81919')}"></span>
-            <span class="provi-term-title">${esc((lvl.name[lang] || lvl.name.es).replace('\n', ' '))}</span>
-            <span class="provi-term-temp">${esc(lvl.temp || '')}</span>
-            <span class="provi-term-flames">${[1, 2, 3, 4, 5].map(n => `<span class="flame${n <= lvl.heat ? ' on' : ''}">🔥</span>`).join('')}</span>
+          <button type="button" class="provi-callout ${sideCls} provi-row-${rowNum} ${active ? 'active' : ''}" data-action="select-provi-term" data-term="${lvl.id}">
+            <span class="provi-callout-line" aria-hidden="true"><span class="provi-callout-dot" style="background:${esc(lvl.dotColor || '#e81919')}"></span></span>
+            <span class="provi-callout-body">
+              <span class="provi-callout-head">
+                <strong class="provi-callout-title">${esc(title)}</strong>
+                <span class="provi-callout-temp">${esc(lvl.temp || '')}</span>
+              </span>
+              <span class="provi-callout-desc">${esc(desc)}</span>
+              <span class="provi-term-flames">${[1, 2, 3, 4, 5].map(n => `<span class="flame${n <= lvl.heat ? ' on' : ''}">🔥</span>`).join('')}</span>
+            </span>
           </button>`;
       }).join('');
 
       return `
-        <section class="provi-dashboard ${isOpen ? 'open' : ''}" id="provi-informa-dashboard" aria-label="${esc(u.proviInfoKicker || 'La Provi Informa')}">
-          <div class="provi-dash-header">
-            <div class="provi-dash-brand-row">
-              <div class="provi-mini-logo" aria-hidden="true">
-                <svg class="provi-crest-svg" viewBox="0 0 36 36" width="34" height="34">
-                  <circle cx="18" cy="18" r="16.5" fill="#111111" stroke="#E81919" stroke-width="2"/>
-                  <path d="M18 6c2.6 4.1 6.4 6.7 6.4 11.4A6.4 6.4 0 0 1 18 24a6.4 6.4 0 0 1-6.4-6.6c0-2.9 1.6-5.2 3.1-7.1.3 2 1.6 3.1 2.7 3.1-.5-2.6-.2-5.1.6-7.4Z" fill="#E81919"/>
-                  <polygon points="18,25.2 19.3,28 22.4,28.4 20.1,30.4 20.7,33.4 18,31.9 15.3,33.4 15.9,30.4 13.6,28.4 16.7,28" fill="#FFFFFF"/>
-                </svg>
-                <div class="provi-logo-wordmark">
-                  <span class="provi-wm-main">LA PROVINCIAL</span>
-                  <span class="provi-wm-ribbon">COLORS ★ BARS</span>
-                </div>
-              </div>
-              <div class="provi-dash-titles">
-                <div class="provi-kicker-row">
-                  <span class="provi-kicker-pill">📢 ${esc(u.proviInfoKicker || 'LA PROVI INFORMA')}</span>
-                  <span class="provi-count-pill">${esc(u.proviInfoBadge || '5 Términos')}</span>
-                </div>
-                <h2>${esc(u.proviInfoTitle || '🔥 Guía de Términos a la Parrilla')}</h2>
-                <p class="provi-dash-sub">${esc(u.proviInfoSub || '')}</p>
+        <section class="accordion-section provi-info-section ${isOpen ? 'open' : ''}" id="provi-informa-section" aria-label="${esc(u.proviInfoKicker || 'La Provi Informa')}">
+          <button type="button" class="accordion-header" data-action="toggle-provi-informa">
+            <div class="acc-header-left">
+              <span class="acc-icon">🥩</span>
+              <div class="acc-title-group">
+                <h2>${esc(u.proviInfoKicker || 'LA PROVI INFORMA')} · ${esc(u.proviInfoTitle ? u.proviInfoTitle.replace(/^🔥\s*/, '') : 'Términos de Cocción')}</h2>
+                <div class="acc-sub">${esc(u.proviInfoSub || '')}</div>
               </div>
             </div>
-            <button type="button" class="provi-toggle-btn" data-action="toggle-provi-informa">
-              <span>${esc(isOpen ? (u.proviInfoToggleOpen || 'Ocultar guía') : (u.proviInfoToggleClosed || 'Ver guía de términos'))}</span>
-              <span class="provi-toggle-arrow">${isOpen ? '▲' : '▼'}</span>
-            </button>
-          </div>
-          <div class="provi-dash-body">
-            <div class="provi-info-visual-wrap">
-              <img class="provi-info-hero-img" src="assets/terminos-referencia.jpg" alt="${esc(u.proviInfoTitle || 'Guía visual de términos de carne')}" loading="lazy"/>
+            <div class="acc-header-right">
+              <span class="acc-badge-count">${esc(u.proviInfoBadge || '5 Términos')}</span>
+              <span class="acc-arrow">▼</span>
             </div>
-            <div class="provi-terms-scale">${scaleTiles}</div>
-            <div class="provi-live-hint" id="provi-info-live-hint">
-              🔥 <strong>${esc((selObj.name[lang] || selObj.name.es).replace('\n', ' '))}:</strong> ${esc(hintTxt)}
+          </button>
+          <div class="accordion-content">
+            <div class="provi-poster-card">
+              <div class="provi-poster-top">
+                <div class="provi-poster-crest" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" width="44" height="44">
+                    <circle cx="24" cy="24" r="22" fill="#E81919"/>
+                    <path d="M16 12v9a3 3 0 0 0 3 3v12h2V24a3 3 0 0 0 3-3v-9h-1.8v7h-1.4v-7h-1.6v7h-1.4v-7H16Zm13.5 0c-2 2.4-2.5 5.4-2.5 9.2 0 1.4.8 2.4 2 2.8v12h2V12h-1.5Z" fill="#FFFFFF"/>
+                  </svg>
+                </div>
+                <div class="provi-poster-brand">
+                  <span class="provi-pb-main">LA PROVINCIAL</span>
+                  <span class="provi-pb-ribbon">COLORS ★ BARS</span>
+                </div>
+                <div class="provi-poster-titlebox">${esc(u.proviInfoPosterTitle || 'CONOCE LOS TÉRMINOS DE COCCIÓN DE LA CARNE')}</div>
+                <div class="provi-poster-question">${esc(u.proviInfoQuestion || '¿Cuál término prefieres?')}</div>
+              </div>
+
+              <div class="provi-fork-diagram">
+                <div class="provi-fork-center">
+                  <img class="provi-fork-img" src="assets/terminos-referencia-fork.jpg" alt="${esc(u.proviInfoPosterTitle || 'Términos de cocción de la carne')}" loading="lazy"/>
+                </div>
+                ${callouts}
+              </div>
+
+              <div class="provi-live-hint" id="provi-info-live-hint">
+                🔥 <strong>${esc((selObj.name[lang] || selObj.name.es).replace('\n', ' '))}:</strong> ${esc(hintTxt)}
+              </div>
             </div>
           </div>
         </section>`;
@@ -339,14 +356,14 @@
       app.innerHTML = '';
       const isFiltering = model.activeFilter !== 'all' || model.searchQuery.length > 0;
 
-      // 0. Dashboard "La Provi Informa" — 5 Términos de Cocción
+      // 0. Separate Section "La Provi Informa" — 5 Términos de Cocción
       if (!isFiltering || model.activeFilter === 'grill') {
-        const dashWrap = document.createElement('div');
-        dashWrap.innerHTML = this.buildProviInformaDashboard(model);
-        if (dashWrap.firstElementChild) {
-          app.appendChild(dashWrap.firstElementChild);
+        const secWrap = document.createElement('div');
+        secWrap.innerHTML = this.buildProviInformaSection(model);
+        if (secWrap.firstElementChild) {
+          app.appendChild(secWrap.firstElementChild);
         } else {
-          app.innerHTML += this.buildProviInformaDashboard(model);
+          app.innerHTML += this.buildProviInformaSection(model);
         }
       }
 

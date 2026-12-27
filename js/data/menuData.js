@@ -2144,11 +2144,18 @@ const UI = {
     priceTbdLabel: "Precio por confirmar",
     priceTbdBtn: "⏳ Por confirmar",
     proviInfoKicker: "LA PROVI INFORMA",
-    proviInfoTitle: "🔥 Guía de Términos a la Parrilla",
-    proviInfoSub: "Referencia visual de nuestros 5 puntos de cocción · Toca un término para ver temperatura",
+    proviInfoTitle: "🔥 Conoce los Términos de la Carne",
+    proviInfoSub: "Toca para ver nuestra guía visual de cocción · 5 Términos",
+    proviInfoPosterTitle: "CONOCE LOS TÉRMINOS DE COCCIÓN DE LA CARNE",
+    proviInfoQuestion: "¿Cuál término prefieres?",
     proviInfoBadge: "5 Términos",
-    proviInfoToggleOpen: "Ocultar guía",
-    proviInfoToggleClosed: "Ver guía de términos"
+    proviTermsDesc: {
+      blue: "Sellada por fuera y cruda por dentro. Muy suave y blanda.",
+      jugoso: "Sellada por fuera y ligeramente cocida por dentro.",
+      medio: "Un punto en el cual la carne no pierde jugo ni suavidad.",
+      tresC: "El centro se observa más cocido y las orillas doradas.",
+      bien: "El interior se observa completamente cocido y dorado firme."
+    }
   },
   en: {
     summary: "🔥 WHERE FIRE TURNS INTO FLAVOR · LA PROVINCIAL",
@@ -2224,11 +2231,18 @@ const UI = {
     priceTbdLabel: "Price to be confirmed",
     priceTbdBtn: "⏳ Price TBD",
     proviInfoKicker: "LA PROVI INFORMS",
-    proviInfoTitle: "🔥 Charcoal Grill Doneness Guide",
-    proviInfoSub: "Visual reference of our 5 grilling levels · Tap any term to inspect temperature",
+    proviInfoTitle: "🔥 Know Your Steak Doneness",
+    proviInfoSub: "Tap to view our visual charcoal grilling guide · 5 Levels",
+    proviInfoPosterTitle: "KNOW YOUR STEAK DONENESS LEVELS",
+    proviInfoQuestion: "Which doneness do you prefer?",
     proviInfoBadge: "5 Levels",
-    proviInfoToggleOpen: "Hide guide",
-    proviInfoToggleClosed: "View doneness guide"
+    proviTermsDesc: {
+      blue: "Quick sear outside, raw deep ruby-red center. Ultra soft.",
+      jugoso: "Seared outside and lightly cooked within, very juicy.",
+      medio: "Sweet spot where the steak keeps all its juice and tenderness.",
+      tresC: "Light rosy-brown center with thoroughly cooked edges.",
+      bien: "Cooked completely through with a firm golden-brown interior."
+    }
   },
   fr: {
     summary: "🔥 OÙ LE FEU DEVIENT SAVEUR · LA PROVINCIAL",
@@ -2304,11 +2318,18 @@ const UI = {
     priceTbdLabel: "Prix à confirmer",
     priceTbdBtn: "⏳ À confirmer",
     proviInfoKicker: "LA PROVI INFORME",
-    proviInfoTitle: "🔥 Guide des Cuissons au Grill",
-    proviInfoSub: "Référence visuelle de nos 5 points de cuisson · Touchez un niveau pour voir la température",
+    proviInfoTitle: "🔥 Connaître les Cuissons de la Viande",
+    proviInfoSub: "Touchez pour voir notre guide visuel de cuisson · 5 Niveaux",
+    proviInfoPosterTitle: "CONNAÎTRE LES CUISSONS DE LA VIANDE",
+    proviInfoQuestion: "Quelle cuisson préférez-vous ?",
     proviInfoBadge: "5 Cuissons",
-    proviInfoToggleOpen: "Masquer le guide",
-    proviInfoToggleClosed: "Voir le guide de cuisson"
+    proviTermsDesc: {
+      blue: "Saisie à l'extérieur, crue au centre. Très tendre et souple.",
+      jugoso: "Saisie à l'extérieur et légèrement cuite au cœur, très juteuse.",
+      medio: "Le point parfait sans perdre ni jus ni tendreté.",
+      tresC: "Centre légèrement rosé-brun et bords bien cuits.",
+      bien: "Cuit à cœur avec une texture ferme et dorée."
+    }
   },
   it: {
     summary: "🔥 DOVE IL FUOCO DIVENTA SAPORE · LA PROVINCIAL",
@@ -2384,11 +2405,18 @@ const UI = {
     priceTbdLabel: "Prezzo da confermare",
     priceTbdBtn: "⏳ In arrivo",
     proviInfoKicker: "LA PROVI INFORMA",
-    proviInfoTitle: "🔥 Guida ai Punti di Cottura alla Brace",
-    proviInfoSub: "Riferimento visivo dei nostri 5 gradi di cottura · Tocca un termine per la temperatura",
+    proviInfoTitle: "🔥 Conosci i Punti di Cottura",
+    proviInfoSub: "Tocca per vedere la guida visiva alla brace · 5 Cotture",
+    proviInfoPosterTitle: "CONOSCI I PUNTI DI COTTURA DELLA CARNE",
+    proviInfoQuestion: "Quale cottura preferisci?",
     proviInfoBadge: "5 Cotture",
-    proviInfoToggleOpen: "Nascondi guida",
-    proviInfoToggleClosed: "Vedi guida cottura"
+    proviTermsDesc: {
+      blue: "Scottata fuori e cruda al centro. Tenerissima e morbida.",
+      jugoso: "Scottata fuori e leggermente cotta all'interno, succosa.",
+      medio: "Punto perfetto senza perdere succosità né tenerezza.",
+      tresC: "Centro leggermente rosato-bruno e bordi ben cotti.",
+      bien: "Cotta completamente con interno sodo e dorato."
+    }
   }
 };
 

@@ -81,7 +81,7 @@
       const v = this.menuView;
       const isOpen = !!openState;
       m.toggleAllSections(isOpen);
-      ['recommended-section', 'favs-section'].forEach(id => {
+      ['provi-informa-section', 'recommended-section', 'favs-section'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle('open', isOpen);
       });
@@ -284,13 +284,9 @@
         }
         case 'toggle-provi-informa': {
           m.toggleProviInfo();
-          const dashEl = document.getElementById('provi-informa-dashboard');
-          if (dashEl) {
-            const u = m.getUi();
-            dashEl.classList.toggle('open', m.proviInfoOpen);
-            const btnSpans = target.querySelectorAll('span');
-            if (btnSpans[0]) btnSpans[0].textContent = m.proviInfoOpen ? (u.proviInfoToggleOpen || 'Ocultar guía') : (u.proviInfoToggleClosed || 'Ver guía de términos');
-            if (btnSpans[1]) btnSpans[1].textContent = m.proviInfoOpen ? '▲' : '▼';
+          const secEl = document.getElementById('provi-informa-section');
+          if (secEl) {
+            secEl.classList.toggle('open', m.proviInfoOpen);
           } else {
             v.renderMenu(m, this.handleOpenDetail.bind(this));
           }
@@ -299,9 +295,9 @@
         case 'select-provi-term': {
           const termId = target.dataset.term || 'medio';
           m.setProviTerm(termId);
-          const dashEl = document.getElementById('provi-informa-dashboard');
-          if (dashEl) {
-            dashEl.querySelectorAll('.provi-term-tile').forEach(btn => {
+          const secEl = document.getElementById('provi-informa-section');
+          if (secEl) {
+            secEl.querySelectorAll('.provi-callout').forEach(btn => {
               btn.classList.toggle('active', btn.dataset.term === termId);
             });
             const hintEl = document.getElementById('provi-info-live-hint');

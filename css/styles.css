@@ -215,99 +215,156 @@
     }
     .empty-search-box p { font-size:1rem; margin-bottom:1rem; }
 
-    /* ═══ DASHBOARD "LA PROVI INFORMA" (5 TÉRMINOS + LOGO) ═══ */
-    .provi-dashboard {
-      background:linear-gradient(145deg, #171111 0%, #111111 55%, #190e0e 100%);
-      border:1.5px solid rgba(232,25,25,0.52);
-      border-radius:18px;
-      margin-bottom:1.5rem;
-      overflow:hidden;
-      box-shadow:0 12px 34px rgba(0,0,0,0.62), 0 0 24px rgba(232,25,25,0.12);
+    /* ═══ SECCIÓN APARTE: "LA PROVI INFORMA" (INFOGRAFÍA VERTICAL DEL TENEDOR + LOGO + 5 TÉRMINOS) ═══ */
+    .accordion-section.provi-info-section {
+      border:1.5px solid rgba(232,25,25,0.58);
+      box-shadow:0 10px 34px rgba(232,25,25,0.12);
     }
-    .provi-dash-header {
-      padding:1rem 1.25rem;
-      background:linear-gradient(90deg, rgba(232,25,25,0.14) 0%, rgba(20,20,20,0.95) 58%, rgba(232,25,25,0.08) 100%);
-      border-bottom:1px solid rgba(232,25,25,0.28);
-      display:flex; justify-content:space-between; align-items:center; gap:.9rem; flex-wrap:wrap;
+    .accordion-section.provi-info-section .accordion-header {
+      background:linear-gradient(135deg, #1b0f0f 0%, #241212 60%, #150e0e 100%);
     }
-    .provi-dashboard:not(.open) .provi-dash-header { border-bottom:none; }
-    .provi-dash-brand-row { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; flex:1; min-width:240px; }
-    .provi-mini-logo {
-      display:inline-flex; align-items:center; gap:8px;
-      background:#0e0e0e; border:1px solid rgba(232,25,25,0.55); border-radius:12px;
-      padding:6px 10px; box-shadow:0 4px 14px rgba(0,0,0,0.5); flex-shrink:0;
+    .accordion-section.provi-info-section.open .accordion-header {
+      border-bottom:1px solid rgba(232,25,25,0.38);
     }
-    .provi-crest-svg { display:block; flex-shrink:0; }
-    .provi-logo-wordmark { display:flex; flex-direction:column; align-items:flex-start; line-height:1; }
-    .provi-wm-main { font-family:'Bebas Neue',sans-serif; font-size:1.15rem; letter-spacing:1.8px; color:#fff; }
-    .provi-wm-ribbon {
-      margin-top:2px; background:var(--rojo); color:#fff;
-      font-family:'Bebas Neue',sans-serif; font-size:.62rem; letter-spacing:2px;
-      padding:1px 8px; border-radius:3px;
+    .provi-poster-card {
+      background:radial-gradient(ellipse at 50% 42%, rgba(232,25,25,0.12) 0%, #100e0e 58%, #0b0b0b 100%);
+      border:1px solid rgba(232,25,25,0.32);
+      border-radius:16px;
+      padding:1.4rem 1.15rem 1.2rem;
+      margin-bottom:.6rem;
     }
-    .provi-dash-titles { display:flex; flex-direction:column; gap:3px; }
-    .provi-kicker-row { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
-    .provi-kicker-pill {
-      background:var(--rojo); color:#fff; font-size:.66rem; font-weight:800; letter-spacing:1.5px;
-      padding:2px 9px; border-radius:999px; text-transform:uppercase;
+    .provi-poster-top {
+      display:flex; flex-direction:column; align-items:center; text-align:center; gap:.55rem;
+      margin-bottom:1.15rem;
     }
-    .provi-count-pill {
-      background:rgba(255,255,255,0.06); border:1px solid #353535; color:#ddd;
-      font-size:.66rem; font-weight:700; padding:2px 9px; border-radius:999px;
+    .provi-poster-crest {
+      width:52px; height:52px; border-radius:50%;
+      background:var(--rojo);
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 6px 22px rgba(232,25,25,0.45);
+      border:2px solid rgba(255,255,255,0.18);
     }
-    .provi-dash-titles h2 {
-      font-family:'Cinzel',serif; font-size:1.15rem; color:#fff; letter-spacing:1.2px; margin:0;
+    .provi-poster-brand { display:flex; flex-direction:column; align-items:center; line-height:1; }
+    .provi-pb-main { font-family:'Bebas Neue',sans-serif; font-size:1.35rem; letter-spacing:2.5px; color:#fff; }
+    .provi-pb-ribbon {
+      margin-top:3px; background:var(--rojo); color:#fff;
+      font-family:'Bebas Neue',sans-serif; font-size:.66rem; letter-spacing:2.4px;
+      padding:2px 12px; clip-path:polygon(7px 0%,calc(100% - 7px) 0%,100% 50%,calc(100% - 7px) 100%,7px 100%,0% 50%);
     }
-    .provi-dash-sub { font-size:.76rem; color:#bbb; line-height:1.35; margin:0; }
-    .provi-toggle-btn {
-      background:#1f1515; border:1px solid rgba(232,25,25,0.5); color:#fff;
-      font-family:'Lato',sans-serif; font-size:.76rem; font-weight:700;
-      padding:.44rem .9rem; border-radius:999px; cursor:pointer;
-      display:inline-flex; align-items:center; gap:6px; transition:all .2s; white-space:nowrap;
+    .provi-poster-titlebox {
+      font-family:'Cinzel',serif; font-size:clamp(.92rem, 2.2vw, 1.18rem); font-weight:900;
+      color:#fff; letter-spacing:1.4px; line-height:1.35;
+      border:1.5px solid rgba(232,25,25,0.65); background:rgba(16,12,12,0.85);
+      padding:.55rem 1.25rem; border-radius:6px; max-width:480px;
+      box-shadow:0 4px 16px rgba(0,0,0,0.45);
     }
-    .provi-toggle-btn:hover { background:var(--rojo); border-color:var(--rojo); }
-    .provi-dash-body { display:none; padding:1rem 1.25rem 1.15rem; }
-    .provi-dashboard.open .provi-dash-body { display:block; animation:fadeIn .25s ease; }
-    .provi-info-visual-wrap {
-      border-radius:14px; overflow:hidden; border:1px solid #322424;
-      background:#0b0b0b; margin-bottom:.75rem;
-      box-shadow:inset 0 0 24px rgba(0,0,0,0.8);
+    .provi-poster-question {
+      font-family:'Lato',sans-serif; font-style:italic; font-size:.98rem;
+      color:#e2d8d5; letter-spacing:.4px;
     }
-    .provi-info-hero-img { width:100%; height:auto; max-height:230px; object-fit:cover; display:block; }
-    .provi-terms-scale {
-      display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:7px;
+
+    .provi-fork-diagram {
+      max-width:780px; margin:0 auto;
+      display:grid;
+      grid-template-columns:1fr 245px 1fr;
+      grid-template-rows:repeat(5, minmax(74px, auto));
+      column-gap:.4rem;
+      row-gap:.45rem;
+      align-items:center;
     }
-    .provi-term-tile {
-      background:#181818; border:1.5px solid #2d2d2d; border-radius:11px;
-      padding:.52rem .3rem; cursor:pointer; color:#e5e5e5;
-      display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center;
-      transition:border-color .2s, transform .15s, background .2s;
+    .provi-fork-center {
+      grid-column:2; grid-row:1 / 6;
+      display:flex; align-items:center; justify-content:center;
+      position:relative; padding:.25rem 0;
     }
-    .provi-term-tile:hover { border-color:var(--rojo); transform:translateY(-1px); }
-    .provi-term-tile.active {
-      border-color:var(--rojo); background:linear-gradient(180deg, #2b1414 0%, #1d1414 100%);
-      box-shadow:0 0 0 1px var(--rojo);
+    .provi-fork-img {
+      width:100%; max-width:236px; height:auto; display:block;
+      border-radius:14px;
+      mask-image:radial-gradient(ellipse 88% 92% at 50% 48%, #000 66%, transparent 100%);
+      -webkit-mask-image:radial-gradient(ellipse 88% 92% at 50% 48%, #000 66%, transparent 100%);
     }
-    .provi-term-dot { width:12px; height:12px; border-radius:50%; border:1px solid rgba(255,255,255,0.45); display:block; }
-    .provi-term-title { font-family:'Lato',sans-serif; font-size:.72rem; font-weight:800; color:#fff; text-transform:uppercase; line-height:1.15; }
-    .provi-term-tile.active .provi-term-title { color:#ff8d8d; }
-    .provi-term-temp { font-size:.64rem; color:#aaa; font-weight:700; }
-    .provi-term-flames { display:flex; gap:1px; justify-content:center; }
+
+    .provi-callout {
+      background:rgba(24,18,18,0.88);
+      border:1.5px solid #2f2626;
+      border-radius:12px;
+      padding:.55rem .72rem;
+      cursor:pointer;
+      color:#f3eeee;
+      display:flex; align-items:center; gap:.55rem;
+      position:relative;
+      transition:border-color .2s, background .2s, transform .15s, box-shadow .2s;
+      text-align:left;
+    }
+    .provi-callout:hover { border-color:var(--rojo); transform:translateY(-1px); }
+    .provi-callout.active {
+      border-color:var(--rojo);
+      background:linear-gradient(135deg, #2b1313 0%, #191212 100%);
+      box-shadow:0 0 0 1px var(--rojo), 0 6px 20px rgba(232,25,25,0.22);
+    }
+    .provi-row-1 { grid-row:1; }
+    .provi-row-2 { grid-row:2; }
+    .provi-row-3 { grid-row:3; }
+    .provi-row-4 { grid-row:4; }
+    .provi-row-5 { grid-row:5; }
+    .provi-side-left { grid-column:1; flex-direction:row-reverse; text-align:right; }
+    .provi-side-right { grid-column:3; flex-direction:row; text-align:left; }
+
+    .provi-callout-line {
+      display:inline-flex; align-items:center; flex-shrink:0;
+      width:24px; height:2px; background:rgba(232,25,25,0.55); position:relative;
+    }
+    .provi-callout.active .provi-callout-line { background:var(--rojo); }
+    .provi-side-left .provi-callout-line { justify-content:flex-end; }
+    .provi-side-right .provi-callout-line { justify-content:flex-start; }
+    .provi-callout-dot {
+      width:10px; height:10px; border-radius:50%;
+      border:1.5px solid #fff; flex-shrink:0;
+      box-shadow:0 0 6px rgba(0,0,0,0.65);
+    }
+
+    .provi-callout-body { display:flex; flex-direction:column; gap:3px; min-width:0; flex:1; }
+    .provi-callout-head {
+      display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;
+    }
+    .provi-side-left .provi-callout-head,
+    .provi-side-left .provi-term-flames { justify-content:flex-end; }
+    .provi-callout-title {
+      font-family:'Cinzel',serif; font-size:.86rem; font-weight:900;
+      color:#fff; letter-spacing:.6px; text-transform:uppercase;
+    }
+    .provi-callout.active .provi-callout-title { color:#ff8080; }
+    .provi-callout-temp { font-size:.66rem; color:#ff9e9e; font-weight:700; }
+    .provi-callout-desc { font-size:.72rem; color:#c8c0bd; line-height:1.35; }
+    .provi-term-flames { display:flex; gap:1px; margin-top:1px; }
     .provi-term-flames .flame { font-size:.54rem; opacity:.22; }
     .provi-term-flames .flame.on { opacity:1; }
+
     .provi-live-hint {
-      margin-top:.7rem; background:#141010; border:1px solid rgba(232,25,25,0.3); border-radius:10px;
-      padding:.55rem .85rem; font-size:.8rem; color:#e8dddd; text-align:center; line-height:1.4;
+      margin-top:1rem; background:#141010; border:1px solid rgba(232,25,25,0.34); border-radius:10px;
+      padding:.6rem .9rem; font-size:.82rem; color:#f0e7e7; text-align:center; line-height:1.4;
     }
     .provi-live-hint strong { color:#fff; }
-    @media (max-width:600px) {
-      .provi-dash-header { padding:.85rem .95rem; }
-      .provi-dash-body { padding:.8rem .85rem .95rem; }
-      .provi-terms-scale { gap:4px; }
-      .provi-term-tile { padding:.42rem .18rem; border-radius:9px; }
-      .provi-term-title { font-size:.6rem; }
-      .provi-term-temp { font-size:.56rem; }
-      .provi-term-flames .flame { font-size:.46rem; }
+
+    @media (max-width:640px) {
+      .provi-poster-card { padding:1rem .7rem .95rem; }
+      .provi-fork-diagram {
+        grid-template-columns:126px 1fr;
+        grid-template-rows:repeat(5, minmax(60px, auto));
+        column-gap:.45rem;
+        row-gap:.42rem;
+      }
+      .provi-fork-center { grid-column:1; grid-row:1 / 6; }
+      .provi-fork-img { max-width:126px; }
+      .provi-side-left, .provi-side-right {
+        grid-column:2; flex-direction:row; text-align:left;
+      }
+      .provi-side-left .provi-callout-head,
+      .provi-side-left .provi-term-flames { justify-content:flex-start; }
+      .provi-callout { padding:.45rem .55rem; gap:.38rem; }
+      .provi-callout-line { width:14px; }
+      .provi-callout-title { font-size:.76rem; }
+      .provi-callout-desc { font-size:.66rem; }
     }
 
     /* ═══ MAIN & ACCORDION ═══ */
