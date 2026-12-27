@@ -215,6 +215,101 @@
     }
     .empty-search-box p { font-size:1rem; margin-bottom:1rem; }
 
+    /* ═══ DASHBOARD "LA PROVI INFORMA" (5 TÉRMINOS + LOGO) ═══ */
+    .provi-dashboard {
+      background:linear-gradient(145deg, #171111 0%, #111111 55%, #190e0e 100%);
+      border:1.5px solid rgba(232,25,25,0.52);
+      border-radius:18px;
+      margin-bottom:1.5rem;
+      overflow:hidden;
+      box-shadow:0 12px 34px rgba(0,0,0,0.62), 0 0 24px rgba(232,25,25,0.12);
+    }
+    .provi-dash-header {
+      padding:1rem 1.25rem;
+      background:linear-gradient(90deg, rgba(232,25,25,0.14) 0%, rgba(20,20,20,0.95) 58%, rgba(232,25,25,0.08) 100%);
+      border-bottom:1px solid rgba(232,25,25,0.28);
+      display:flex; justify-content:space-between; align-items:center; gap:.9rem; flex-wrap:wrap;
+    }
+    .provi-dashboard:not(.open) .provi-dash-header { border-bottom:none; }
+    .provi-dash-brand-row { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; flex:1; min-width:240px; }
+    .provi-mini-logo {
+      display:inline-flex; align-items:center; gap:8px;
+      background:#0e0e0e; border:1px solid rgba(232,25,25,0.55); border-radius:12px;
+      padding:6px 10px; box-shadow:0 4px 14px rgba(0,0,0,0.5); flex-shrink:0;
+    }
+    .provi-crest-svg { display:block; flex-shrink:0; }
+    .provi-logo-wordmark { display:flex; flex-direction:column; align-items:flex-start; line-height:1; }
+    .provi-wm-main { font-family:'Bebas Neue',sans-serif; font-size:1.15rem; letter-spacing:1.8px; color:#fff; }
+    .provi-wm-ribbon {
+      margin-top:2px; background:var(--rojo); color:#fff;
+      font-family:'Bebas Neue',sans-serif; font-size:.62rem; letter-spacing:2px;
+      padding:1px 8px; border-radius:3px;
+    }
+    .provi-dash-titles { display:flex; flex-direction:column; gap:3px; }
+    .provi-kicker-row { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    .provi-kicker-pill {
+      background:var(--rojo); color:#fff; font-size:.66rem; font-weight:800; letter-spacing:1.5px;
+      padding:2px 9px; border-radius:999px; text-transform:uppercase;
+    }
+    .provi-count-pill {
+      background:rgba(255,255,255,0.06); border:1px solid #353535; color:#ddd;
+      font-size:.66rem; font-weight:700; padding:2px 9px; border-radius:999px;
+    }
+    .provi-dash-titles h2 {
+      font-family:'Cinzel',serif; font-size:1.15rem; color:#fff; letter-spacing:1.2px; margin:0;
+    }
+    .provi-dash-sub { font-size:.76rem; color:#bbb; line-height:1.35; margin:0; }
+    .provi-toggle-btn {
+      background:#1f1515; border:1px solid rgba(232,25,25,0.5); color:#fff;
+      font-family:'Lato',sans-serif; font-size:.76rem; font-weight:700;
+      padding:.44rem .9rem; border-radius:999px; cursor:pointer;
+      display:inline-flex; align-items:center; gap:6px; transition:all .2s; white-space:nowrap;
+    }
+    .provi-toggle-btn:hover { background:var(--rojo); border-color:var(--rojo); }
+    .provi-dash-body { display:none; padding:1rem 1.25rem 1.15rem; }
+    .provi-dashboard.open .provi-dash-body { display:block; animation:fadeIn .25s ease; }
+    .provi-info-visual-wrap {
+      border-radius:14px; overflow:hidden; border:1px solid #322424;
+      background:#0b0b0b; margin-bottom:.75rem;
+      box-shadow:inset 0 0 24px rgba(0,0,0,0.8);
+    }
+    .provi-info-hero-img { width:100%; height:auto; max-height:230px; object-fit:cover; display:block; }
+    .provi-terms-scale {
+      display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:7px;
+    }
+    .provi-term-tile {
+      background:#181818; border:1.5px solid #2d2d2d; border-radius:11px;
+      padding:.52rem .3rem; cursor:pointer; color:#e5e5e5;
+      display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center;
+      transition:border-color .2s, transform .15s, background .2s;
+    }
+    .provi-term-tile:hover { border-color:var(--rojo); transform:translateY(-1px); }
+    .provi-term-tile.active {
+      border-color:var(--rojo); background:linear-gradient(180deg, #2b1414 0%, #1d1414 100%);
+      box-shadow:0 0 0 1px var(--rojo);
+    }
+    .provi-term-dot { width:12px; height:12px; border-radius:50%; border:1px solid rgba(255,255,255,0.45); display:block; }
+    .provi-term-title { font-family:'Lato',sans-serif; font-size:.72rem; font-weight:800; color:#fff; text-transform:uppercase; line-height:1.15; }
+    .provi-term-tile.active .provi-term-title { color:#ff8d8d; }
+    .provi-term-temp { font-size:.64rem; color:#aaa; font-weight:700; }
+    .provi-term-flames { display:flex; gap:1px; justify-content:center; }
+    .provi-term-flames .flame { font-size:.54rem; opacity:.22; }
+    .provi-term-flames .flame.on { opacity:1; }
+    .provi-live-hint {
+      margin-top:.7rem; background:#141010; border:1px solid rgba(232,25,25,0.3); border-radius:10px;
+      padding:.55rem .85rem; font-size:.8rem; color:#e8dddd; text-align:center; line-height:1.4;
+    }
+    .provi-live-hint strong { color:#fff; }
+    @media (max-width:600px) {
+      .provi-dash-header { padding:.85rem .95rem; }
+      .provi-dash-body { padding:.8rem .85rem .95rem; }
+      .provi-terms-scale { gap:4px; }
+      .provi-term-tile { padding:.42rem .18rem; border-radius:9px; }
+      .provi-term-title { font-size:.6rem; }
+      .provi-term-temp { font-size:.56rem; }
+      .provi-term-flames .flame { font-size:.46rem; }
+    }
+
     /* ═══ MAIN & ACCORDION ═══ */
     main { max-width:1280px; margin:0 auto; padding:1.6rem 1.5rem 6rem; }
 
@@ -356,23 +451,23 @@
     }
     .detail-zoom-btn:hover { background:var(--rojo); border-color:var(--rojo); transform:scale(1.05); }
 
-    /* ═══ COOKING & SIZE SELECTORS ═══ */
-    .cooking-selector { background:#111; border-top:1px solid var(--borde); padding:.7rem .9rem .75rem; }
-    .cooking-label { font-size:.6rem; letter-spacing:2.5px; text-transform:uppercase; color:#777; margin-bottom:.55rem; text-align:center; }
-    .cook-opts { display:flex; gap:.5rem; justify-content:center; }
-    .cook-opt { flex:1; max-width:110px; background:#1E1E1E; border:2px solid #2C2C2C; border-radius:12px; overflow:hidden; cursor:pointer; transition:border-color .25s, transform .2s, box-shadow .25s; display:flex; flex-direction:column; align-items:center; padding-bottom:.5rem; }
-    .cook-opt:hover { border-color:var(--rojo); transform:translateY(-2px); box-shadow:0 6px 20px rgba(232,25,25,0.28); }
+    /* ═══ COOKING & SIZE SELECTORS (5 COMPACT TILES PER ROW) ═══ */
+    .cooking-selector { background:#111; border-top:1px solid var(--borde); padding:.55rem .6rem .62rem; }
+    .cooking-label { font-size:.58rem; letter-spacing:2.2px; text-transform:uppercase; color:#777; margin-bottom:.42rem; text-align:center; }
+    .cook-opts { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:4px; }
+    .cook-opt { min-width:0; background:#1E1E1E; border:1.5px solid #2C2C2C; border-radius:8px; overflow:hidden; cursor:pointer; transition:border-color .2s, transform .15s, box-shadow .2s; display:flex; flex-direction:column; align-items:center; padding-bottom:.3rem; }
+    .cook-opt:hover { border-color:var(--rojo); transform:translateY(-1px); box-shadow:0 4px 12px rgba(232,25,25,0.28); }
     .cook-opt.selected { border-color:var(--rojo); box-shadow:0 0 0 1px var(--rojo); background:#251616; }
-    .cook-thumb { width:100%; height:56px; object-fit:cover; display:block; transition:transform .3s; }
+    .cook-thumb { width:100%; height:36px; object-fit:cover; display:block; transition:transform .3s; }
     .cook-opt:hover .cook-thumb { transform:scale(1.06); }
-    .heat-bar { display:flex; gap:2px; margin:.35rem 0 .2rem; justify-content:center; }
-    .heat-bar .flame { font-size:.68rem; opacity:.25; transition:opacity .2s; }
+    .heat-bar { display:flex; gap:1px; margin:.22rem 0 .12rem; justify-content:center; }
+    .heat-bar .flame { font-size:.48rem; opacity:.22; transition:opacity .2s; }
     .heat-bar .flame.on { opacity:1; }
-    .cook-name { font-family:'Lato',sans-serif; font-size:.63rem; font-weight:700; text-align:center; color:var(--texto2); line-height:1.2; text-transform:uppercase; letter-spacing:.8px; }
-    .cook-opt.selected .cook-name { color:var(--rojo); }
+    .cook-name { font-family:'Lato',sans-serif; font-size:.54rem; font-weight:700; text-align:center; color:var(--texto2); line-height:1.1; text-transform:uppercase; letter-spacing:.2px; padding:0 2px; word-break:break-word; }
+    .cook-opt.selected .cook-name { color:#ff8080; }
     .cook-temp-hint {
-      margin-top:.45rem; text-align:center; font-size:.7rem; color:#bbb;
-      background:#191919; border:1px solid #262626; border-radius:8px; padding:4px 8px;
+      margin-top:.4rem; text-align:center; font-size:.68rem; color:#bbb;
+      background:#191919; border:1px solid #262626; border-radius:8px; padding:4px 7px;
       transition:color .2s;
     }
 
@@ -406,6 +501,21 @@
     .card-footer { display:flex; justify-content:space-between; align-items:center; margin-top:.9rem; padding-top:.75rem; border-top:1px solid #2E2E2E; gap:.6rem; }
     .card-price { font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:1.8px; color:var(--rojo); line-height:1; }
     .card-price span { font-family:'Lato',sans-serif; font-size:.7rem; font-weight:400; color:#777; letter-spacing:1px; }
+    .card-price-tbd {
+      font-family:'Lato',sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.4px;
+      color:#fbbf24; background:rgba(245,158,11,0.12); border:1px dashed rgba(245,158,11,0.45);
+      padding:5px 10px; border-radius:10px;
+    }
+    .add-to-cart-btn.price-tbd-disabled {
+      background:#232018; color:#fbbf24; border:1px solid rgba(245,158,11,0.38); cursor:not-allowed;
+      font-size:.72rem;
+    }
+    .accordion-section.is-hidden-section { opacity:.56; border-style:dashed; }
+    .sec-hidden-pill {
+      display:inline-block; font-family:'Lato',sans-serif; font-size:.62rem; font-weight:700;
+      background:#7f1d1d; color:#fecaca; padding:2px 8px; border-radius:999px;
+      vertical-align:middle; margin-left:6px; letter-spacing:.8px;
+    }
 
     .add-to-cart-btn {
       background:var(--rojo); border:none; color:#fff;

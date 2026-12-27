@@ -48,6 +48,8 @@
       this.searchQuery = '';
       this.favSectionOpen = false;
       this.recommendedOpen = false;
+      this.proviInfoOpen = true;
+      this.proviSelectedTerm = data.DEFAULT_COOK_ID || 'medio';
       this.openSections = {};
       this.data.MENU.sections.forEach((_, idx) => { this.openSections[idx] = false; });
 
@@ -62,10 +64,10 @@
             return c;
           })
         : [];
-      this.overrides = readStore(global.localStorage, STORAGE_KEYS.OVERRIDES, { dishes: {} });
-      if (!this.overrides || typeof this.overrides.dishes !== 'object') {
-        this.overrides = { dishes: {} };
-      }
+      this.overrides = readStore(global.localStorage, STORAGE_KEYS.OVERRIDES, { dishes: {}, sections: {} });
+      if (!this.overrides || typeof this.overrides !== 'object') this.overrides = { dishes: {}, sections: {} };
+      if (!this.overrides.dishes || typeof this.overrides.dishes !== 'object') this.overrides.dishes = {};
+      if (!this.overrides.sections || typeof this.overrides.sections !== 'object') this.overrides.sections = {};
 
       const savedCustom = readStore(global.localStorage, STORAGE_KEYS.CUSTOM_DISHES, []);
       this.customDishes = Array.isArray(savedCustom) ? savedCustom : [];
@@ -175,6 +177,31 @@
       this.recommendedOpen = !this.recommendedOpen;
     }
 
+    toggleProviInfo() {
+      this.proviInfoOpen = !this.proviInfoOpen;
+    }
+
+    setProviTerm(termId) {
+      if (this.data.COOK_HINTS && this.data.COOK_HINTS[termId]) {
+        this.proviSelectedTerm = termId;
+      }
+    }
+
+    isSectionHidden(secIdx) {
+      const idx = Number(secIdx);
+      const sec = this.data.MENU.sections[idx];
+      if (!sec) return true;
+      const ovSec = this.overrides.sections && this.overrides.sections[String(idx)];
+      if (ovSec && typeof ovSec.hidden === 'boolean') return ovSec.hidden;
+      return !!sec.hidden;
+    }
+
+    setSectionHidden(secIdx, hidden) {
+      if (!this.overrides.sections) this.overrides.sections = {};
+      this.overrides.sections[String(Number(secIdx))] = { hidden: !!hidden };
+      return writeStore(global.localStorage, STORAGE_KEYS.OVERRIDES, this.overrides);
+    }
+
     /* ═══ STORE CONFIG & MIN ORDER ═══ */
     getWhatsAppPhone() {
       const raw = (this.storeConfig.whatsappPhone || this.data.WHATSAPP_PHONE || '51960400760');
@@ -265,13 +292,13 @@
         order: Number.isFinite(Number(ov.order)) ? Number(ov.order) : parsed.itemIdx * 10
       });
 
-      // 3-state status ('available' | 'soldout' | 'hidden') with backward compatibility
+      // 3-state status ('available' | 'soldout' | 'hidden') with base status fallback
       if (ov.status) {
         item.status = ov.status;
       } else if (ov.available === false) {
         item.status = 'hidden';
       } else {
-        item.status = 'available';
+        item.status = base.status || 'available';
       }
       item.available = item.status !== 'hidden';
 
@@ -283,6 +310,10 @@
       if (ov.hasSauce !== undefined) item.hasSauce = !!ov.hasSauce;
       if (ov.price !== undefined && ov.price !== '') {
         item.price = safeMoney(ov.price, base.price);
+        item.priceTbd = Number(item.price) <= 0 ? !!base.priceTbd : false;
+      } else {
+        item.priceTbd = !!base.priceTbd;
+        item.price = safeMoney(base.price, 0);
       }
       if (Array.isArray(base.sizes)) {
         item.sizes = base.sizes.map((s, sIdx) => {
@@ -324,8 +355,9 @@
     getRecommendedDishes() {
       const picks = [];
       this.data.MENU.sections.forEach((_, sIdx) => {
+        if (this.isSectionHidden(sIdx)) return;
         this.getSectionDishes(sIdx).forEach(item => {
-          if (item.status === 'hidden') return;
+          if (item.status === 'hidden' || item.priceTbd) return;
           if (item.flags && (item.flags.recommended || item.flags.bestSeller)) {
             picks.push(item);
           }
@@ -339,8 +371,9 @@
     getPromoDishes() {
       const picks = [];
       this.data.MENU.sections.forEach((_, sIdx) => {
+        if (this.isSectionHidden(sIdx)) return;
         this.getSectionDishes(sIdx).forEach(item => {
-          if (item.status === 'hidden') return;
+          if (item.status === 'hidden' || item.priceTbd) return;
           if (item.flags && (item.flags.promo || item.flags.isNew || item.flags.recommended)) {
             picks.push(item);
           }
@@ -415,7 +448,7 @@
     }
 
     resetAllOverrides() {
-      this.overrides = { dishes: {} };
+      this.overrides = { dishes: {}, sections: {} };
       return writeStore(global.localStorage, STORAGE_KEYS.OVERRIDES, this.overrides);
     }
 
@@ -476,7 +509,7 @@
         this.updateStoreConfig(payload.storeConfig);
       }
       if (payload.overrides && typeof payload.overrides.dishes === 'object') {
-        this.overrides = payload.overrides;
+        this.overrides = Object.assign({ dishes: {}, sections: {} }, payload.overrides);
         writeStore(global.localStorage, STORAGE_KEYS.OVERRIDES, this.overrides);
       }
       if (Array.isArray(payload.customDishes)) {
@@ -533,7 +566,7 @@
       const resolvedKey = dishKey || ((secIdx !== null && itemIdx !== null) ? this.getDishKey(secIdx, itemIdx) : null);
       if (resolvedKey) {
         const eff = this.getEffectiveDishByKey(resolvedKey);
-        if (!eff || eff.status !== 'available') return false;
+        if (!eff || eff.status !== 'available' || eff.priceTbd) return false;
       }
       const normExtras = Array.isArray(extraIds) ? extraIds.slice().sort() : [];
       const extrasSig = normExtras.join(',');
@@ -614,7 +647,7 @@
       const key = c.dishKey || (c.secIdx !== null && c.secIdx !== undefined && c.itemIdx !== null && c.itemIdx !== undefined ? `${c.secIdx}-${c.itemIdx}` : null);
       if (!key) return false;
       const item = this.getEffectiveDishByKey(key);
-      return !!(item && item.status === 'available');
+      return !!(item && item.status === 'available' && !item.priceTbd);
     }
 
     getCartTotals() {

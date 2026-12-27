@@ -93,14 +93,77 @@
       if (!item.hasCooking) return '';
       const u = model.getUi();
       const lang = model.currentLang;
-      const opts = model.data.COOKING_LEVELS.map((lvl, i) => `
-        <div class="cook-opt${i === 0 ? ' selected' : ''}" data-cook-id="${lvl.id}" data-full="${esc(lvl.full)}">
+      const defId = model.data.DEFAULT_COOK_ID || 'medio';
+      const opts = model.data.COOKING_LEVELS.map((lvl) => `
+        <div class="cook-opt${lvl.id === defId ? ' selected' : ''}" data-cook-id="${lvl.id}" data-full="${esc(lvl.full)}">
           <img class="cook-thumb" src="${esc(lvl.thumb)}" alt="${esc((lvl.name[lang] || lvl.name.es).replace('\n', ' '))}" loading="lazy"/>
-          <div class="heat-bar">${[1, 2, 3, 4].map(n => `<span class="flame${n <= lvl.heat ? ' on' : ''}">🔥</span>`).join('')}</div>
+          <div class="heat-bar">${[1, 2, 3, 4, 5].map(n => `<span class="flame${n <= lvl.heat ? ' on' : ''}">🔥</span>`).join('')}</div>
           <div class="cook-name">${(lvl.name[lang] || lvl.name.es).replace('\n', '<br/>')}</div>
         </div>`).join('');
-      const defHint = (model.data.COOK_HINTS.medio && model.data.COOK_HINTS.medio[lang]) || '';
+      const hintObj = model.data.COOK_HINTS[defId] || model.data.COOK_HINTS.medio || {};
+      const defHint = hintObj[lang] || hintObj.es || '';
       return `<div class="cooking-selector"><p class="cooking-label">${u.cookLabel}</p><div class="cook-opts">${opts}</div><div class="cook-temp-hint">🔥 ${esc(defHint)}</div></div>`;
+    }
+
+    buildProviInformaDashboard(model) {
+      const u = model.getUi();
+      const lang = model.currentLang;
+      const selTerm = model.proviSelectedTerm || model.data.DEFAULT_COOK_ID || 'medio';
+      const selObj = model.data.COOKING_LEVELS.find(l => l.id === selTerm) || model.data.COOKING_LEVELS[2] || model.data.COOKING_LEVELS[0];
+      const hintObj = model.data.COOK_HINTS[selObj.id] || {};
+      const hintTxt = hintObj[lang] || hintObj.es || '';
+      const isOpen = model.proviInfoOpen !== false;
+
+      const scaleTiles = model.data.COOKING_LEVELS.map(lvl => {
+        const active = lvl.id === selObj.id;
+        return `
+          <button type="button" class="provi-term-tile ${active ? 'active' : ''}" data-action="select-provi-term" data-term="${lvl.id}">
+            <span class="provi-term-dot" style="background:${esc(lvl.dotColor || '#e81919')}"></span>
+            <span class="provi-term-title">${esc((lvl.name[lang] || lvl.name.es).replace('\n', ' '))}</span>
+            <span class="provi-term-temp">${esc(lvl.temp || '')}</span>
+            <span class="provi-term-flames">${[1, 2, 3, 4, 5].map(n => `<span class="flame${n <= lvl.heat ? ' on' : ''}">🔥</span>`).join('')}</span>
+          </button>`;
+      }).join('');
+
+      return `
+        <section class="provi-dashboard ${isOpen ? 'open' : ''}" id="provi-informa-dashboard" aria-label="${esc(u.proviInfoKicker || 'La Provi Informa')}">
+          <div class="provi-dash-header">
+            <div class="provi-dash-brand-row">
+              <div class="provi-mini-logo" aria-hidden="true">
+                <svg class="provi-crest-svg" viewBox="0 0 36 36" width="34" height="34">
+                  <circle cx="18" cy="18" r="16.5" fill="#111111" stroke="#E81919" stroke-width="2"/>
+                  <path d="M18 6c2.6 4.1 6.4 6.7 6.4 11.4A6.4 6.4 0 0 1 18 24a6.4 6.4 0 0 1-6.4-6.6c0-2.9 1.6-5.2 3.1-7.1.3 2 1.6 3.1 2.7 3.1-.5-2.6-.2-5.1.6-7.4Z" fill="#E81919"/>
+                  <polygon points="18,25.2 19.3,28 22.4,28.4 20.1,30.4 20.7,33.4 18,31.9 15.3,33.4 15.9,30.4 13.6,28.4 16.7,28" fill="#FFFFFF"/>
+                </svg>
+                <div class="provi-logo-wordmark">
+                  <span class="provi-wm-main">LA PROVINCIAL</span>
+                  <span class="provi-wm-ribbon">COLORS ★ BARS</span>
+                </div>
+              </div>
+              <div class="provi-dash-titles">
+                <div class="provi-kicker-row">
+                  <span class="provi-kicker-pill">📢 ${esc(u.proviInfoKicker || 'LA PROVI INFORMA')}</span>
+                  <span class="provi-count-pill">${esc(u.proviInfoBadge || '5 Términos')}</span>
+                </div>
+                <h2>${esc(u.proviInfoTitle || '🔥 Guía de Términos a la Parrilla')}</h2>
+                <p class="provi-dash-sub">${esc(u.proviInfoSub || '')}</p>
+              </div>
+            </div>
+            <button type="button" class="provi-toggle-btn" data-action="toggle-provi-informa">
+              <span>${esc(isOpen ? (u.proviInfoToggleOpen || 'Ocultar guía') : (u.proviInfoToggleClosed || 'Ver guía de términos'))}</span>
+              <span class="provi-toggle-arrow">${isOpen ? '▲' : '▼'}</span>
+            </button>
+          </div>
+          <div class="provi-dash-body">
+            <div class="provi-info-visual-wrap">
+              <img class="provi-info-hero-img" src="assets/terminos-referencia.jpg" alt="${esc(u.proviInfoTitle || 'Guía visual de términos de carne')}" loading="lazy"/>
+            </div>
+            <div class="provi-terms-scale">${scaleTiles}</div>
+            <div class="provi-live-hint" id="provi-info-live-hint">
+              🔥 <strong>${esc((selObj.name[lang] || selObj.name.es).replace('\n', ' '))}:</strong> ${esc(hintTxt)}
+            </div>
+          </div>
+        </section>`;
     }
 
     buildSizeSelector(model, item) {
@@ -166,6 +229,9 @@
 
     buildCardFooterActionHTML(model, item, qty) {
       const u = model.getUi();
+      if (item.priceTbd) {
+        return `<button type="button" class="add-to-cart-btn price-tbd-disabled" disabled>${esc(u.priceTbdBtn || '⏳ Por confirmar')}</button>`;
+      }
       if (item.status === 'soldout') {
         return `<button type="button" class="add-to-cart-btn soldout-disabled" disabled>${u.soldOutBtn}</button>`;
       }
@@ -191,9 +257,10 @@
       const inCartQty = model.getDishCartQty(key);
       const isHidden = item.status === 'hidden';
       const isSoldOut = item.status === 'soldout';
+      const isTbd = !!item.priceTbd;
 
       return `
-        <div class="card ${inCartQty > 0 ? 'in-cart' : ''} ${isHidden ? 'is-hidden-dish' : ''} ${isSoldOut ? 'is-soldout' : ''}" data-key="${esc(key)}" data-sec="${secIdx}">
+        <div class="card ${inCartQty > 0 ? 'in-cart' : ''} ${isHidden ? 'is-hidden-dish' : ''} ${isSoldOut ? 'is-soldout' : ''} ${isTbd ? 'is-price-tbd' : ''}" data-key="${esc(key)}" data-sec="${secIdx}">
           <div class="photo-scene" data-key="${esc(key)}" data-sec="${secIdx}">
             <div class="photo-inner">
               <img class="img-base" src="${esc(item.img)}" alt="${esc(iName)}" draggable="false" loading="lazy"/>
@@ -216,7 +283,9 @@
             <div class="card-name">${esc(iName)}</div>
             <div class="card-desc">${esc(iDesc)}</div>
             <div class="card-footer">
-              <div class="card-price" data-base="${esc(item.price)}">S/ ${esc(item.price)} <span>${u.soles}</span></div>
+              ${isTbd
+                ? `<div class="card-price card-price-tbd">${esc(u.priceTbdLabel || 'Precio por confirmar')}</div>`
+                : `<div class="card-price" data-base="${esc(item.price)}">S/ ${esc(item.price)} <span>${u.soles}</span></div>`}
               <div class="card-action-slot">${this.buildCardFooterActionHTML(model, item, inCartQty)}</div>
             </div>
           </div>
@@ -224,15 +293,18 @@
     }
 
     itemMatchesFilters(model, secIdx, item) {
+      if (model.isSectionHidden(secIdx) && !model.isAdmin) return false;
       if (item.status === 'hidden' && !model.isAdmin) return false;
+      const sec = model.data.MENU.sections[secIdx];
       const lang = model.currentLang;
       if (model.activeFilter === 'grill' && !item.hasCooking) return false;
       if (model.activeFilter === 'value') {
+        if (item.priceTbd) return false;
         const isPromoFlag = item.flags && item.flags.promo;
         const sb = model.data.SMART_BADGES[item.name.es];
         if (!isPromoFlag && (!sb || sb.cls !== 'badge-precio') && parseFloat(item.price) > 35) return false;
       }
-      if (model.activeFilter === 'drinks' && secIdx !== model.data.MENU.sections.length - 1) return false;
+      if (model.activeFilter === 'drinks' && !(sec && sec.isDrinks)) return false;
       if (model.searchQuery) {
         const q = model.searchQuery.toLowerCase();
         const n = (item.name[lang] || item.name.es).toLowerCase();
@@ -266,6 +338,17 @@
       if (!app) return;
       app.innerHTML = '';
       const isFiltering = model.activeFilter !== 'all' || model.searchQuery.length > 0;
+
+      // 0. Dashboard "La Provi Informa" — 5 Términos de Cocción
+      if (!isFiltering || model.activeFilter === 'grill') {
+        const dashWrap = document.createElement('div');
+        dashWrap.innerHTML = this.buildProviInformaDashboard(model);
+        if (dashWrap.firstElementChild) {
+          app.appendChild(dashWrap.firstElementChild);
+        } else {
+          app.innerHTML += this.buildProviInformaDashboard(model);
+        }
+      }
 
       // 1. Recommended House Picks Spotlight (commercial upsell)
       if (!isFiltering) {
@@ -337,6 +420,8 @@
       // 3. Regular Menu Sections
       let totalMatched = 0;
       model.data.MENU.sections.forEach((sec, idx) => {
+        const secHidden = model.isSectionHidden(idx);
+        if (secHidden && !model.isAdmin) return;
         const matchedItems = model.getSectionDishes(idx)
           .filter(item => this.itemMatchesFilters(model, idx, item));
 
@@ -351,7 +436,7 @@
         const isChefSpecial = !!sec.isChefSpecial;
 
         const secDiv = document.createElement('div');
-        secDiv.className = `accordion-section ${isGrill ? 'grill-fire' : ''} ${isChefSpecial ? 'chef-specials' : ''} ${isOpen ? 'open' : ''}`;
+        secDiv.className = `accordion-section ${isGrill ? 'grill-fire' : ''} ${isChefSpecial ? 'chef-specials' : ''} ${secHidden ? 'is-hidden-section' : ''} ${isOpen ? 'open' : ''}`;
         secDiv.id = `acc-section-${idx}`;
 
         secDiv.innerHTML = `
@@ -360,7 +445,7 @@
             <div class="acc-header-left">
               <span class="acc-icon">${icon}</span>
               <div class="acc-title-group">
-                <h2>${esc(secTitle)}</h2>
+                <h2>${esc(secTitle)}${secHidden ? ' <span class="sec-hidden-pill">Oculta</span>' : ''}</h2>
                 <div class="acc-sub">${esc(secSub)}</div>
               </div>
             </div>
@@ -637,8 +722,9 @@
 
       let cookId = '';
       if (item.hasCooking) {
+        const defCook = model.data.DEFAULT_COOK_ID || 'medio';
         const selCook = cardEl ? cardEl.querySelector('.cook-opt.selected') : null;
-        cookId = selCook ? selCook.dataset.cookId : model.data.COOKING_LEVELS[0].id;
+        cookId = selCook ? selCook.dataset.cookId : defCook;
       }
       let sauceId = '';
       if (item.hasSauce && Array.isArray(model.data.PASTA_SAUCES) && model.data.PASTA_SAUCES[0]) {
@@ -650,7 +736,7 @@
 
     openCustomizeModal(model, dishKey, initialSel) {
       const item = model.getEffectiveDishByKey(dishKey);
-      if (!item || item.status !== 'available') return;
+      if (!item || item.status !== 'available' || item.priceTbd) return;
       const u = model.getUi();
       const lang = model.currentLang;
       const body = document.getElementById('customize-modal-body');
@@ -660,7 +746,8 @@
       const basePrice = Number(initialSel ? initialSel.price : item.price);
       const sizeLabel = (initialSel && initialSel.sizeLabel) || (item.hasSizes && item.sizes[0] ? item.sizes[0].label : '');
       const weight = (initialSel && initialSel.weight) || item.weight || '';
-      const cookId = item.hasCooking ? ((initialSel && initialSel.cookId) || model.data.COOKING_LEVELS[0].id) : '';
+      const defCook = model.data.DEFAULT_COOK_ID || 'medio';
+      const cookId = item.hasCooking ? ((initialSel && initialSel.cookId) || defCook) : '';
       const sauceId = item.hasSauce && Array.isArray(model.data.PASTA_SAUCES) && model.data.PASTA_SAUCES[0]
         ? ((initialSel && initialSel.sauceId) || model.data.PASTA_SAUCES[0].id)
         : '';
@@ -805,6 +892,8 @@
       const sauceTxt = model.getSauceLabel(sel.sauceId);
       const isFav = model.favorites.includes(dishKey);
       const isSoldOut = item.status === 'soldout';
+      const isTbd = !!item.priceTbd;
+      const defCook = model.data.DEFAULT_COOK_ID || 'medio';
 
       const sizeHTML = item.hasSizes && Array.isArray(item.sizes) ? `
         <div class="size-selector" style="border-radius:12px;margin-bottom:.8rem;border:1px solid #2c2c2c;">
@@ -824,10 +913,10 @@
           <p class="cooking-label">${u.cookLabel}</p>
           <div class="cook-opts">
             ${model.data.COOKING_LEVELS.map(lvl => `
-              <div class="cook-opt ${lvl.id === (sel.cookId || model.data.COOKING_LEVELS[0].id) ? 'selected' : ''}"
+              <div class="cook-opt ${lvl.id === (sel.cookId || defCook) ? 'selected' : ''}"
                    data-action="modal-cook" data-cook-id="${lvl.id}" data-full="${esc(lvl.full)}">
                 <img class="cook-thumb" src="${esc(lvl.thumb)}" alt=""/>
-                <div class="heat-bar">${[1, 2, 3, 4].map(n => `<span class="flame${n <= lvl.heat ? ' on' : ''}">🔥</span>`).join('')}</div>
+                <div class="heat-bar">${[1, 2, 3, 4, 5].map(n => `<span class="flame${n <= lvl.heat ? ' on' : ''}">🔥</span>`).join('')}</div>
                 <div class="cook-name">${(lvl.name[lang] || lvl.name.es).replace('\n', '<br/>')}</div>
               </div>`).join('')}
           </div>
@@ -861,7 +950,7 @@
           ${sel.weight ? `<span id="modal-weight-pill">⚖️ ${u.modalWeight}: ${esc(sel.weight)}</span>` : ''}
           ${cookTxt ? `<span id="modal-cook-pill">🔥 ${esc(cookTxt)}</span>` : ''}
           ${sauceTxt ? `<span id="modal-sauce-pill">🍝 ${esc(sauceTxt)}</span>` : ''}
-          <span id="modal-price-pill">💰 S/ ${Number(sel.price).toFixed(2)}</span>
+          <span id="modal-price-pill">💰 ${isTbd ? esc(u.priceTbdLabel || 'Precio por confirmar') : `S/ ${Number(sel.price).toFixed(2)}`}</span>
         </div>
         ${sizeHTML}
         ${cookHTML}
@@ -881,9 +970,11 @@
           </div>` : ''}
         <div class="photo-modal-actions">
           <button type="button" class="top-pill-btn" data-action="detail-to-cart">${u.viewCartBtn}</button>
-          ${isSoldOut
-            ? `<button type="button" class="add-to-cart-btn soldout-disabled" disabled>${u.soldOutBtn}</button>`
-            : `<button type="button" class="add-to-cart-btn" id="modal-add-btn" data-action="modal-add-cart" data-key="${esc(dishKey)}">${u.addBtn}</button>`}
+          ${isTbd
+            ? `<button type="button" class="add-to-cart-btn price-tbd-disabled" disabled>${esc(u.priceTbdBtn || '⏳ Por confirmar')}</button>`
+            : isSoldOut
+              ? `<button type="button" class="add-to-cart-btn soldout-disabled" disabled>${u.soldOutBtn}</button>`
+              : `<button type="button" class="add-to-cart-btn" id="modal-add-btn" data-action="modal-add-cart" data-key="${esc(dishKey)}">${u.addBtn}</button>`}
         </div>`;
 
       model.detailSelection = { dishKey, secIdx: item.secIdx, price: sel.price, sizeLabel: sel.sizeLabel, weight: sel.weight, cookId: sel.cookId, sauceId: sel.sauceId };
@@ -991,7 +1082,8 @@
       if (!opts.length) return;
       const imgCook = card.querySelector('.img-cooking');
       const hintEl = card.querySelector('.cook-temp-hint');
-      let selected = opts[0] || null;
+      let selected = card.querySelector('.cook-opt.selected') || opts[0] || null;
+      let userClicked = false;
       const updateHint = (cookId) => {
         if (!hintEl) return;
         const h = model.data.COOK_HINTS[cookId];
@@ -1006,13 +1098,14 @@
           updateHint(opt.dataset.cookId);
         });
         opt.addEventListener('mouseleave', () => {
-          if (!selected || selected === opts[0]) imgCook.classList.remove('visible');
-          else { imgCook.src = selected.dataset.full; }
+          if (!userClicked) imgCook.classList.remove('visible');
+          else if (selected) { imgCook.src = selected.dataset.full; }
           if (selected) updateHint(selected.dataset.cookId);
         });
         opt.addEventListener('click', (e) => {
           e.stopPropagation();
           selected = opt;
+          userClicked = true;
           opts.forEach(o => o.classList.remove('selected'));
           opt.classList.add('selected');
           imgCook.src = src;

@@ -93,12 +93,13 @@
       const rows = [];
       model.data.MENU.sections.forEach((sec, sIdx) => {
         if (model.adminSectionFilter !== 'all' && String(model.adminSectionFilter) !== String(sIdx)) return;
+        const secHidden = model.isSectionHidden(sIdx);
         model.getSectionDishes(sIdx).forEach(item => {
           const nEs = (item.name.es || '').toLowerCase();
           const nCur = (item.name[lang] || '').toLowerCase();
           const secTitle = (sec.title.es || '').toLowerCase();
           if (q && !nEs.includes(q) && !nCur.includes(q) && !secTitle.includes(q)) return;
-          rows.push({ sIdx, secTitle: sec.title.es, item });
+          rows.push({ sIdx, secTitle: sec.title.es + (secHidden ? ' (Sección oculta)' : ''), item });
         });
       });
       return rows;
@@ -138,6 +139,7 @@
         name: Object.assign({ es: '', en: '', fr: '', it: '' }, item.name),
         desc: Object.assign({ es: '', en: '', fr: '', it: '' }, item.desc),
         price: item.price,
+        priceTbd: !!item.priceTbd,
         sizes: Array.isArray(item.sizes) ? item.sizes.map(s => Object.assign({}, s)) : null,
         weight: item.weight || '',
         order: typeof item.order === 'number' ? item.order : 0,
@@ -167,7 +169,7 @@
             </div>`).join('')}
         </div>` : `
         <div class="res-field">
-          <label>Precio (S/)</label>
+          <label>Precio (S/) ${d.priceTbd ? '<span style="color:#fbbf24;">(Por confirmar)</span>' : ''}</label>
           <input type="number" step="0.50" min="0" class="admin-input" id="cms-dish-price" value="${esc(d.price)}"/>
         </div>`;
 
@@ -265,14 +267,17 @@
 
       const sectionsOpts = [`<option value="all">Todas las secciones</option>`].concat(
         model.data.MENU.sections.map((sec, idx) =>
-          `<option value="${idx}" ${String(model.adminSectionFilter) === String(idx) ? 'selected' : ''}>${esc(sec.title.es)}</option>`
+          `<option value="${idx}" ${String(model.adminSectionFilter) === String(idx) ? 'selected' : ''}>${esc(sec.title.es)}${model.isSectionHidden(idx) ? ' (Oculta)' : ''}</option>`
         )
       ).join('');
+      const selSecIdx = model.adminSectionFilter !== 'all' ? Number(model.adminSectionFilter) : null;
+      const selSecHidden = selSecIdx !== null ? model.isSectionHidden(selSecIdx) : false;
 
       const rows = this.getFilteredDishes(model);
       const listHtml = rows.map(({ secTitle, item }) => {
         const key = item.dishKey;
         const statusLbl = item.status === 'soldout' ? '❌ Agotado' : (item.status === 'hidden' ? '🚫 Oculto' : '✅ Disponible');
+        const priceTxt = item.priceTbd ? '⏳ Por confirmar' : `S/ ${esc(item.price)}`;
         const flagTags = [
           item.flags && item.flags.recommended ? '⭐' : '',
           item.flags && item.flags.bestSeller ? '🔥' : '',
@@ -285,7 +290,7 @@
             <img class="admin-dish-thumb" src="${esc(item.img)}" alt="${esc(item.name.es)}"/>
             <div class="admin-dish-info">
               <div class="admin-dish-title">${esc(item.name.es)} ${flagTags}</div>
-              <div class="admin-dish-sub">${esc(secTitle)} · S/ ${esc(item.price)} · ${statusLbl}</div>
+              <div class="admin-dish-sub">${esc(secTitle)} · ${priceTxt} · ${statusLbl}</div>
             </div>
             <div class="admin-dish-fields">
               <select class="admin-select" data-action="admin-quick-status" data-key="${esc(key)}">
@@ -301,6 +306,7 @@
       return `
         <div class="admin-controls-row">
           <select class="admin-select" id="admin-sec-filter">${sectionsOpts}</select>
+          ${selSecIdx !== null ? `<button type="button" class="admin-btn-sm ${selSecHidden ? 'success' : ''}" data-action="admin-toggle-section" data-sec="${selSecIdx}">${selSecHidden ? '👁️ Mostrar sección' : '🚫 Ocultar sección'}</button>` : ''}
           <input type="text" class="admin-input" id="admin-search-input" style="flex:1;min-width:160px;" placeholder="Buscar plato..." value="${esc(model.adminSearch)}"/>
           <button type="button" class="admin-btn-sm success" data-action="admin-new-dish">➕ Nuevo plato</button>
           <button type="button" class="admin-btn-sm" data-action="admin-reset-all">↺ Restaurar base</button>

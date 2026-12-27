@@ -282,6 +282,39 @@
           }
           break;
         }
+        case 'toggle-provi-informa': {
+          m.toggleProviInfo();
+          const dashEl = document.getElementById('provi-informa-dashboard');
+          if (dashEl) {
+            const u = m.getUi();
+            dashEl.classList.toggle('open', m.proviInfoOpen);
+            const btnSpans = target.querySelectorAll('span');
+            if (btnSpans[0]) btnSpans[0].textContent = m.proviInfoOpen ? (u.proviInfoToggleOpen || 'Ocultar guía') : (u.proviInfoToggleClosed || 'Ver guía de términos');
+            if (btnSpans[1]) btnSpans[1].textContent = m.proviInfoOpen ? '▲' : '▼';
+          } else {
+            v.renderMenu(m, this.handleOpenDetail.bind(this));
+          }
+          break;
+        }
+        case 'select-provi-term': {
+          const termId = target.dataset.term || 'medio';
+          m.setProviTerm(termId);
+          const dashEl = document.getElementById('provi-informa-dashboard');
+          if (dashEl) {
+            dashEl.querySelectorAll('.provi-term-tile').forEach(btn => {
+              btn.classList.toggle('active', btn.dataset.term === termId);
+            });
+            const hintEl = document.getElementById('provi-info-live-hint');
+            const lvl = (m.data.COOKING_LEVELS || []).find(l => l.id === termId);
+            const hintObj = (m.data.COOK_HINTS || {})[termId] || {};
+            const lang = m.currentLang;
+            if (hintEl && lvl) {
+              const titleTxt = (lvl.name[lang] || lvl.name.es || '').replace('\n', ' ');
+              hintEl.innerHTML = `🔥 <strong>${titleTxt}:</strong> ${hintObj[lang] || hintObj.es || ''}`;
+            }
+          }
+          break;
+        }
         case 'toggle-section': {
           const secIdx = Number(target.dataset.sec);
           m.toggleSection(secIdx);
@@ -320,7 +353,7 @@
         case 'add-card-cart': {
           const dishKey = target.dataset.key;
           const item = m.getEffectiveDishByKey(dishKey);
-          if (!item || item.status !== 'available') return;
+          if (!item || item.status !== 'available' || item.priceTbd) return;
           const sel = v.getCardSelection(m, target.closest('.card'), dishKey);
 
           if (m.isSectionCustomizable(item.secIdx)) {
@@ -409,7 +442,7 @@
           const delta = Number(target.dataset.delta);
           if (delta > 0) {
             const item = m.getEffectiveDishByKey(dishKey);
-            if (!item || item.status !== 'available') return;
+            if (!item || item.status !== 'available' || item.priceTbd) return;
             const sel = v.getCardSelection(m, target.closest('.card'), dishKey);
             if (m.isSectionCustomizable(item.secIdx)) {
               v.openCustomizeModal(m, dishKey, sel);
@@ -503,7 +536,7 @@
         case 'modal-add-cart': {
           const key = target.dataset.key;
           const item = m.getEffectiveDishByKey(key);
-          if (!item || item.status !== 'available') return;
+          if (!item || item.status !== 'available' || item.priceTbd) return;
           const ds = m.detailSelection || { dishKey: key, secIdx: item.secIdx, price: parseFloat(item.price), sizeLabel: '', weight: '', cookId: '', sauceId: '' };
           if (m.isSectionCustomizable(item.secIdx)) {
             v.closeModal('detail-modal');
@@ -520,14 +553,15 @@
         case 'promo-add-cart': {
           const key = target.dataset.key;
           const item = m.getEffectiveDishByKey(key);
-          if (!item || item.status !== 'available') return;
+          if (!item || item.status !== 'available' || item.priceTbd) return;
+          const defCook = m.data.DEFAULT_COOK_ID || 'medio';
           const defSauce = item.hasSauce && m.data.PASTA_SAUCES && m.data.PASTA_SAUCES[0] ? m.data.PASTA_SAUCES[0].id : '';
           if (m.isSectionCustomizable(item.secIdx)) {
             v.closeModal('promos-modal');
-            v.openCustomizeModal(m, key, { price: Number(item.price), sizeLabel: '', weight: item.weight || '', cookId: item.hasCooking ? 'medio' : '', sauceId: defSauce });
+            v.openCustomizeModal(m, key, { price: Number(item.price), sizeLabel: '', weight: item.weight || '', cookId: item.hasCooking ? defCook : '', sauceId: defSauce });
             return;
           }
-          m.addToCart({ dishKey: key, secIdx: item.secIdx, weight: item.weight || '', cookId: item.hasCooking ? 'medio' : '', sauceId: defSauce, price: Number(item.price) });
+          m.addToCart({ dishKey: key, secIdx: item.secIdx, weight: item.weight || '', cookId: item.hasCooking ? defCook : '', sauceId: defSauce, price: Number(item.price) });
           v.renderCart(m);
           v.pulseCartBtn();
           target.textContent = m.getUi().addedToast;
@@ -625,8 +659,17 @@
           m.adminEditingKey = null;
           m.adminDraft = null;
           this.refreshMenu();
-          av.render(m, '↺ Platos base restaurados');
+          av.render(m, '↺ Platos y secciones restaurados a valores base');
           break;
+
+        case 'admin-toggle-section': {
+          const secIdx = Number(target.dataset.sec);
+          const nextHidden = !m.isSectionHidden(secIdx);
+          m.setSectionHidden(secIdx, nextHidden);
+          this.refreshMenu();
+          av.render(m, nextHidden ? '🚫 Sección ocultada de la carta pública' : '👁️ Sección visible nuevamente en la carta');
+          break;
+        }
 
         case 'admin-clear-table':
           m.setDetectedTable('');

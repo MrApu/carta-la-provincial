@@ -3,6 +3,34 @@
 
 const COOKING_LEVELS = [
   {
+    "id": "blue",
+    "name": {
+      "es": "Blue",
+      "en": "Blue\nRare",
+      "fr": "Bleu",
+      "it": "Al Sangue\n(Blue)"
+    },
+    "heat": 1,
+    "temp": "45–49°C",
+    "dotColor": "#991b1b",
+    "thumb": "assets/cook-blue.jpg",
+    "full": "assets/cook-blue.jpg"
+  },
+  {
+    "id": "jugoso",
+    "name": {
+      "es": "Jugoso",
+      "en": "Juicy\nRare",
+      "fr": "Saignant",
+      "it": "Succoso"
+    },
+    "heat": 2,
+    "temp": "52–54°C",
+    "dotColor": "#dc2626",
+    "thumb": "assets/cook-jugoso.jpg",
+    "full": "assets/cook-jugoso.jpg"
+  },
+  {
     "id": "medio",
     "name": {
       "es": "Término\nMedio",
@@ -10,35 +38,42 @@ const COOKING_LEVELS = [
       "fr": "À Point",
       "it": "Cottura\nMedia"
     },
-    "heat": 2,
-    "thumb": "https://images.unsplash.com/photo-1558030006-450675393462?w=200&h=120&fit=crop&auto=format",
-    "full": "https://images.unsplash.com/photo-1558030006-450675393462?w=800&h=540&fit=crop&auto=format"
+    "heat": 3,
+    "temp": "57–60°C",
+    "dotColor": "#ef4444",
+    "thumb": "assets/cook-medio.jpg",
+    "full": "assets/cook-medio.jpg"
   },
   {
     "id": "tresC",
     "name": {
       "es": "3/4",
-      "en": "Medium Well",
-      "fr": "Presque Bien",
-      "it": "Al\nPunto (3/4)"
+      "en": "Medium\nWell",
+      "fr": "Presque\nBien",
+      "it": "Al Punto\n(3/4)"
     },
-    "heat": 3,
-    "thumb": "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=200&h=120&fit=crop&auto=format",
-    "full": "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&h=540&fit=crop&auto=format"
+    "heat": 4,
+    "temp": "63–68°C",
+    "dotColor": "#e07a5f",
+    "thumb": "assets/cook-tresc.jpg",
+    "full": "assets/cook-tresc.jpg"
   },
   {
     "id": "bien",
     "name": {
       "es": "Bien\nCocido",
-      "en": "Well Done",
-      "fr": "Bien Cuit",
+      "en": "Well\nDone",
+      "fr": "Bien\nCuit",
       "it": "Ben\nCotto"
     },
-    "heat": 4,
-    "thumb": "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=200&h=120&fit=crop&auto=format",
-    "full": "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=800&h=540&fit=crop&auto=format"
+    "heat": 5,
+    "temp": "71°C+",
+    "dotColor": "#78350f",
+    "thumb": "assets/cook-bien.jpg",
+    "full": "assets/cook-bien.jpg"
   }
 ];
+const DEFAULT_COOK_ID = 'medio';
 
 // ════════════════════════════════════
 //  MENÚ (14 SECCIONES · INCLUYE PASTAS Y ESPECIALES DE LA PROVI Y EL CHE)
@@ -379,37 +414,18 @@ const MENU = {
       "items": [
         {
           "name": {
-            "es": "Lomo",
-            "en": "Tenderloin",
-            "fr": "Filet de Bœuf",
-            "it": "Lomo (Lombata di Manzo)"
+            "es": "Lomo / Lomo Fino",
+            "en": "Tenderloin & Filet Mignon",
+            "fr": "Filet de Bœuf & Filet Mignon",
+            "it": "Lomo / Filetto di Manzo"
           },
           "desc": {
-            "es": "Corte lumbar tierno y magro de res a la parrilla, sal gruesa, chimichurri y guarnición.",
-            "en": "Tender lean beef loin grilled over coals with coarse salt, chimichurri and side.",
-            "fr": "Filet de bœuf maigre et tendre au grill, gros sel, chimichurri et garniture.",
-            "it": "Taglio lombare tenero e magro alla brace con sale grosso, chimichurri e contorno."
+            "es": "Corte tierno y magro de lomo o corazón de lomo fino a la parrilla con sal gruesa, mantequilla de hierbas y chimichurri.",
+            "en": "Ultra-tender beef tenderloin / filet mignon grilled over coals with herb butter, coarse salt and chimichurri.",
+            "fr": "Filet de bœuf tendre et cœur de filet mignon grillés, beurre aux herbes, gros sel et chimichurri.",
+            "it": "Taglio tenero di lomo e cuore di filetto alla brace con burro alle erbe, sale grosso e chimichurri."
           },
-          "price": "65.00",
-          "badge": "",
-          "weight": "350 gramos",
-          "hasCooking": true,
-          "img": "https://images.unsplash.com/photo-1558030006-450675393462?w=800&h=540&fit=crop&auto=format"
-        },
-        {
-          "name": {
-            "es": "Lomo Fino",
-            "en": "Filet Mignon",
-            "fr": "Filet Mignon",
-            "it": "Filetto Mignon (Lomo Fino)"
-          },
-          "desc": {
-            "es": "Corazón de lomo fino ultra tierno a la brasa con mantequilla de hierbas, sal de Maras y chimichurri.",
-            "en": "Ultra-tender center-cut filet mignon grilled with herb butter, Maras salt and chimichurri.",
-            "fr": "Cœur de filet mignon ultra-tendre, beurre aux herbes, sel de Maras et chimichurri.",
-            "it": "Cuore di filetto mignon tenerissimo alla brace con burro alle erbe e sale di Maras."
-          },
-          "price": "72.00",
+          "price": "55.00",
           "badge": "✨ Premium",
           "weight": "350 gramos",
           "hasCooking": true,
@@ -417,10 +433,10 @@ const MENU = {
         },
         {
           "name": {
-            "es": "Bife de Chorizo",
-            "en": "Sirloin Steak",
+            "es": "Bife Chorizo",
+            "en": "Sirloin Steak (Bife Chorizo)",
             "fr": "Faux-Filet Argentin",
-            "it": "Bife de Chorizo (Controfiletto)"
+            "it": "Bife Chorizo (Controfiletto)"
           },
           "desc": {
             "es": "Bife ancho argentino de lomo alto con grasa dorada a la brasa, sal parrillera y chimichurri.",
@@ -428,7 +444,7 @@ const MENU = {
             "fr": "Faux-filet argentin avec gras croustillant, gros sel et chimichurri maison.",
             "it": "Controfiletto argentino con crosta dorata alla brace, sale grosso e chimichurri."
           },
-          "price": "68.00",
+          "price": "50.00",
           "badge": "🇦🇷 Estrella",
           "weight": "350 gramos",
           "hasCooking": true,
@@ -447,7 +463,7 @@ const MENU = {
             "fr": "Filet et faux-filet séparés par l’os en T au feu vif, gros sel et chimichurri.",
             "it": "Filetto e controfiletto uniti dall’osso a T sulla brace con sale grosso e chimichurri."
           },
-          "price": "88.00",
+          "price": "70.00",
           "badge": "💎 Clásico",
           "weight": "450 gramos",
           "hasCooking": true,
@@ -455,10 +471,10 @@ const MENU = {
         },
         {
           "name": {
-            "es": "Tiradazado",
-            "en": "Tiradazado Cut",
-            "fr": "Coupe Tiradazado",
-            "it": "Tiradazado (Asado di Striscia)"
+            "es": "Tira de Asado",
+            "en": "Grilled Beef Short Ribs (Tira de Asado)",
+            "fr": "Plat de Côtes Grillé (Tira de Asado)",
+            "it": "Tira de Asado (Costine di Manzo)"
           },
           "desc": {
             "es": "Tira de costilla de res con hueso a cocción lenta sobre brasas, sal parrillera y chimichurri.",
@@ -466,7 +482,7 @@ const MENU = {
             "fr": "Travers de bœuf avec os cuit lentement sur braises, gros sel et chimichurri.",
             "it": "Asado di costine di manzo con osso a cottura lenta, sale grosso e chimichurri."
           },
-          "price": "72.00",
+          "price": "70.00",
           "badge": "",
           "weight": "500 gramos",
           "hasCooking": true,
@@ -481,11 +497,11 @@ const MENU = {
           },
           "desc": {
             "es": "Corte jugoso de falda con piel exterior crocante dorada a las brasas, limón y chimichurri.",
-            "en": "Juicy Argentine flank steak with crispy seared fat crust, lemon and chimichurri.",
+            "en": "Juicy Argentine flank steak with crisp seared fat crust, lemon and chimichurri.",
             "fr": "Bavette argentine juteuse à croûte dorée sur braises, citron et chimichurri.",
             "it": "Bavetta argentina succulenta con crosta croccante alla brace, limone e chimichurri."
           },
-          "price": "70.00",
+          "price": "68.00",
           "badge": "",
           "weight": "450 gramos",
           "hasCooking": true,
@@ -493,7 +509,7 @@ const MENU = {
         },
         {
           "name": {
-            "es": "Churrasco Argentino",
+            "es": "Churrasco",
             "en": "Argentine Churrasco",
             "fr": "Churrasco Argentin",
             "it": "Churrasco Argentino"
@@ -504,7 +520,7 @@ const MENU = {
             "fr": "Fine tranche de bœuf saisie à feu vif, chimichurri, pommes rustiques et salade.",
             "it": "Fettina di manzo scottata a fuoco vivo con chimichurri, patate rustiche e insalata."
           },
-          "price": "62.00",
+          "price": "52.00",
           "badge": "",
           "weight": "400 gramos",
           "hasCooking": true,
@@ -518,28 +534,28 @@ const MENU = {
             "it": "Bistecca Tomahawk"
           },
           "desc": {
-            "es": "Ribeye marmoleado con hueso largo sellado a la brasa, romero fresco, ajo y sal de Maras (500 g o 1 Kg).",
+            "es": "Ribeye marmoleado con hueso largo sellado a la brasa, romero fresco, ajo y sal de Maras (1/2 Kg o 1 Kg).",
             "en": "Bone-in marbled ribeye steak grilled with rosemary, garlic and Maras salt (500g or 1kg).",
             "fr": "Entrecôte persillée avec os long grillée au romarin, ail et sel de Maras (500g ou 1Kg).",
             "it": "Costata ribeye marezzata con osso lungo al rosmarino, aglio e sale di Maras (500g o 1Kg)."
           },
-          "price": "145.00",
+          "price": "75.00",
           "badge": "👑 El Rey",
-          "weight": "500 gramos",
+          "weight": "500 gramos (1/2 Kg)",
           "hasCooking": true,
           "img": "https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=800&h=540&fit=crop&auto=format",
           "hasSizes": true,
           "sizes": [
             {
-              "label": "500 g",
-              "price": "145.00",
-              "priceDisplay": "S/ 145.00",
+              "label": "1/2 Kg (500 g)",
+              "price": "75.00",
+              "priceDisplay": "S/ 75.00",
               "weight": "500 gramos"
             },
             {
               "label": "1 Kg",
-              "price": "275.00",
-              "priceDisplay": "S/ 275.00",
+              "price": "125.00",
+              "priceDisplay": "S/ 125.00",
               "weight": "1 Kilogramo"
             }
           ]
@@ -552,16 +568,35 @@ const MENU = {
             "it": "Entraña (Diaframma alla Griglia)"
           },
           "desc": {
-            "es": "Diafragma de res a fuego alto, exterior crocante, centro jugoso, sal gruesa y chimichurri.",
-            "en": "High-heat skirt steak with crisp sear, juicy center, coarse salt and chimichurri.",
-            "fr": "Hampe de bœuf saisie à feu vif, extérieur croustillant, cœur juteux et chimichurri.",
-            "it": "Diaframma di manzo a fiamma viva, crosta croccante, cuore succulento e chimichurri."
+            "es": "Diafragma de res (500g) a fuego alto, exterior crocante, centro jugoso, sal gruesa y chimichurri.",
+            "en": "High-heat 500g skirt steak with crisp sear, juicy center, coarse salt and chimichurri.",
+            "fr": "Hampe de bœuf (500g) saisie à feu vif, extérieur croustillant, cœur juteux et chimichurri.",
+            "it": "Diaframma di manzo (500g) a fiamma viva, crosta croccante, cuore succulento e chimichurri."
           },
-          "price": "65.00",
+          "price": "62.00",
           "badge": "🔥 Favorito",
-          "weight": "350 gramos",
+          "weight": "500 gramos",
           "hasCooking": true,
           "img": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&h=540&fit=crop&auto=format"
+        },
+        {
+          "name": {
+            "es": "Picaña",
+            "en": "Top Sirloin Cap (Picaña)",
+            "fr": "Picanha au Grill",
+            "it": "Picanha alla Brace"
+          },
+          "desc": {
+            "es": "Tapa de cuadril (350g) con cobertura de grasa dorada y crujiente sobre brasas, sal parrillera y chimichurri.",
+            "en": "350g top sirloin cap with crisp seared fat crust over hardwood embers, grill salt and chimichurri.",
+            "fr": "Picanha (350g) à croûte de gras dorée et croustillante sur braises, gros sel et chimichurri.",
+            "it": "Codone di manzo (350g) con crosta dorata e croccante alla brace, sale grosso e chimichurri."
+          },
+          "price": "50.00",
+          "badge": "🆕 Nuevo",
+          "weight": "350 gramos",
+          "hasCooking": true,
+          "img": "https://images.unsplash.com/photo-1558030006-450675393462?w=800&h=540&fit=crop&auto=format"
         },
         {
           "name": {
@@ -580,6 +615,7 @@ const MENU = {
           "badge": "",
           "weight": "400 gramos",
           "hasCooking": true,
+          "status": "hidden",
           "img": "https://images.unsplash.com/photo-1484980972926-edee96e0960d?w=800&h=540&fit=crop&auto=format"
         }
       ]
@@ -613,7 +649,7 @@ const MENU = {
             "fr": "Flanc de porc grillé au citron frais, sel marin et chimichurri.",
             "it": "Matambre di maiale croccante alla brace con limone, sale marino e chimichurri."
           },
-          "price": "52.00",
+          "price": "45.00",
           "badge": "🔥 Favorito",
           "weight": "400 gramos",
           "hasCooking": true,
@@ -632,7 +668,7 @@ const MENU = {
             "fr": "Échine de porc persillée cuite lentement aux herbes, ail et gros sel.",
             "it": "Coppa di maiale marezzata alla brace lenta con erbe aromatiche, aglio e sale."
           },
-          "price": "56.00",
+          "price": "50.00",
           "badge": "⭐ Clásico",
           "weight": "400 gramos",
           "hasCooking": true,
@@ -651,7 +687,7 @@ const MENU = {
             "fr": "Travers de porc rôtis sur braises au gros sel, citron et épices.",
             "it": "Costine di maiale arrosto alla brace con sale grosso, limone e spezie."
           },
-          "price": "58.00",
+          "price": "60.00",
           "badge": "",
           "weight": "500 gramos",
           "hasCooking": true,
@@ -670,10 +706,10 @@ const MENU = {
             "fr": "Travers de porc braisés glacés à la sauce barbecue fumée maison.",
             "it": "Costine di maiale brasate e glassate con salsa barbecue affumicata della casa."
           },
-          "price": "62.00",
+          "price": "73.00",
           "badge": "🍖 Laqueadas",
           "weight": "500 gramos",
-          "hasCooking": false,
+          "hasCooking": true,
           "img": "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&h=540&fit=crop&auto=format"
         },
         {
@@ -689,7 +725,7 @@ const MENU = {
             "fr": "Bavette de porc juteuse à peau croustillante, poivre et romarin.",
             "it": "Bavetta di maiale succulenta con cotenna croccante, pepe e rosmarino."
           },
-          "price": "54.00",
+          "price": "60.00",
           "badge": "",
           "weight": "500 gramos",
           "hasCooking": true,
@@ -708,7 +744,7 @@ const MENU = {
             "fr": "Côte de porc épaisse saisie au grill, ail, moutarde et fines herbes.",
             "it": "Costata di maiale con osso scottata alla griglia con aglio, senape ed erbe."
           },
-          "price": "48.00",
+          "price": "42.00",
           "badge": "",
           "weight": "400 gramos",
           "hasCooking": true,
@@ -727,7 +763,7 @@ const MENU = {
             "fr": "Filet mignon de porc mariné aux agrumes, poivre noir et huile d’olive.",
             "it": "Lombo di maiale magro marinato agli agrumi, pepe nero e olio d’oliva alla brace."
           },
-          "price": "46.00",
+          "price": "45.00",
           "badge": "✨ Suave & Magro",
           "weight": "350 gramos",
           "hasCooking": true,
@@ -764,7 +800,7 @@ const MENU = {
             "fr": "Côtelettes d’agneau tomahawk grillées au romarin, ail et sel de Maras.",
             "it": "Costolette tomahawk d’agnello alla brace con rosmarino, aglio e sale di Maras."
           },
-          "price": "68.00",
+          "price": "50.00",
           "badge": "👑 Especial",
           "weight": "400 gramos",
           "hasCooking": true,
@@ -783,7 +819,7 @@ const MENU = {
             "fr": "Carré d’agneau rôti lentement sur braises aux herbes andines et chimichurri.",
             "it": "Costata d’agnello a cottura lenta sui carboni con erbe andine e chimichurri."
           },
-          "price": "76.00",
+          "price": "56.00",
           "badge": "⭐ Clásico",
           "weight": "500 gramos",
           "hasCooking": true,
@@ -802,7 +838,7 @@ const MENU = {
             "fr": "Palette d’agneau persillée saisie au beurre d’ail et thym.",
             "it": "Spalla d’agnello marezzata cotta al punto con burro all’aglio e timo."
           },
-          "price": "62.00",
+          "price": "60.00",
           "badge": "",
           "weight": "400 gramos",
           "hasCooking": true,
@@ -810,10 +846,10 @@ const MENU = {
         },
         {
           "name": {
-            "es": "Roasted de Cordero",
-            "en": "Roasted Lamb Rump Cut",
-            "fr": "Rôti d'Agneau aux Braises",
-            "it": "Arrosto d'Agnello alla Brace (Roasted)"
+            "es": "Roasbeef de Cordero",
+            "en": "Lamb Roasbeef",
+            "fr": "Roasbeef d'Agneau aux Braises",
+            "it": "Roasbeef d'Agnello alla Brace"
           },
           "desc": {
             "es": "Pierna de cordero sellada y braseada al ajillo, romero, vino tinto y hierbas andinas.",
@@ -858,9 +894,9 @@ const MENU = {
             "fr": "Filet d’alpaga andin très maigre saisi à l’huile d’olive, herbes et sel de Maras.",
             "it": "Filetto andino di alpaca magrissimo scottato con olio d’oliva, erbe e sale di Maras."
           },
-          "price": "68.00",
+          "price": "60.00",
           "badge": "✨ Especial Andino",
-          "weight": "350 gramos",
+          "weight": "400 gramos",
           "hasCooking": true,
           "img": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&h=540&fit=crop&auto=format"
         },
@@ -877,7 +913,7 @@ const MENU = {
             "fr": "Épaule d’alpaga tendre marinée au huacatay, menthe andine et ail.",
             "it": "Spalla tenera di alpaca insaporita con huacatay, menta andina e aglio."
           },
-          "price": "58.00",
+          "price": "55.00",
           "badge": "",
           "weight": "400 gramos",
           "hasCooking": true,
@@ -896,7 +932,7 @@ const MENU = {
             "fr": "Côtes d’alpaga marinées à la chicha de jora, piment panca et cumin.",
             "it": "Costine di alpaca marinate con chicha de jora, ají panca e cumino alla brace."
           },
-          "price": "64.00",
+          "price": "58.00",
           "badge": "🔥 A la Leña",
           "weight": "500 gramos",
           "hasCooking": true,
@@ -904,10 +940,10 @@ const MENU = {
         },
         {
           "name": {
-            "es": "Roasted de Alpaca",
-            "en": "Roasted Alpaca Cut",
-            "fr": "Rôti d'Alpaga",
-            "it": "Arrosto d'Alpaca alla Griglia"
+            "es": "Roasbeef de Alpaca",
+            "en": "Alpaca Roasbeef",
+            "fr": "Roasbeef d'Alpaga",
+            "it": "Roasbeef d'Alpaca alla Griglia"
           },
           "desc": {
             "es": "Pieza magra de alpaca sellada con costra de pimientas andinas, romero y aceite de oliva.",
@@ -915,7 +951,7 @@ const MENU = {
             "fr": "Rôti d’alpaga maigre en croûte de poivres andins et huile d’olive.",
             "it": "Arrosto magro di alpaca con pepe andino, rosmarino e olio d’oliva."
           },
-          "price": "60.00",
+          "price": "56.00",
           "badge": "",
           "weight": "450 gramos",
           "hasCooking": true,
@@ -941,29 +977,29 @@ const MENU = {
       "items": [
         {
           "name": {
-            "es": "Pollo a la Parrilla",
-            "en": "Grilled Quarter Chicken",
-            "fr": "Poulet Grillé (1/4)",
-            "it": "Pollo alla Brace (1/4)"
+            "es": "Pollo a la Parrilla (Pechuga)",
+            "en": "Grilled Chicken Breast",
+            "fr": "Blanc de Poulet au Grill",
+            "it": "Petto di Pollo alla Brace"
           },
           "desc": {
-            "es": "Cuarto de pollo marinado en cerveza negra, ají panca, ajo, orégano, papas fritas y ensalada.",
-            "en": "Quarter chicken marinated in dark beer, ají panca, garlic and oregano with fries and salad.",
-            "fr": "Quart de poulet mariné à la bière brune, piment panca et ail avec frites et salade.",
-            "it": "Quarto di pollo marinato in birra scura, ají panca e aglio con patatine e insalata."
+            "es": "Pechuga de pollo marinada en cerveza negra, ají panca, ajo, orégano, papas fritas y ensalada.",
+            "en": "Grilled chicken breast marinated in dark beer, ají panca, garlic and oregano with fries and salad.",
+            "fr": "Blanc de poulet mariné à la bière brune, piment panca et ail avec frites et salade.",
+            "it": "Petto di pollo marinato in birra scura, ají panca e aglio con patatine e insalata."
           },
-          "price": "28.00",
+          "price": "26.00",
           "badge": "⭐ Clásico",
-          "weight": "1/4 (350g - 400g)",
+          "weight": "Pechuga (350g - 400g)",
           "hasCooking": false,
           "img": "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=800&h=540&fit=crop&auto=format"
         },
         {
           "name": {
-            "es": "Roulade de Pollo",
-            "en": "Grilled Chicken Roulade",
-            "fr": "Roulade de Poulet au Grill",
-            "it": "Involtino (Roulade) di Pollo"
+            "es": "Roullete de Pollo",
+            "en": "Grilled Chicken Roullete",
+            "fr": "Roullette de Poulet au Grill",
+            "it": "Roullete di Pollo alla Brace"
           },
           "desc": {
             "es": "Queso, jamón, pimiento asado y aceituna negra.",
@@ -971,11 +1007,30 @@ const MENU = {
             "fr": "Fromage, jambon, poivron rôti et olives noires.",
             "it": "Formaggio, prosciutto, peperone arrostito e olive nere."
           },
-          "price": "36.00",
+          "price": "40.00",
           "badge": "🔥 Especial",
           "weight": "1/4 (350g - 400g)",
           "hasCooking": false,
           "img": "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=800&h=540&fit=crop&auto=format"
+        },
+        {
+          "name": {
+            "es": "Pierna de Pollo",
+            "en": "Grilled Chicken Leg Quarter",
+            "fr": "Cuisse de Poulet Grillée",
+            "it": "Coscia di Pollo alla Brace"
+          },
+          "desc": {
+            "es": "Pierna con encuentro de pollo marinada en aderezo criollo y cerveza negra, asada a la brasa con papas fritas y ensalada.",
+            "en": "Charcoal-grilled chicken leg quarter in Creole dark-beer marinade served with fries and fresh salad.",
+            "fr": "Cuisse de poulet marinée aux épices créoles et bière brune, servie avec frites et salade.",
+            "it": "Coscia di pollo alla brace in marinatura creola servita con patatine fritte e insalata."
+          },
+          "price": "24.00",
+          "badge": "🆕 Nuevo",
+          "weight": "320 - 380 gramos",
+          "hasCooking": false,
+          "img": "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=800&h=540&fit=crop&auto=format"
         }
       ]
     },
@@ -992,6 +1047,7 @@ const MENU = {
         "fr": "Fraîcheur marine et arômes fumés du grill",
         "it": "La freschezza delle acque con l'aroma affumicato dei carboni"
       },
+      "hidden": true,
       "isGrill": false,
       "isSeafood": true,
       "customMode": "grill",
@@ -1310,9 +1366,9 @@ const MENU = {
             "fr": "Viande panée, frites et salade.",
             "it": "Carne impanata, patatine fritte e insalata."
           },
-          "price": "38.00",
+          "price": "32.00",
           "badge": "🇦🇷 Clásica",
-          "weight": "300 - 400 gramos",
+          "weight": "350 - 400 gramos",
           "hasCooking": false,
           "img": "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&h=540&fit=crop&auto=format"
         },
@@ -1329,9 +1385,9 @@ const MENU = {
             "fr": "Viande panée, sauce rouge, fromage, tomate, origan, frites et salade.",
             "it": "Carne impanata, salsa rossa, formaggio, pomodoro, origano, patatine fritte e insalata."
           },
-          "price": "44.00",
+          "price": "38.00",
           "badge": "⭐ La Más Pedida",
-          "weight": "300 - 400 gramos",
+          "weight": "350 - 400 gramos",
           "hasCooking": false,
           "img": "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=800&h=540&fit=crop&auto=format"
         },
@@ -1348,9 +1404,9 @@ const MENU = {
             "fr": "Viande panée, fromage, oignon caramélisé, frites et salade.",
             "it": "Carne impanata, formaggio, cipolla caramellata, patatine fritte e insalata."
           },
-          "price": "45.00",
+          "price": "38.00",
           "badge": "🧅 Con Mucho Queso",
-          "weight": "300 - 400 gramos",
+          "weight": "350 - 400 gramos",
           "hasCooking": false,
           "img": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=800&h=540&fit=crop&auto=format"
         },
@@ -1367,15 +1423,15 @@ const MENU = {
             "fr": "Viande panée, cheddar, bacon croustillant, ciboulette, frites et salade.",
             "it": "Carne impanata, cheddar, bacon croccante, erba cipollina, patatine e insalata."
           },
-          "price": "46.00",
+          "price": "44.00",
           "badge": "🥓 Bacon & Cheddar",
-          "weight": "300 - 400 gramos",
+          "weight": "350 - 400 gramos",
           "hasCooking": false,
           "img": "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=800&h=540&fit=crop&auto=format"
         },
         {
           "name": {
-            "es": "Milanesa Arúgula y Serrano",
+            "es": "Milanesa Arúgula y Serrana",
             "en": "Arugula & Serrano Ham Milanesa",
             "fr": "Milanesa Roquette & Jambon Serrano",
             "it": "Milanesa Rucola e Prosciutto Serrano"
@@ -1386,7 +1442,7 @@ const MENU = {
             "fr": "Viande panée, fromage, roquette, jambon serrano, tomate confite, frites et salade.",
             "it": "Carne impanata, formaggio, rucola, prosciutto crudo, pomodori confit, patatine e insalata."
           },
-          "price": "47.00",
+          "price": "48.00",
           "badge": "🥬 Gourmet",
           "weight": "350 - 400 gramos",
           "hasCooking": false,
@@ -1407,7 +1463,7 @@ const MENU = {
           },
           "price": "48.00",
           "badge": "🧀 4 Quesos",
-          "weight": "300 - 400 gramos",
+          "weight": "350 - 400 gramos",
           "hasCooking": false,
           "img": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&h=540&fit=crop&auto=format"
         }
@@ -1415,10 +1471,10 @@ const MENU = {
     },
     {
       "title": {
-        "es": "Burgers La Provincial",
-        "en": "La Provincial Artisan Burgers",
-        "fr": "Burgers Maison La Provincial",
-        "it": "Burgers La Provincial"
+        "es": "Burgers La Provincial y el Che",
+        "en": "La Provincial & El Che Burgers",
+        "fr": "Burgers Maison La Provincial & El Che",
+        "it": "Burgers La Provincial e El Che"
       },
       "sub": {
         "es": "Blend parrillero artesanal de 140g servido en pan artesanal de papa con papas fritas",
@@ -1442,7 +1498,7 @@ const MENU = {
             "fr": "Steak grillé 140g, fromage, laitue, tomate, sauce ranch, pain pomme de terre et frites.",
             "it": "Hamburger 140g alla griglia, formaggio, lattuga, pomodoro, salsa ranch, pane e patatine."
           },
-          "price": "24.00",
+          "price": "20.00",
           "badge": "⭐ Clásica",
           "weight": "Blend 140g",
           "hasCooking": false,
@@ -1461,7 +1517,7 @@ const MENU = {
             "fr": "Steak 140g, jambon, ananas caramélisé au grill, sauce BBQ, pain brioché et frites.",
             "it": "Hamburger 140g, prosciutto, ananas alla brace, salsa BBQ, pane di patate e patatine."
           },
-          "price": "26.00",
+          "price": "23.00",
           "badge": "🍍 Tropical BBQ",
           "weight": "Blend 140g",
           "hasCooking": false,
@@ -1480,7 +1536,7 @@ const MENU = {
             "fr": "Steak 140g, edam fondant, bacon fumé, oignons confits, pickles, BBQ et frites.",
             "it": "Hamburger 140g, edam, bacon affumicato croccante, cipolle caramellate, cetriolini, BBQ e patatine."
           },
-          "price": "28.00",
+          "price": "25.00",
           "badge": "🥓 Bacon Crunch",
           "weight": "Blend 140g",
           "hasCooking": false,
@@ -1488,10 +1544,10 @@ const MENU = {
         },
         {
           "name": {
-            "es": "Burger Puneña",
-            "en": "Puneña Highland Burger",
-            "fr": "Burger Puneña des Hauts-Plateaux",
-            "it": "Burger Puneña"
+            "es": "Burger La Puneña",
+            "en": "La Puneña Highland Burger",
+            "fr": "Burger La Puneña",
+            "it": "Burger La Puneña"
           },
           "desc": {
             "es": "Blend 140g, huevo frito, queso cheddar, jamón inglés, lechuga, tomate, salsa golf y papas fritas.",
@@ -1499,7 +1555,7 @@ const MENU = {
             "fr": "Steak 140g, œuf au plat, cheddar, jambon, laitue, tomate, sauce golf et frites.",
             "it": "Hamburger 140g, uovo fritto, cheddar, prosciutto, lattuga, pomodoro, salsa golf e patatine."
           },
-          "price": "29.00",
+          "price": "28.00",
           "badge": "🇵🇪 Identidad Local",
           "weight": "Blend 140g",
           "hasCooking": false,
@@ -1507,10 +1563,10 @@ const MENU = {
         },
         {
           "name": {
-            "es": "Burger Argenta",
-            "en": "Argenta Gaucho Burger",
-            "fr": "Burger Argenta Gaucho",
-            "it": "Burger Argenta Gaucha"
+            "es": "Burger La Argenta",
+            "en": "La Argenta Gaucho Burger",
+            "fr": "Burger La Argenta",
+            "it": "Burger La Argenta"
           },
           "desc": {
             "es": "Blend 140g, chorizo criollo a la brasa, queso edam, huevo frito, lechuga, chimichurri y papas fritas.",
@@ -1539,6 +1595,7 @@ const MENU = {
         "fr": "Pâtes fraîches maison avec sauce au choix",
         "it": "Pasta fresca fatta in casa con sugo a scelta"
       },
+      "hidden": true,
       "isPastaSection": true,
       "customMode": "pasta",
       "items": [
@@ -1645,18 +1702,19 @@ const MENU = {
     },
     {
       "title": {
-        "es": "Bebidas & Vinos",
-        "en": "Drinks & Wines",
-        "fr": "Boissons & Vins",
-        "it": "Bevande & Vini"
+        "es": "Bebidas con Alcohol & Vinos",
+        "en": "Alcoholic Drinks & Wines",
+        "fr": "Boissons Alcoolisées & Vins",
+        "it": "Bevande Alcoliche & Vini"
       },
       "sub": {
-        "es": "Coctelería clásica, vinos selectos, cervezas y jugos naturales",
-        "en": "Classic spirits, boutique wines, cold beers and refreshing fresh juices",
-        "fr": "Cocktails classiques, vins d'exception, bières et jus frais",
-        "it": "Cocktail tradizionali, vini pregiati, birre ghiacciate e succhi naturali"
+        "es": "Tragos clásicos, cervezas heladas y vinos de la casa",
+        "en": "Classic cocktails, ice-cold beers and house wine selection",
+        "fr": "Cocktails classiques, bières glacées et vins maison",
+        "it": "Cocktail tradizionali, birre ghiacciate e vini della casa"
       },
       "isDrinks": true,
+      "isAlcoholDrinks": true,
       "customMode": "none",
       "items": [
         {
@@ -1667,54 +1725,75 @@ const MENU = {
             "it": "Fernet con Coca-Cola"
           },
           "desc": {
-            "es": "Fernet Branca con Coca-Cola helada en vaso alto y abundante hielo (70/30).",
-            "en": "Chilled Fernet Branca mixed with Coca-Cola over plenty of ice (classic 70/30).",
-            "fr": "Fernet Branca frais et Coca-Cola sur glaçons en proportion classique.",
-            "it": "Fernet Branca con Coca-Cola ghiacciata e ghiaccio abbondante."
+            "es": "Fernet Branca con Coca-Cola helada en vaso de 450 ml con abundante hielo.",
+            "en": "Chilled Fernet Branca mixed with Coca-Cola in a 450ml tall glass over plenty of ice.",
+            "fr": "Fernet Branca frais et Coca-Cola sur glaçons en grand verre de 450 ml.",
+            "it": "Fernet Branca con Coca-Cola ghiacciata in bicchiere da 450 ml con ghiaccio."
           },
-          "price": "24.00",
+          "price": "25.00",
           "badge": "🇦🇷 El Clásico Porteño",
-          "weight": "Trago 450ml",
+          "weight": "Vaso 450 ml",
           "hasCooking": false,
           "img": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=800&h=540&fit=crop&auto=format"
         },
         {
           "name": {
-            "es": "Vinos de la Casa",
-            "en": "House Wine Selection",
-            "fr": "Sélection de Vins Maison",
-            "it": "Vini della Casa"
+            "es": "Cerveza Quilmes",
+            "en": "Quilmes Beer (Can)",
+            "fr": "Bière Quilmes (Canette)",
+            "it": "Birra Quilmes (Lattina)"
           },
           "desc": {
-            "es": "Vinos tintos o blancos jóvenes seleccionados por copa o botella 750ml.",
-            "en": "House selection of young red or white wines served by glass or 750ml bottle.",
-            "fr": "Sélection maison de vins rouges ou blancs servis au verre ou en bouteille 750ml.",
-            "it": "Selezione della casa di vini rossi o bianchi al calice o in bottiglia 750ml."
+            "es": "Cerveza lager clásica argentina bien fría en lata de 330 ml.",
+            "en": "Classic Argentine golden lager served ice-cold in a 330ml can.",
+            "fr": "Bière lager classique argentine bien fraîche en canette 330 ml.",
+            "it": "Classica birra lager argentina ghiacciata in lattina da 330 ml."
           },
-          "price": "45.00",
-          "badge": "🍷 Por Botella / Copa",
-          "weight": "Copa / 750ml",
+          "price": "20.00",
+          "badge": "🍺 Helada",
+          "weight": "Lata 330 ml",
           "hasCooking": false,
-          "img": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=800&h=540&fit=crop&auto=format"
+          "img": "https://images.unsplash.com/photo-1608270586620-248524c67de9?w=800&h=540&fit=crop&auto=format"
         },
         {
           "name": {
-            "es": "Vinos Argentinos (Malbec)",
-            "en": "Argentine Malbec Reserve",
-            "fr": "Vins Argentins (Malbec)",
-            "it": "Vini Argentini (Malbec)"
+            "es": "Cerveza Pilsen",
+            "en": "Pilsen Callao Beer",
+            "fr": "Bière Pilsen Callao",
+            "it": "Birra Pilsen Callao"
           },
           "desc": {
-            "es": "Etiquetas de Mendoza y Valle de Uco con notas a ciruela madura, roble y frutos rojos (750ml).",
-            "en": "Mendoza & Uco Valley Malbec bottles with ripe plum, oak and red berry notes (750ml).",
-            "fr": "Malbec de Mendoza et Vallée d’Uco aux notes de prune, chêne et fruits rouges (750ml).",
-            "it": "Malbec di Mendoza con note di prugna matura, rovere e frutti rossi (750ml)."
+            "es": "Cerveza rubia peruana tradicional bien helada. Precio sujeto a confirmación en mesa.",
+            "en": "Classic Peruvian golden lager served ice-cold. Price confirmed at table.",
+            "fr": "Bière blonde péruvienne traditionnelle bien fraîche. Prix à confirmer.",
+            "it": "Classica birra chiara peruviana servita ghiacciata. Prezzo da confermare."
           },
-          "price": "65.00",
-          "badge": "🍇 Valle de Uco",
-          "weight": "Botella 750ml",
+          "price": "0.00",
+          "priceTbd": true,
+          "badge": "🍺 Clásica",
+          "weight": "Por confirmar",
           "hasCooking": false,
-          "img": "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=800&h=540&fit=crop&auto=format"
+          "img": "https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=800&h=540&fit=crop&auto=format"
+        },
+        {
+          "name": {
+            "es": "Cerveza Cusqueña",
+            "en": "Cusqueña Premium Beer",
+            "fr": "Bière Cusqueña Premium",
+            "it": "Birra Cusqueña Premium"
+          },
+          "desc": {
+            "es": "Cerveza artesanal peruana 100% malta de cebada (Dorada, Trigo o Negra) bien fría.",
+            "en": "100% pure malt Peruvian premium beer (Golden, Wheat or Dark) served ice-cold.",
+            "fr": "Bière péruvienne pur malt (Dorée, Blanche ou Brune) servie bien fraîche.",
+            "it": "Birra peruviana puro malto (Dorata, Frumento o Scura) servita ghiacciata."
+          },
+          "price": "0.00",
+          "priceTbd": true,
+          "badge": "🍺 Peruana",
+          "weight": "Por confirmar",
+          "hasCooking": false,
+          "img": "https://images.unsplash.com/photo-1566633806327-68e152aaf26d?w=800&h=540&fit=crop&auto=format"
         },
         {
           "name": {
@@ -1724,54 +1803,95 @@ const MENU = {
             "it": "Sangria Argentina Tradizionale"
           },
           "desc": {
-            "es": "Vino tinto macerado con naranja, manzana, durazno, canela, licor artesanal y hielo (Jarra 1L).",
+            "es": "Vino tinto macerado con naranja, manzana, durazno, canela, licor artesanal y hielo en jarra de litro.",
             "en": "Red wine steeped with orange, apple, peach, cinnamon, artisan liquor and ice (1L pitcher).",
             "fr": "Vin rouge macéré aux agrumes, pomme, pêche, cannelle et glaçons (Pichet 1L).",
             "it": "Vino rosso macerato con arancia, mela, pesca, cannella e ghiaccio (Caraffa 1L)."
           },
-          "price": "34.00",
-          "badge": "🍷 Jarra 1 Litro",
-          "weight": "Jarra 1L",
+          "price": "25.00",
+          "badge": "🍷 Vinos · Jarra 1 Litro",
+          "weight": "Jarra 1 Litro",
           "hasCooking": false,
           "img": "https://images.unsplash.com/photo-1560508180-03f285f67ded?w=800&h=540&fit=crop&auto=format"
-        },
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Bebidas Refrescantes (Sin Alcohol)",
+        "en": "Refreshing Non-Alcoholic Drinks",
+        "fr": "Boissons Sans Alcool",
+        "it": "Bevande Analcoliche & Succhi"
+      },
+      "sub": {
+        "es": "Gaseosas heladas, jugos naturales en jarra de litro, chicha morada y limonadas",
+        "en": "Chilled sodas, 1-liter fresh fruit juice pitchers, chicha morada and lemonades",
+        "fr": "Sodas glacés, pichets de jus naturels 1L, chicha morada et citronnades",
+        "it": "Bibite gassate, succhi freschi in caraffa da 1 litro, chicha morada e limonate"
+      },
+      "isDrinks": true,
+      "isAlcoholFree": true,
+      "customMode": "none",
+      "items": [
         {
           "name": {
-            "es": "Cerveza Quilmes",
-            "en": "Quilmes Beer",
-            "fr": "Bière Quilmes",
-            "it": "Birra Quilmes Argentina"
+            "es": "Inca Kola",
+            "en": "Inca Kola Soda",
+            "fr": "Soda Inca Kola",
+            "it": "Bibita Inca Kola"
           },
           "desc": {
-            "es": "Cerveza lager clásica argentina bien fría en presentación 330ml o 660ml.",
-            "en": "Classic Argentine golden lager served ice-cold in 330ml or 660ml bottle.",
-            "fr": "Bière lager classique argentine bien fraîche en bouteille 330ml ou 660ml.",
-            "it": "Classica birra lager argentina ghiacciata in bottiglia da 330ml o 660ml."
+            "es": "Gaseosa dorada peruana bien helada con hielo y rodaja de limón.",
+            "en": "Ice-cold Peruvian golden soda served chilled with ice and fresh lime.",
+            "fr": "Soda péruvien doré bien frais servi avec glaçons et citron vert.",
+            "it": "Storica bibita dorata peruviana ghiacciata servita con ghiaccio e lime."
           },
-          "price": "16.00",
-          "badge": "🍺 Helada",
-          "weight": "Botella 330ml / 660ml",
-          "hasCooking": false,
-          "img": "https://images.unsplash.com/photo-1608270586620-248524c67de9?w=800&h=540&fit=crop&auto=format"
-        },
-        {
-          "name": {
-            "es": "Gaseosas",
-            "en": "Soft Drinks & Sodas",
-            "fr": "Sodas & Boissons Gazeuses",
-            "it": "Bibite Gassate"
-          },
-          "desc": {
-            "es": "Inca Kola, Coca-Cola (regular o zero), Sprite o Fanta bien heladas con limón (500ml).",
-            "en": "Ice-cold Inca Kola, Coca-Cola (regular/zero), Sprite or Fanta served with lime (500ml).",
-            "fr": "Boissons fraîches : Inca Kola, Coca-Cola, Sprite ou Fanta avec citron (500ml).",
-            "it": "Bibite ghiacciate (500ml): Inca Kola, Coca-Cola, Sprite o Fanta con limone."
-          },
-          "price": "6.00",
-          "badge": "🥤 Frías",
-          "weight": "Botella 500ml",
+          "price": "0.00",
+          "priceTbd": true,
+          "badge": "🥤 Gaseosa",
+          "weight": "Por confirmar",
           "hasCooking": false,
           "img": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=800&h=540&fit=crop&auto=format"
+        },
+        {
+          "name": {
+            "es": "Coca-Cola",
+            "en": "Coca-Cola",
+            "fr": "Coca-Cola",
+            "it": "Coca-Cola"
+          },
+          "desc": {
+            "es": "Coca-Cola original o sin azúcar bien helada con hielo y rodaja de limón.",
+            "en": "Ice-cold Coca-Cola (original or zero sugar) served with ice and lime slice.",
+            "fr": "Coca-Cola glacé (original ou zéro) servi avec glaçons et rondelle de citron.",
+            "it": "Coca-Cola ghiacciata (classica o zero) con ghiaccio e fetta di limone."
+          },
+          "price": "0.00",
+          "priceTbd": true,
+          "badge": "🥤 Gaseosa",
+          "weight": "Por confirmar",
+          "hasCooking": false,
+          "img": "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=800&h=540&fit=crop&auto=format"
+        },
+        {
+          "name": {
+            "es": "Fanta",
+            "en": "Fanta Orange",
+            "fr": "Fanta Orange",
+            "it": "Fanta Aranciata"
+          },
+          "desc": {
+            "es": "Gaseosa sabor naranja bien helada, refrescante y burbujeante.",
+            "en": "Chilled sparkling orange Fanta soda served with plenty of ice.",
+            "fr": "Soda Fanta à l’orange bien glacé servi sur glaçons.",
+            "it": "Fanta all’arancia ben ghiacciata e frizzante servita con ghiaccio."
+          },
+          "price": "0.00",
+          "priceTbd": true,
+          "badge": "🥤 Gaseosa",
+          "weight": "Por confirmar",
+          "hasCooking": false,
+          "img": "https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=800&h=540&fit=crop&auto=format"
         },
         {
           "name": {
@@ -1781,14 +1901,14 @@ const MENU = {
             "it": "Succo Fresco d'Ananas"
           },
           "desc": {
-            "es": "Jugo natural recién licuado de piña golden madura servido con hielo.",
-            "en": "Freshly blended ripe golden pineapple juice served chilled.",
-            "fr": "Jus frais d’ananas doré mixé à la minute servi glacé.",
-            "it": "Succo fresco di ananas dorato frullato al momento con ghiaccio."
+            "es": "Jugo natural recién licuado de piña golden madura en jarra de litro.",
+            "en": "Freshly blended ripe golden pineapple juice served in a 1-liter pitcher.",
+            "fr": "Jus frais d’ananas doré mixé à la minute servi en pichet d’un litre.",
+            "it": "Succo fresco di ananas dorato frullato al momento in caraffa da 1 litro."
           },
-          "price": "10.00",
-          "badge": "🍍 100% Natural",
-          "weight": "Vaso 400ml / Jarra",
+          "price": "15.00",
+          "badge": "🍍 Jarra 1 Litro",
+          "weight": "Jarra 1 Litro",
           "hasCooking": false,
           "img": "https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&h=540&fit=crop&auto=format"
         },
@@ -1800,14 +1920,14 @@ const MENU = {
             "it": "Succo Fresco di Fragola"
           },
           "desc": {
-            "es": "Fresas frescas seleccionadas licuadas al instante en agua o con leche.",
-            "en": "Fresh selected strawberries blended to order with water or creamy milk.",
-            "fr": "Fraises fraîches mixées à la minute à l’eau ou au lait.",
-            "it": "Fragole fresche frullate al momento con acqua o latte."
+            "es": "Fresas frescas seleccionadas licuadas al instante en jarra de litro.",
+            "en": "Fresh selected strawberries blended to order served in a 1-liter pitcher.",
+            "fr": "Fraises fraîches mixées à la minute servies en pichet d’un litre.",
+            "it": "Fragole fresche frullate al momento servite in caraffa da 1 litro."
           },
-          "price": "12.00",
-          "badge": "🍓 Fruta Selecta",
-          "weight": "Vaso 400ml / Jarra",
+          "price": "17.00",
+          "badge": "🍓 Jarra 1 Litro",
+          "weight": "Jarra 1 Litro",
           "hasCooking": false,
           "img": "https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=800&h=540&fit=crop&auto=format"
         },
@@ -1819,14 +1939,14 @@ const MENU = {
             "it": "Succo di Maracuja (Frutto della Passione)"
           },
           "desc": {
-            "es": "Pulpa pura de maracuyá fresca batida al momento, cítrica y refrescante.",
-            "en": "Fresh passion fruit pulp blended cold with balanced tropical tang.",
-            "fr": "Pulpe fraîche de fruit de la passion servie bien fraîche.",
-            "it": "Polpa fresca di frutto della passione servita ben fredda."
+            "es": "Pulpa pura de maracuyá fresca batida al momento, cítrica y refrescante en jarra de litro.",
+            "en": "Fresh passion fruit pulp served cold with tropical tang in a 1-liter pitcher.",
+            "fr": "Pulpe fraîche de fruit de la passion servie bien fraîche en pichet d’un litre.",
+            "it": "Polpa fresca di frutto della passione servita ben fredda in caraffa da 1 litro."
           },
-          "price": "10.00",
-          "badge": "✨ Cítrico & Tropical",
-          "weight": "Vaso 400ml / Jarra",
+          "price": "15.00",
+          "badge": "✨ Jarra 1 Litro",
+          "weight": "Jarra 1 Litro",
           "hasCooking": false,
           "img": "https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?w=800&h=540&fit=crop&auto=format"
         },
@@ -1843,11 +1963,30 @@ const MENU = {
             "fr": "Maïs violet bouilli à l’ananas, coing, cannelle, clou de girofle et citron.",
             "it": "Mais viola bollito con ananas, mela cotogna, cannella, chiodi di garofano e limone."
           },
-          "price": "10.00",
+          "price": "13.00",
           "badge": "🇵🇪 Receta Criolla",
-          "weight": "Vaso 400ml / Jarra 1L",
+          "weight": "Jarra 1 Litro",
           "hasCooking": false,
           "img": "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&h=540&fit=crop&auto=format"
+        },
+        {
+          "name": {
+            "es": "Limonada Clásica",
+            "en": "Classic Fresh Lemonade",
+            "fr": "Citronnade Classique",
+            "it": "Limonata Classica"
+          },
+          "desc": {
+            "es": "Zumo de limón sutil recién exprimido en su punto justo de frescura y dulzor con abundante hielo.",
+            "en": "Freshly squeezed lime lemonade balanced with ice and refreshing citrus aroma.",
+            "fr": "Jus de citron vert fraîchement pressé, équilibré et servi sur glaçons.",
+            "it": "Succo di limone fresco spremuto al momento servito ghiacciato."
+          },
+          "price": "12.00",
+          "badge": "🍋 Refrescante",
+          "weight": "Jarra 1 Litro",
+          "hasCooking": false,
+          "img": "https://images.unsplash.com/photo-1523677011781-c91d1bbe2f9e?w=800&h=540&fit=crop&auto=format"
         },
         {
           "name": {
@@ -1898,23 +2037,35 @@ const MENU = {
 const WHATSAPP_PHONE = "51960400760";
 
 const COOK_HINTS = {
+  "blue": {
+    "es": "45–49°C · Sellado rápido exterior, centro rojo vivo",
+    "en": "45–49°C · Quick sear crust, deep ruby-red center",
+    "fr": "45–49°C · Saisie rapide, cœur rouge vif cru",
+    "it": "45–49°C · Crosta rosolata, cuore rosso vivo"
+  },
+  "jugoso": {
+    "es": "52–54°C · Centro rojo tibio, muy jugoso",
+    "en": "52–54°C · Warm ruby-red center, very juicy",
+    "fr": "52–54°C · Cœur rouge tiède, très juteux",
+    "it": "52–54°C · Cuore rosso tiepido, molto succoso"
+  },
   "medio": {
-    "es": "55–60°C · Centro rojo jugoso",
-    "en": "55–60°C · Juicy red center",
-    "fr": "55–60°C · Cœur rouge juteux",
-    "it": "55–60°C · Cuore rosso succoso"
+    "es": "57–60°C · Centro rosado intenso y tierno",
+    "en": "57–60°C · Warm rosy-pink tender center",
+    "fr": "57–60°C · Cœur rosé tendre et juteux",
+    "it": "57–60°C · Cuore rosato intenso e tenero"
   },
   "tresC": {
-    "es": "63–68°C · Rosado tierno y jugoso",
-    "en": "63–68°C · Tender pink center",
-    "fr": "63–68°C · Rosé tendre et juteux",
-    "it": "63–68°C · Rosa tenero e succoso"
+    "es": "63–68°C · Centro rosado suave y firme",
+    "en": "63–68°C · Soft pale-pink firm center",
+    "fr": "63–68°C · Rosé clair, cuisson ferme",
+    "it": "63–68°C · Rosa tenue e consistenza soda"
   },
   "bien": {
-    "es": "71°C+ · Dorado firme y sellado",
-    "en": "71°C+ · Firm golden sear",
-    "fr": "71°C+ · Doré et bien saisi",
-    "it": "71°C+ · Ben dorato e sodo"
+    "es": "71°C+ · Dorado firme, cocción completa",
+    "en": "71°C+ · Firm golden sear, cooked through",
+    "fr": "71°C+ · Cuit à cœur et bien doré",
+    "it": "71°C+ · Ben cotto, dorato e uniforme"
   }
 };
 
@@ -1989,7 +2140,15 @@ const UI = {
     tableDetected: (tbl) => `🪑 Mesa ${tbl}`,
     flagLabels: {"recommended":"⭐ Recomendado","bestSeller":"🔥 Más vendido","isNew":"🆕 Nuevo","promo":"🏷️ Promoción"},
     sauceLabel: "Elige tu salsa (solo pastas)",
-    sauceBoxTitle: "🥣 SALSAS DISPONIBLES PARA PASTAS"
+    sauceBoxTitle: "🥣 SALSAS DISPONIBLES PARA PASTAS",
+    priceTbdLabel: "Precio por confirmar",
+    priceTbdBtn: "⏳ Por confirmar",
+    proviInfoKicker: "LA PROVI INFORMA",
+    proviInfoTitle: "🔥 Guía de Términos a la Parrilla",
+    proviInfoSub: "Referencia visual de nuestros 5 puntos de cocción · Toca un término para ver temperatura",
+    proviInfoBadge: "5 Términos",
+    proviInfoToggleOpen: "Ocultar guía",
+    proviInfoToggleClosed: "Ver guía de términos"
   },
   en: {
     summary: "🔥 WHERE FIRE TURNS INTO FLAVOR · LA PROVINCIAL",
@@ -2061,7 +2220,15 @@ const UI = {
     tableDetected: (tbl) => `🪑 Table ${tbl}`,
     flagLabels: {"recommended":"⭐ Chef Choice","bestSeller":"🔥 Best Seller","isNew":"🆕 New","promo":"🏷️ Promo"},
     sauceLabel: "Choose your pasta sauce",
-    sauceBoxTitle: "🥣 AVAILABLE PASTA SAUCES"
+    sauceBoxTitle: "🥣 AVAILABLE PASTA SAUCES",
+    priceTbdLabel: "Price to be confirmed",
+    priceTbdBtn: "⏳ Price TBD",
+    proviInfoKicker: "LA PROVI INFORMS",
+    proviInfoTitle: "🔥 Charcoal Grill Doneness Guide",
+    proviInfoSub: "Visual reference of our 5 grilling levels · Tap any term to inspect temperature",
+    proviInfoBadge: "5 Levels",
+    proviInfoToggleOpen: "Hide guide",
+    proviInfoToggleClosed: "View doneness guide"
   },
   fr: {
     summary: "🔥 OÙ LE FEU DEVIENT SAVEUR · LA PROVINCIAL",
@@ -2133,7 +2300,15 @@ const UI = {
     tableDetected: (tbl) => `🪑 Table ${tbl}`,
     flagLabels: {"recommended":"⭐ Recommandé","bestSeller":"🔥 Best-seller","isNew":"🆕 Nouveau","promo":"🏷️ Promo"},
     sauceLabel: "Choisissez votre sauce",
-    sauceBoxTitle: "🥣 SAUCES DISPONIBLES POUR PÂTES"
+    sauceBoxTitle: "🥣 SAUCES DISPONIBLES POUR PÂTES",
+    priceTbdLabel: "Prix à confirmer",
+    priceTbdBtn: "⏳ À confirmer",
+    proviInfoKicker: "LA PROVI INFORME",
+    proviInfoTitle: "🔥 Guide des Cuissons au Grill",
+    proviInfoSub: "Référence visuelle de nos 5 points de cuisson · Touchez un niveau pour voir la température",
+    proviInfoBadge: "5 Cuissons",
+    proviInfoToggleOpen: "Masquer le guide",
+    proviInfoToggleClosed: "Voir le guide de cuisson"
   },
   it: {
     summary: "🔥 DOVE IL FUOCO DIVENTA SAPORE · LA PROVINCIAL",
@@ -2205,7 +2380,15 @@ const UI = {
     tableDetected: (tbl) => `🪑 Tavolo ${tbl}`,
     flagLabels: {"recommended":"⭐ Consigliato","bestSeller":"🔥 Più venduto","isNew":"🆕 Nuovo","promo":"🏷️ Promo"},
     sauceLabel: "Scegli il sugo per la pasta",
-    sauceBoxTitle: "🥣 SUGHI DISPONIBILI PER LA PASTA"
+    sauceBoxTitle: "🥣 SUGHI DISPONIBILI PER LA PASTA",
+    priceTbdLabel: "Prezzo da confermare",
+    priceTbdBtn: "⏳ In arrivo",
+    proviInfoKicker: "LA PROVI INFORMA",
+    proviInfoTitle: "🔥 Guida ai Punti di Cottura alla Brace",
+    proviInfoSub: "Riferimento visivo dei nostri 5 gradi di cottura · Tocca un termine per la temperatura",
+    proviInfoBadge: "5 Cotture",
+    proviInfoToggleOpen: "Nascondi guida",
+    proviInfoToggleClosed: "Vedi guida cottura"
   }
 };
 
@@ -2375,21 +2558,14 @@ const SMART_BADGES = {
     "fr": "🍷 Signature El Che",
     "it": "🍷 Firma di El Che"
   },
-  "Lomo": {
-    "cls": "",
-    "es": "❤️ Recomendado",
-    "en": "❤️ Recommended",
-    "fr": "❤️ Recommandé",
-    "it": "❤️ Consigliato"
-  },
-  "Lomo Fino": {
+  "Lomo / Lomo Fino": {
     "cls": "badge-rey",
     "es": "✨ Premium",
     "en": "✨ Premium",
     "fr": "✨ Premium",
     "it": "✨ Premium"
   },
-  "Bife de Chorizo": {
+  "Bife Chorizo": {
     "cls": "",
     "es": "🔥 Más vendido",
     "en": "🔥 Best seller",
@@ -2416,6 +2592,13 @@ const SMART_BADGES = {
     "en": "🔥 Best seller",
     "fr": "🔥 Best-seller",
     "it": "🔥 Più venduto"
+  },
+  "Picaña": {
+    "cls": "badge-nuevo",
+    "es": "🆕 Nuevo corte",
+    "en": "🆕 New cut",
+    "fr": "🆕 Nouveau",
+    "it": "🆕 Nuovo taglio"
   },
   "Matambre de Cerdo": {
     "cls": "",
@@ -2466,19 +2649,26 @@ const SMART_BADGES = {
     "fr": "✨ Spécial Andin",
     "it": "✨ Speciale Andino"
   },
-  "Pollo a la Parrilla": {
+  "Pollo a la Parrilla (Pechuga)": {
     "cls": "badge-precio",
     "es": "💰 Mejor precio",
     "en": "💰 Best value",
     "fr": "💰 Meilleur prix",
     "it": "💰 Miglior prezzo"
   },
-  "Roulade de Pollo": {
+  "Roullete de Pollo": {
     "cls": "badge-nuevo",
     "es": "🧀 Relleno a la brasa",
     "en": "🧀 Stuffed Roast",
     "fr": "🧀 Farci au grill",
     "it": "🧀 Ripieno alla brace"
+  },
+  "Pierna de Pollo": {
+    "cls": "badge-nuevo",
+    "es": "🆕 Nuevo",
+    "en": "🆕 New",
+    "fr": "🆕 Nouveau",
+    "it": "🆕 Nuovo"
   },
   "Trucha a la Parrilla": {
     "cls": "badge-salud",
@@ -2543,7 +2733,7 @@ const SMART_BADGES = {
     "fr": "🔥 Best-seller",
     "it": "🔥 Più venduto"
   },
-  "Milanesa Arúgula y Serrano": {
+  "Milanesa Arúgula y Serrana": {
     "cls": "badge-nuevo",
     "es": "🆕 Gourmet",
     "en": "🆕 Gourmet",
@@ -2564,14 +2754,14 @@ const SMART_BADGES = {
     "fr": "⚡ Service rapide",
     "it": "⚡ Veloce"
   },
-  "Burger Puneña": {
+  "Burger La Puneña": {
     "cls": "",
     "es": "❤️ Recomendado",
     "en": "❤️ Recommended",
     "fr": "❤️ Recommandé",
     "it": "❤️ Consigliato"
   },
-  "Burger Argenta": {
+  "Burger La Argenta": {
     "cls": "badge-picante",
     "es": "🌶️ Chimichurri",
     "en": "🌶️ Chimichurri",
@@ -2616,12 +2806,12 @@ const SMART_BADGES = {
 };
 
 const PAIRINGS = {
-  "Lomo": {
+  "Lomo / Lomo Fino": {
     "wine": {
-      "es": "Malbec",
-      "en": "Malbec",
-      "fr": "Malbec",
-      "it": "Malbec"
+      "es": "Cabernet Sauvignon / Malbec",
+      "en": "Cabernet Sauvignon / Malbec",
+      "fr": "Cabernet Sauvignon / Malbec",
+      "it": "Cabernet Sauvignon / Malbec"
     },
     "side": {
       "es": "Papas rústicas",
@@ -2630,26 +2820,12 @@ const PAIRINGS = {
       "it": "Patate rustiche"
     }
   },
-  "Lomo Fino": {
+  "Bife Chorizo": {
     "wine": {
-      "es": "Cabernet Sauvignon",
-      "en": "Cabernet Sauvignon",
-      "fr": "Cabernet Sauvignon",
-      "it": "Cabernet Sauvignon"
-    },
-    "side": {
-      "es": "Ensalada fresca",
-      "en": "Fresh salad",
-      "fr": "Salade fraîche",
-      "it": "Insalata fresca"
-    }
-  },
-  "Bife de Chorizo": {
-    "wine": {
-      "es": "Malbec Reserva",
-      "en": "Malbec Reserve",
-      "fr": "Malbec Réserve",
-      "it": "Malbec Riserva"
+      "es": "Fernet con Coca / Sangría Argentina",
+      "en": "Fernet & Cola / Argentine Sangria",
+      "fr": "Fernet & Cola / Sangria",
+      "it": "Fernet & Cola / Sangria"
     },
     "side": {
       "es": "Provoleta & papas",
@@ -2924,7 +3100,8 @@ function getDishMetaDetails(secIdx, item, lang) {
     { es:'Carne apanada artesanal acompañada de papas fritas y ensalada', en:'Hand-breaded beef cutlet served with fries & salad', fr:'Viande panée artisanale avec frites et salade', it:'Carne impanata artigianale con patatine e insalata' },
     { es:'Blend 140g a la parrilla en pan artesanal de papa + papas fritas', en:'140g grilled beef blend in potato bun + crispy fries', fr:'Steak grillé 140g, pain pomme de terre + frites', it:'Blend 140g alla griglia in pane di patate + patatine' },
     { es:'Pasta fresca hecha en casa con ingredientes seleccionados y salsa a elección', en:'House-made fresh pasta with your choice of artisan sauce', fr:'Pâtes fraîches maison avec sauce artisanale au choix', it:'Pasta fresca fatta in casa con sugo artigianale a scelta' },
-    { es:'Ingredientes seleccionados servidos bien fríos o en copa', en:'Selected ingredients served chilled', fr:'Ingrédients sélectionnés servis frais', it:'Ingredienti selezionati serviti freschi' }
+    { es:'Tragos clásicos, cervezas y vinos servidos bien fríos', en:'Classic cocktails, cold beers and wines served chilled', fr:'Cocktails classiques, bières et vins servis frais', it:'Cocktail tradizionali, birre e vini serviti freschi' },
+    { es:'Bebidas refrescantes, jugos naturales de fruta fresca y gaseosas', en:'Refreshing sodas and 1-liter fresh natural fruit pitchers', fr:'Sodas frais et pichets de jus de fruits naturels 1L', it:'Bibite fresche e caraffe di succhi di frutta naturali da 1 litro' }
   ];
 
   const ingTxt = (item.desc && item.desc[lang]) ? item.desc[lang] : (ingDefaults[secIdx] || ingDefaults[0])[lang];
@@ -2957,7 +3134,7 @@ const AVAILABLE_LANGS = [
   }
 ];
 
-const SECTION_ICONS = ['🥟','👑','🥩','🐷','🐑','🦙','🍗','🐟','🍢','🔥','🇦🇷','🍔','🍝','🍷'];
+const SECTION_ICONS = ['🥟','👑','🥩','🐷','🐑','🦙','🍗','🐟','🍢','🔥','🇦🇷','🍔','🍝','🍺','🥤'];
 const GRILL_SECTIONS = new Set([2, 3, 4, 5, 9]);
 const CUSTOMIZABLE_SECTIONS = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
 
@@ -3061,11 +3238,12 @@ const EXTRA_OPTIONS = [
   }
 ];
 
-const DEFAULT_FEATURED_KEYS = ['1-0', '1-3', '2-2', '2-7'];
+const DEFAULT_FEATURED_KEYS = ['1-0', '1-3', '2-1', '2-6'];
 
   global.AppData = {
     WHATSAPP_PHONE,
     COOKING_LEVELS,
+    DEFAULT_COOK_ID,
     COOK_HINTS,
     MENU,
     UI,
