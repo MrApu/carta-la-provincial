@@ -1146,6 +1146,7 @@ const MENU = {
         "it": "Infilzati con verdure arrostite e marinature profumate"
       },
       "isGrill": false,
+      "hidden": true,
       "customMode": "grill",
       "items": [
         {

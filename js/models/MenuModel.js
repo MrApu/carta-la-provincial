@@ -32,6 +32,18 @@
     return (Number.isFinite(fb) && fb >= 0) ? fb.toFixed(2) : '0.00';
   }
 
+  function digestSecret(str) {
+    let h1 = 0x811c9dc5;
+    let h2 = 0xdeadbeef;
+    const s = 'lp26:' + String(str || '');
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+      h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b) >>> 0;
+    }
+    return h1.toString(16).padStart(8, '0') + '-' + h2.toString(16).padStart(8, '0');
+  }
+
   function normalizeTableNum(val) {
     const clean = String(val || '').replace(/[^0-9]/g, '');
     if (!clean) return '';
@@ -81,7 +93,7 @@
       const legacyPin = readStore(global.localStorage, STORAGE_KEYS.ADMIN_PIN_LEGACY, null);
       this.adminAuth = Object.assign({
         user: 'admin',
-        password: (typeof legacyPin === 'string' && legacyPin.length >= 4) ? legacyPin : 'provincial2026'
+        passHash: (typeof legacyPin === 'string' && legacyPin.length >= 4) ? digestSecret(legacyPin) : '426f666e-78f311db'
       }, (savedAuth && typeof savedAuth === 'object') ? savedAuth : {});
 
       this.isAdmin = readStore(global.sessionStorage || global.localStorage, STORAGE_KEYS.ADMIN_SESSION, false) === true;
@@ -463,7 +475,9 @@
       const cleanUser = String(username || '').trim().toLowerCase();
       const cleanPass = String(password || '').trim();
       const expectedUser = String(this.adminAuth.user || 'admin').trim().toLowerCase();
-      const validPass = cleanPass === String(this.adminAuth.password || '');
+      const validPass = this.adminAuth.password
+        ? cleanPass === String(this.adminAuth.password)
+        : digestSecret(cleanPass) === String(this.adminAuth.passHash || '');
       if (cleanUser === expectedUser && validPass) {
         this.isAdmin = true;
         writeStore(global.sessionStorage || global.localStorage, STORAGE_KEYS.ADMIN_SESSION, true);
@@ -481,7 +495,7 @@
       const u = String(newUser || '').trim();
       const p = String(newPassword || '').trim();
       if (u.length < 3 || p.length < 6) return false;
-      this.adminAuth = { user: u, password: p };
+      this.adminAuth = { user: u, passHash: digestSecret(p) };
       return writeStore(global.localStorage, STORAGE_KEYS.ADMIN_AUTH, this.adminAuth);
     }
 

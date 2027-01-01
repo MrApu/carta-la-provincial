@@ -68,11 +68,11 @@
       return `
         <div class="admin-login-box">
           <p style="font-size:.86rem;color:#ccc;line-height:1.5;">
-            Ruta protegida para administración del restaurante. Los comensales no ven este acceso en la carta pública.
+            Acceso exclusivo para administración del restaurante.
           </p>
           <div class="res-field">
             <label for="admin-user-input">Usuario</label>
-            <input type="text" id="admin-user-input" placeholder="admin" autocomplete="username" value="admin"/>
+            <input type="text" id="admin-user-input" placeholder="Ingresa tu usuario" autocomplete="username"/>
           </div>
           <div class="res-field">
             <label for="admin-pass-input">Contraseña</label>
@@ -80,10 +80,6 @@
           </div>
           <div class="admin-login-err" id="admin-login-err"></div>
           <button type="button" class="add-to-cart-btn" style="justify-content:center;padding:.7rem;" data-action="admin-login-submit">🔓 Ingresar</button>
-          <div class="admin-note-banner">
-            🔒 <strong>Prototipo frontend:</strong> acceso demo <code>admin</code> / <code>provincial2026</code> en localStorage.<br/>
-            En producción con <strong>PHP + MySQL</strong> usará tabla <code>usuarios</code> con <code>password_hash()</code> y <code>password_verify()</code>.
-          </div>
         </div>`;
     }
 
