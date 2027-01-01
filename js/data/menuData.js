@@ -785,6 +785,7 @@ const MENU = {
         "it": "Aroma rustico e sapore nobile alla legna"
       },
       "isGrill": true,
+      "hidden": true,
       "customMode": "grill",
       "items": [
         {
@@ -879,6 +880,7 @@ const MENU = {
         "it": "Carne rossa andina millenaria, magra e delicata"
       },
       "isGrill": true,
+      "hidden": true,
       "customMode": "grill",
       "items": [
         {
@@ -1841,15 +1843,15 @@ const MENU = {
             "it": "Bibita Inca Kola"
           },
           "desc": {
-            "es": "Gaseosa dorada peruana bien helada con hielo y rodaja de limón.",
-            "en": "Ice-cold Peruvian golden soda served chilled with ice and fresh lime.",
-            "fr": "Soda péruvien doré bien frais servi avec glaçons et citron vert.",
-            "it": "Storica bibita dorata peruviana ghiacciata servita con ghiaccio e lime."
+            "es": "Gaseosa dorada peruana bien helada con hielo y rodaja de limón. Presentaciones: Personales, Litro, 2 Litros, 2 Litros y medio y 3 Litros.",
+            "en": "Ice-cold Peruvian golden soda served chilled with ice and fresh lime. Sizes: Personal, 1 Liter, 2 Liters, 2.5 Liters & 3 Liters.",
+            "fr": "Soda péruvien doré bien frais servi avec glaçons et citron vert. Formats : Individuel, 1 Litre, 2 Litres, 2,5 Litres et 3 Litres.",
+            "it": "Storica bibita dorata peruviana ghiacciata con ghiaccio e lime. Formati: Personale, 1 Litro, 2 Litri, 2,5 Litri e 3 Litri."
           },
           "price": "0.00",
           "priceTbd": true,
           "badge": "🥤 Gaseosa",
-          "weight": "Por confirmar",
+          "weight": "Personales · Litro · 2L · 2.5L · 3L",
           "hasCooking": false,
           "img": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=800&h=540&fit=crop&auto=format"
         },
@@ -1861,15 +1863,15 @@ const MENU = {
             "it": "Coca-Cola"
           },
           "desc": {
-            "es": "Coca-Cola original o sin azúcar bien helada con hielo y rodaja de limón.",
-            "en": "Ice-cold Coca-Cola (original or zero sugar) served with ice and lime slice.",
-            "fr": "Coca-Cola glacé (original ou zéro) servi avec glaçons et rondelle de citron.",
-            "it": "Coca-Cola ghiacciata (classica o zero) con ghiaccio e fetta di limone."
+            "es": "Coca-Cola original o sin azúcar bien helada con hielo y rodaja de limón. Presentaciones: Personales, Litro, 2 Litros, 2 Litros y medio y 3 Litros.",
+            "en": "Ice-cold Coca-Cola (original or zero sugar) served with ice and lime slice. Sizes: Personal, 1 Liter, 2 Liters, 2.5 Liters & 3 Liters.",
+            "fr": "Coca-Cola glacé (original ou zéro) servi avec glaçons et rondelle de citron. Formats : Individuel, 1 Litre, 2 Litres, 2,5 Litres et 3 Litres.",
+            "it": "Coca-Cola ghiacciata (classica o zero) con ghiaccio e fetta di limone. Formati: Personale, 1 Litro, 2 Litri, 2,5 Litri e 3 Litri."
           },
           "price": "0.00",
           "priceTbd": true,
           "badge": "🥤 Gaseosa",
-          "weight": "Por confirmar",
+          "weight": "Personales · Litro · 2L · 2.5L · 3L",
           "hasCooking": false,
           "img": "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=800&h=540&fit=crop&auto=format"
         },
@@ -1881,15 +1883,15 @@ const MENU = {
             "it": "Fanta Aranciata"
           },
           "desc": {
-            "es": "Gaseosa sabor naranja bien helada, refrescante y burbujeante.",
-            "en": "Chilled sparkling orange Fanta soda served with plenty of ice.",
-            "fr": "Soda Fanta à l’orange bien glacé servi sur glaçons.",
-            "it": "Fanta all’arancia ben ghiacciata e frizzante servita con ghiaccio."
+            "es": "Gaseosa sabor naranja bien helada, refrescante y burbujeante. Presentaciones: Personales, Litro, 2 Litros, 2 Litros y medio y 3 Litros.",
+            "en": "Chilled sparkling orange Fanta soda served with plenty of ice. Sizes: Personal, 1 Liter, 2 Liters, 2.5 Liters & 3 Liters.",
+            "fr": "Soda Fanta à l’orange bien glacé servi sur glaçons. Formats : Individuel, 1 Litre, 2 Litres, 2,5 Litres et 3 Litres.",
+            "it": "Fanta all’arancia ben ghiacciata e frizzante. Formati: Personale, 1 Litro, 2 Litri, 2,5 Litri e 3 Litri."
           },
           "price": "0.00",
           "priceTbd": true,
           "badge": "🥤 Gaseosa",
-          "weight": "Por confirmar",
+          "weight": "Personales · Litro · 2L · 2.5L · 3L",
           "hasCooking": false,
           "img": "https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=800&h=540&fit=crop&auto=format"
         },
@@ -2027,6 +2029,177 @@ const MENU = {
           "img": "https://images.unsplash.com/photo-1556881286-fc6915169721?w=800&h=540&fit=crop&auto=format"
         }
       ]
+    },
+    {
+      "title": {
+        "es": "Infusiones",
+        "en": "Hot Infusions & Teas",
+        "fr": "Infusions & Thés Chauds",
+        "it": "Infusi & Tisane Calde"
+      },
+      "sub": {
+        "es": "Infusiones calientes naturales de hierbas y frutas seleccionadas",
+        "en": "Freshly steeped natural herbal and fruit hot infusions",
+        "fr": "Infusions chaudes d’herbes et de fruits sélectionnés",
+        "it": "Infusi caldi naturali di erbe e frutta selezionate"
+      },
+      "isDrinks": true,
+      "isAlcoholFree": true,
+      "customMode": "none",
+      "items": [
+        {
+          "name": {
+            "es": "Hierba Luisa",
+            "en": "Lemon Verbena Infusion",
+            "fr": "Infusion de Verveine Citronnelle",
+            "it": "Infuso di Erba Luisa"
+          },
+          "desc": {
+            "es": "Infusión caliente natural de hierba luisa aromática, suave y digestiva.",
+            "en": "Soothing aromatic hot lemon verbena herbal infusion.",
+            "fr": "Infusion chaude aromatique et digestive à la verveine citronnelle.",
+            "it": "Infuso caldo aromatico e digestivo all’erba luisa."
+          },
+          "price": "5.00",
+          "badge": "🌿 Herbal",
+          "weight": "Taza",
+          "hasCooking": false,
+          "img": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=800&h=540&fit=crop&auto=format"
+        },
+        {
+          "name": {
+            "es": "Mora",
+            "en": "Blackberry Infusion",
+            "fr": "Infusion aux Mûres",
+            "it": "Infuso alle More"
+          },
+          "desc": {
+            "es": "Infusión frutal caliente de mora silvestre, de notas dulces y aroma intenso.",
+            "en": "Warm wild blackberry fruit infusion with sweet notes and rich aroma.",
+            "fr": "Infusion fruitée chaude à la mûre sauvage, douce et parfumée.",
+            "it": "Infuso caldo fruttato alle more selvatiche dal profumo intenso."
+          },
+          "price": "5.00",
+          "badge": "🫐 Frutal",
+          "weight": "Taza",
+          "hasCooking": false,
+          "img": "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=800&h=540&fit=crop&auto=format"
+        },
+        {
+          "name": {
+            "es": "Té Canela y Clavo",
+            "en": "Cinnamon & Clove Tea",
+            "fr": "Thé Cannelle & Clou de Girofle",
+            "it": "Tè Cannella e Chiodi di Garofano"
+          },
+          "desc": {
+            "es": "Té caliente aromático infusionado con rama de canela y clavo de olor.",
+            "en": "Spiced hot tea steeped with warm cinnamon stick and aromatic clove.",
+            "fr": "Thé chaud parfumé infusé au bâton de cannelle et clou de girofle.",
+            "it": "Tè caldo speziato infuso con stecca di cannella e chiodi di garofano."
+          },
+          "price": "5.00",
+          "badge": "🫖 Especiado",
+          "weight": "Taza",
+          "hasCooking": false,
+          "img": "https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=800&h=540&fit=crop&auto=format"
+        },
+        {
+          "name": {
+            "es": "Naranja",
+            "en": "Warm Orange Infusion",
+            "fr": "Infusion à l’Orange",
+            "it": "Infuso all’Arancia"
+          },
+          "desc": {
+            "es": "Infusión cítrica caliente de naranja, reconfortante y ligeramente dulce.",
+            "en": "Comforting citrus hot orange infusion with gentle natural sweetness.",
+            "fr": "Infusion chaude aux agrumes d’orange, réconfortante et douce.",
+            "it": "Infuso caldo agrumato all’arancia, confortevole e delicato."
+          },
+          "price": "5.00",
+          "badge": "🍊 Cítrica",
+          "weight": "Taza",
+          "hasCooking": false,
+          "img": "https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?w=800&h=540&fit=crop&auto=format"
+        },
+        {
+          "name": {
+            "es": "Maracumango",
+            "en": "Passion Fruit & Mango Infusion",
+            "fr": "Infusion Passion & Mangue",
+            "it": "Infuso Maracuja e Mango"
+          },
+          "desc": {
+            "es": "Infusión tropical caliente con fusión equilibrada de maracuyá y mango.",
+            "en": "Warm tropical blend balancing tangy passion fruit and sweet mango.",
+            "fr": "Infusion tropicale chaude mêlant fruit de la passion et mangue.",
+            "it": "Infuso tropicale caldo con equilibrata fusione di maracuja e mango."
+          },
+          "price": "5.00",
+          "badge": "🥭 Tropical",
+          "weight": "Taza",
+          "hasCooking": false,
+          "img": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=800&h=540&fit=crop&auto=format"
+        },
+        {
+          "name": {
+            "es": "Frutos del Bosque",
+            "en": "Wild Berries Infusion",
+            "fr": "Infusion Fruits des Bois",
+            "it": "Infuso ai Frutti di Bosco"
+          },
+          "desc": {
+            "es": "Infusión aromática de frutos rojos seleccionados con sabor frutal vibrante.",
+            "en": "Vibrant aromatic hot infusion crafted with selected wild red berries.",
+            "fr": "Infusion aromatique chaude aux baies et fruits rouges des bois.",
+            "it": "Infuso caldo aromatico ai frutti di bosco selezionati."
+          },
+          "price": "5.00",
+          "badge": "🍓 Frutos Rojos",
+          "weight": "Taza",
+          "hasCooking": false,
+          "img": "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=800&h=540&fit=crop&auto=format"
+        },
+        {
+          "name": {
+            "es": "Piña",
+            "en": "Golden Pineapple Infusion",
+            "fr": "Infusion à l’Ananas",
+            "it": "Infuso all’Ananas"
+          },
+          "desc": {
+            "es": "Infusión caliente de piña dorada, aromática, ligera y digestiva.",
+            "en": "Light and soothing hot golden pineapple infusion with crisp aroma.",
+            "fr": "Infusion chaude d’ananas doré, légère, parfumée et digestive.",
+            "it": "Infuso caldo all’ananas dorato, leggero e digestivo."
+          },
+          "price": "5.00",
+          "badge": "🍍 Digestiva",
+          "weight": "Taza",
+          "hasCooking": false,
+          "img": "https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=800&h=540&fit=crop&auto=format"
+        },
+        {
+          "name": {
+            "es": "Durazno",
+            "en": "Peach Infusion",
+            "fr": "Infusion à la Pêche",
+            "it": "Infuso alla Pesca"
+          },
+          "desc": {
+            "es": "Infusión frutal caliente de durazno, delicada, dulce y perfumada.",
+            "en": "Delicate and fragrant warm peach fruit infusion.",
+            "fr": "Infusion chaude fruitée à la pêche, douce et délicate.",
+            "it": "Infuso caldo fruttato alla pesca, delicato e profumato."
+          },
+          "price": "5.00",
+          "badge": "🍑 Aromática",
+          "weight": "Taza",
+          "hasCooking": false,
+          "img": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800&h=540&fit=crop&auto=format"
+        }
+      ]
     }
   ]
 };
@@ -2143,6 +2316,9 @@ const UI = {
     sauceBoxTitle: "🥣 SALSAS DISPONIBLES PARA PASTAS",
     priceTbdLabel: "Precio por confirmar",
     priceTbdBtn: "⏳ Por confirmar",
+    proviInformaBtn: "🔥 La Provi Informa · Términos de la Carne ↗",
+    backToCartaBtn: "← Volver a la Carta",
+    proviBackCta: "🥩 Volver a la Carta y elegir mi corte",
     proviInfoKicker: "LA PROVI INFORMA",
     proviInfoTitle: "🔥 Conoce los Términos de la Carne",
     proviInfoSub: "Toca para ver nuestra guía visual de cocción · 5 Términos",
@@ -2230,6 +2406,9 @@ const UI = {
     sauceBoxTitle: "🥣 AVAILABLE PASTA SAUCES",
     priceTbdLabel: "Price to be confirmed",
     priceTbdBtn: "⏳ Price TBD",
+    proviInformaBtn: "🔥 La Provi Informs · Steak Doneness ↗",
+    backToCartaBtn: "← Back to Menu",
+    proviBackCta: "🥩 Back to Menu & Choose Your Cut",
     proviInfoKicker: "LA PROVI INFORMS",
     proviInfoTitle: "🔥 Know Your Steak Doneness",
     proviInfoSub: "Tap to view our visual charcoal grilling guide · 5 Levels",
@@ -2317,6 +2496,9 @@ const UI = {
     sauceBoxTitle: "🥣 SAUCES DISPONIBLES POUR PÂTES",
     priceTbdLabel: "Prix à confirmer",
     priceTbdBtn: "⏳ À confirmer",
+    proviInformaBtn: "🔥 La Provi Informe · Cuissons de la Viande ↗",
+    backToCartaBtn: "← Retour à la Carte",
+    proviBackCta: "🥩 Retour à la Carte & choisir ma coupe",
     proviInfoKicker: "LA PROVI INFORME",
     proviInfoTitle: "🔥 Connaître les Cuissons de la Viande",
     proviInfoSub: "Touchez pour voir notre guide visuel de cuisson · 5 Niveaux",
@@ -2404,6 +2586,9 @@ const UI = {
     sauceBoxTitle: "🥣 SUGHI DISPONIBILI PER LA PASTA",
     priceTbdLabel: "Prezzo da confermare",
     priceTbdBtn: "⏳ In arrivo",
+    proviInformaBtn: "🔥 La Provi Informa · Punti di Cottura ↗",
+    backToCartaBtn: "← Torna al Menu",
+    proviBackCta: "🥩 Torna al Menu e scegli il taglio",
     proviInfoKicker: "LA PROVI INFORMA",
     proviInfoTitle: "🔥 Conosci i Punti di Cottura",
     proviInfoSub: "Tocca per vedere la guida visiva alla brace · 5 Cotture",
@@ -3038,6 +3223,7 @@ function getSectionPairing(secIdx) {
   if (secIdx >= 2 && secIdx <= 5) return { wine:{es:'Malbec argentino',en:'Argentine Malbec',fr:'Malbec argentin',it:'Malbec argentino'}, side:{es:'Papas rústicas o ensalada',en:'Rustic potatoes or salad',fr:'Pommes rustiques ou salade',it:'Patate rustiche o insalata'} };
   if (secIdx === 6 || secIdx === 7) return { wine:{es:'Limonada de arándanos',en:'Blueberry lemonade',fr:'Limonade myrtille',it:'Limonata ai mirtilli'}, side:{es:'Ensalada fresca',en:'Fresh salad',fr:'Salade fraîche',it:'Insalata fresca'} };
   if (secIdx >= 8 && secIdx <= 11) return { wine:{es:'Cerveza Quilmes / Fernet',en:'Quilmes Beer / Fernet',fr:'Bière Quilmes / Fernet',it:'Birra Quilmes / Fernet'}, side:{es:'Papas fritas crocantes',en:'Crispy fries',fr:'Frites croustillantes',it:'Patatine croccanti'} };
+  if (secIdx === 15) return { wine:{es:'Taza caliente al instante',en:'Freshly steeped hot cup',fr:'Infusion chaude minute',it:'Tazza calda al momento'}, side:{es:'Empanada de cebolla y queso',en:'Onion & cheese empanada',fr:'Empanada oignon & fromage',it:'Empanada cipolla e formaggio'} };
   return null;
 }
 
@@ -3129,7 +3315,8 @@ function getDishMetaDetails(secIdx, item, lang) {
     { es:'Blend 140g a la parrilla en pan artesanal de papa + papas fritas', en:'140g grilled beef blend in potato bun + crispy fries', fr:'Steak grillé 140g, pain pomme de terre + frites', it:'Blend 140g alla griglia in pane di patate + patatine' },
     { es:'Pasta fresca hecha en casa con ingredientes seleccionados y salsa a elección', en:'House-made fresh pasta with your choice of artisan sauce', fr:'Pâtes fraîches maison avec sauce artisanale au choix', it:'Pasta fresca fatta in casa con sugo artigianale a scelta' },
     { es:'Tragos clásicos, cervezas y vinos servidos bien fríos', en:'Classic cocktails, cold beers and wines served chilled', fr:'Cocktails classiques, bières et vins servis frais', it:'Cocktail tradizionali, birre e vini serviti freschi' },
-    { es:'Bebidas refrescantes, jugos naturales de fruta fresca y gaseosas', en:'Refreshing sodas and 1-liter fresh natural fruit pitchers', fr:'Sodas frais et pichets de jus de fruits naturels 1L', it:'Bibite fresche e caraffe di succhi di frutta naturali da 1 litro' }
+    { es:'Bebidas refrescantes, jugos naturales de fruta fresca y gaseosas', en:'Refreshing sodas and 1-liter fresh natural fruit pitchers', fr:'Sodas frais et pichets de jus de fruits naturels 1L', it:'Bibite fresche e caraffe di succhi di frutta naturali da 1 litro' },
+    { es:'Infusiones calientes naturales de hierbas y frutas seleccionadas', en:'Freshly steeped herbal and fruit hot infusions', fr:'Infusions chaudes naturelles aux herbes et fruits', it:'Infusi caldi naturali di erbe e frutta selezionate' }
   ];
 
   const ingTxt = (item.desc && item.desc[lang]) ? item.desc[lang] : (ingDefaults[secIdx] || ingDefaults[0])[lang];
@@ -3162,7 +3349,7 @@ const AVAILABLE_LANGS = [
   }
 ];
 
-const SECTION_ICONS = ['🥟','👑','🥩','🐷','🐑','🦙','🍗','🐟','🍢','🔥','🇦🇷','🍔','🍝','🍺','🥤'];
+const SECTION_ICONS = ['🥟','👑','🥩','🐷','🐑','🦙','🍗','🐟','🍢','🔥','🇦🇷','🍔','🍝','🍺','🥤','🫖'];
 const GRILL_SECTIONS = new Set([2, 3, 4, 5, 9]);
 const CUSTOMIZABLE_SECTIONS = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
 

@@ -56,6 +56,15 @@
       setTxt('footer-call-btn', u.footerCall);
       setTxt('footer-wa-btn', u.footerWA);
       setTxt('upsell-title', u.upsellTitle);
+      setTxt('provi-informa-nav-btn', u.proviInformaBtn);
+
+      const proviBtn = document.getElementById('provi-informa-nav-btn');
+      if (proviBtn) {
+        const qp = [];
+        if (model.detectedTable) qp.push(`mesa=${encodeURIComponent(model.detectedTable)}`);
+        if (model.currentLang && model.currentLang !== 'es') qp.push(`lang=${encodeURIComponent(model.currentLang)}`);
+        proviBtn.href = 'la-provi-informa.html' + (qp.length ? `?${qp.join('&')}` : '');
+      }
 
       const tblPill = document.getElementById('table-indicator-pill');
       if (tblPill) {
@@ -355,17 +364,6 @@
       if (!app) return;
       app.innerHTML = '';
       const isFiltering = model.activeFilter !== 'all' || model.searchQuery.length > 0;
-
-      // 0. Separate Section "La Provi Informa" — 5 Términos de Cocción
-      if (!isFiltering || model.activeFilter === 'grill') {
-        const secWrap = document.createElement('div');
-        secWrap.innerHTML = this.buildProviInformaSection(model);
-        if (secWrap.firstElementChild) {
-          app.appendChild(secWrap.firstElementChild);
-        } else {
-          app.innerHTML += this.buildProviInformaSection(model);
-        }
-      }
 
       // 1. Recommended House Picks Spotlight (commercial upsell)
       if (!isFiltering) {

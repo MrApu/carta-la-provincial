@@ -81,7 +81,7 @@
       const v = this.menuView;
       const isOpen = !!openState;
       m.toggleAllSections(isOpen);
-      ['provi-informa-section', 'recommended-section', 'favs-section'].forEach(id => {
+      ['recommended-section', 'favs-section'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle('open', isOpen);
       });

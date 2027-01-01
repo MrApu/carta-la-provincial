@@ -90,6 +90,9 @@
       const locInfo = this.parseLocationContext();
       this.detectedTable = locInfo.table;
       this.openAdminOnBoot = locInfo.openAdmin;
+      if (locInfo.lang && this.data.UI[locInfo.lang]) {
+        this.currentLang = locInfo.lang;
+      }
 
       this.orderMeta = {
         mode: 'mesa',
@@ -120,10 +123,12 @@
 
       const lowerHash = hash.toLowerCase();
       const openAdmin = params.get('admin') === '1' || lowerHash === '#admin' || lowerHash === '#gestion';
+      const langParam = (params.get('lang') || '').toLowerCase();
 
       return {
         table: normalizeTableNum(tableRaw),
-        openAdmin
+        openAdmin,
+        lang: langParam
       };
     }
 
