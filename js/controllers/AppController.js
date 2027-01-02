@@ -351,6 +351,7 @@
           const item = m.getEffectiveDishByKey(dishKey);
           if (!item || item.status !== 'available' || item.priceTbd) return;
           const sel = v.getCardSelection(m, target.closest('.card'), dishKey);
+          if (sel.priceTbd || !Number.isFinite(sel.price) || sel.price <= 0) return;
 
           if (m.isSectionCustomizable(item.secIdx)) {
             v.openCustomizeModal(m, dishKey, sel);
@@ -485,15 +486,29 @@
         case 'modal-size': {
           target.parentElement.querySelectorAll('.size-opt').forEach(o => o.classList.remove('selected'));
           target.classList.add('selected');
+          const p = parseFloat(target.dataset.price);
+          const isTbd = target.dataset.tbd === '1' || !Number.isFinite(p) || p <= 0;
           if (m.detailSelection) {
             m.detailSelection.sizeLabel = target.dataset.label;
-            m.detailSelection.price = parseFloat(target.dataset.price);
+            m.detailSelection.price = p;
             m.detailSelection.weight = target.dataset.weight;
+            m.detailSelection.priceTbd = isTbd;
           }
+          const u = m.getUi();
           const wp = document.getElementById('modal-weight-pill');
           const pp = document.getElementById('modal-price-pill');
-          if (wp) wp.textContent = `⚖️ ${m.getUi().modalWeight}: ${target.dataset.weight}`;
-          if (pp) pp.textContent = `💰 S/ ${Number(target.dataset.price).toFixed(2)}`;
+          const addBtn = document.getElementById('modal-add-btn');
+          if (wp) wp.textContent = `⚖️ ${u.modalWeight}: ${target.dataset.weight}`;
+          if (pp) pp.textContent = isTbd ? `💰 ${u.priceTbdLabel || 'Precio por confirmar'}` : `💰 S/ ${Number(p).toFixed(2)}`;
+          if (addBtn && m.detailSelection) {
+            const effItem = m.getEffectiveDishByKey(m.detailSelection.dishKey);
+            const isSoldOut = effItem && effItem.status === 'soldout';
+            if (!isSoldOut) {
+              addBtn.disabled = isTbd;
+              addBtn.classList.toggle('price-tbd-disabled', isTbd);
+              addBtn.textContent = isTbd ? (u.priceTbdBtn || '⏳ Por confirmar') : u.addBtn;
+            }
+          }
           break;
         }
         case 'modal-cook': {
@@ -533,7 +548,8 @@
           const key = target.dataset.key;
           const item = m.getEffectiveDishByKey(key);
           if (!item || item.status !== 'available' || item.priceTbd) return;
-          const ds = m.detailSelection || { dishKey: key, secIdx: item.secIdx, price: parseFloat(item.price), sizeLabel: '', weight: '', cookId: '', sauceId: '' };
+          const ds = m.detailSelection || { dishKey: key, secIdx: item.secIdx, price: parseFloat(item.price), sizeLabel: '', weight: '', cookId: '', sauceId: '', priceTbd: false };
+          if (ds.priceTbd || !Number.isFinite(ds.price) || ds.price <= 0) return;
           if (m.isSectionCustomizable(item.secIdx)) {
             v.closeModal('detail-modal');
             v.openCustomizeModal(m, key, ds);

@@ -160,7 +160,7 @@
         <div class="admin-form-grid">
           ${d.sizes.map((s, idx) => `
             <div class="res-field">
-              <label>Precio ${esc(s.label)} (S/)</label>
+              <label>Precio ${esc(s.label)} (S/) ${s.priceTbd ? '<span style="color:#fbbf24;">(Vacío / Por confirmar)</span>' : ''}</label>
               <input type="number" step="0.50" min="0" class="admin-input" data-draft-size="${idx}" value="${esc(s.price)}"/>
             </div>`).join('')}
         </div>` : `

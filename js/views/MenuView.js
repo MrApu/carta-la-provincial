@@ -196,9 +196,9 @@
       if (!item.hasSizes || !Array.isArray(item.sizes)) return '';
       const u = model.getUi();
       const opts = item.sizes.map((s, i) => `
-        <div class="size-opt${i === 0 ? ' selected' : ''}" data-size-label="${esc(s.label)}" data-price="${esc(s.price)}" data-weight="${esc(s.weight)}">
+        <div class="size-opt${i === 0 ? ' selected' : ''}" data-size-label="${esc(s.label)}" data-price="${esc(s.price)}" data-weight="${esc(s.weight)}" data-tbd="${s.priceTbd ? '1' : '0'}">
           <span class="s-weight">${esc(s.label)}</span>
-          <span class="s-price">${esc(s.priceDisplay)}</span>
+          <span class="s-price">${s.priceTbd ? '&nbsp;' : esc(s.priceDisplay)}</span>
         </div>`).join('');
       return `<div class="size-selector"><p class="size-label">${u.sizeLabel}</p><div class="size-opts">${opts}</div></div>`;
     }
@@ -721,6 +721,7 @@
       let price = parseFloat(item.price);
       let sizeLabel = '';
       let weight = item.weight || '';
+      let priceTbd = !!item.priceTbd;
 
       if (cardEl && item.hasSizes && Array.isArray(item.sizes)) {
         const selSize = cardEl.querySelector('.size-opt.selected');
@@ -728,11 +729,13 @@
           price = parseFloat(selSize.dataset.price);
           sizeLabel = selSize.dataset.sizeLabel || '';
           weight = selSize.dataset.weight || weight;
+          priceTbd = selSize.dataset.tbd === '1' || !Number.isFinite(price) || price <= 0;
         }
       } else if (item.hasSizes && item.sizes && item.sizes[0]) {
         price = parseFloat(item.sizes[0].price);
         sizeLabel = item.sizes[0].label;
         weight = item.sizes[0].weight;
+        priceTbd = !!item.sizes[0].priceTbd || !Number.isFinite(price) || price <= 0;
       }
 
       let cookId = '';
@@ -746,7 +749,7 @@
         const selSauce = cardEl ? cardEl.querySelector('.sauce-opt.selected') : null;
         sauceId = selSauce ? selSauce.dataset.sauceId : model.data.PASTA_SAUCES[0].id;
       }
-      return { price, sizeLabel, weight, cookId, sauceId };
+      return { price, sizeLabel, weight, cookId, sauceId, priceTbd };
     }
 
     openCustomizeModal(model, dishKey, initialSel) {
@@ -907,7 +910,7 @@
       const sauceTxt = model.getSauceLabel(sel.sauceId);
       const isFav = model.favorites.includes(dishKey);
       const isSoldOut = item.status === 'soldout';
-      const isTbd = !!item.priceTbd;
+      const isTbd = !!item.priceTbd || !!sel.priceTbd;
       const defCook = model.data.DEFAULT_COOK_ID || 'medio';
 
       const sizeHTML = item.hasSizes && Array.isArray(item.sizes) ? `
@@ -916,9 +919,9 @@
           <div class="size-opts">
             ${item.sizes.map(s => `
               <div class="size-opt ${(sel.sizeLabel ? s.label === sel.sizeLabel : s === item.sizes[0]) ? 'selected' : ''}"
-                   data-action="modal-size" data-label="${esc(s.label)}" data-price="${esc(s.price)}" data-weight="${esc(s.weight)}">
+                   data-action="modal-size" data-label="${esc(s.label)}" data-price="${esc(s.price)}" data-weight="${esc(s.weight)}" data-tbd="${s.priceTbd ? '1' : '0'}">
                 <span class="s-weight">${esc(s.label)}</span>
-                <span class="s-price">${esc(s.priceDisplay)}</span>
+                <span class="s-price">${s.priceTbd ? '&nbsp;' : esc(s.priceDisplay)}</span>
               </div>`).join('')}
           </div>
         </div>` : '';
@@ -985,14 +988,14 @@
           </div>` : ''}
         <div class="photo-modal-actions">
           <button type="button" class="top-pill-btn" data-action="detail-to-cart">${u.viewCartBtn}</button>
-          ${isTbd
-            ? `<button type="button" class="add-to-cart-btn price-tbd-disabled" disabled>${esc(u.priceTbdBtn || '⏳ Por confirmar')}</button>`
-            : isSoldOut
-              ? `<button type="button" class="add-to-cart-btn soldout-disabled" disabled>${u.soldOutBtn}</button>`
+          ${isSoldOut
+            ? `<button type="button" class="add-to-cart-btn soldout-disabled" disabled>${u.soldOutBtn}</button>`
+            : isTbd
+              ? `<button type="button" class="add-to-cart-btn price-tbd-disabled" id="modal-add-btn" data-action="modal-add-cart" data-key="${esc(dishKey)}" disabled>${esc(u.priceTbdBtn || '⏳ Por confirmar')}</button>`
               : `<button type="button" class="add-to-cart-btn" id="modal-add-btn" data-action="modal-add-cart" data-key="${esc(dishKey)}">${u.addBtn}</button>`}
         </div>`;
 
-      model.detailSelection = { dishKey, secIdx: item.secIdx, price: sel.price, sizeLabel: sel.sizeLabel, weight: sel.weight, cookId: sel.cookId, sauceId: sel.sauceId };
+      model.detailSelection = { dishKey, secIdx: item.secIdx, price: sel.price, sizeLabel: sel.sizeLabel, weight: sel.weight, cookId: sel.cookId, sauceId: sel.sauceId, priceTbd: isTbd };
       document.getElementById('detail-modal').classList.add('open');
     }
 
@@ -1137,6 +1140,9 @@
       if (!opts.length) return;
       const priceEl = card.querySelector('.card-price');
       const weightEl = card.querySelector('.photo-weight');
+      const actionSlot = card.querySelector('.card-action-slot');
+      const itemKey = card.dataset.key;
+      const item = itemKey ? model.getEffectiveDishByKey(itemKey) : null;
       const u = model.getUi();
 
       opts.forEach(opt => {
@@ -1144,8 +1150,20 @@
           e.stopPropagation();
           opts.forEach(o => o.classList.remove('selected'));
           opt.classList.add('selected');
-          if (priceEl) priceEl.innerHTML = `S/ ${esc(opt.dataset.price)} <span>${u.soles}</span>`;
+          const p = parseFloat(opt.dataset.price);
+          const isTbd = opt.dataset.tbd === '1' || !Number.isFinite(p) || p <= 0;
+          card.classList.toggle('is-price-tbd', isTbd);
+          if (priceEl) {
+            priceEl.classList.toggle('card-price-tbd', isTbd);
+            priceEl.innerHTML = isTbd
+              ? esc(u.priceTbdLabel || 'Precio por confirmar')
+              : `S/ ${esc(opt.dataset.price)} <span>${u.soles}</span>`;
+          }
           if (weightEl) weightEl.textContent = opt.dataset.weight;
+          if (actionSlot && item) {
+            const qty = model.getDishCartQty(itemKey);
+            actionSlot.innerHTML = this.buildCardFooterActionHTML(model, Object.assign({}, item, { priceTbd: isTbd }), qty);
+          }
         });
       });
     }

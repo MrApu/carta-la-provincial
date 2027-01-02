@@ -339,8 +339,14 @@
           if (Array.isArray(ov.sizesPrices) && ov.sizesPrices[sIdx] !== undefined && ov.sizesPrices[sIdx] !== '') {
             const p = safeMoney(ov.sizesPrices[sIdx], s.price);
             cloned.price = p;
-            cloned.priceDisplay = `S/ ${p}`;
-            if (sIdx === 0 && ov.price === undefined) item.price = p;
+            cloned.priceTbd = Number(p) <= 0 ? !!s.priceTbd : false;
+            cloned.priceDisplay = cloned.priceTbd ? '' : `S/ ${p}`;
+            if (sIdx === 0 && ov.price === undefined) {
+              item.price = p;
+              item.priceTbd = !!cloned.priceTbd;
+            }
+          } else {
+            cloned.priceTbd = !!cloned.priceTbd && Number(cloned.price) <= 0;
           }
           return cloned;
         });
@@ -588,6 +594,7 @@
         const eff = this.getEffectiveDishByKey(resolvedKey);
         if (!eff || eff.status !== 'available' || eff.priceTbd) return false;
       }
+      if (!Number.isFinite(Number(price)) || Number(price) <= 0) return false;
       const normExtras = Array.isArray(extraIds) ? extraIds.slice().sort() : [];
       const extrasSig = normExtras.join(',');
 

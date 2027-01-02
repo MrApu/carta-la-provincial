@@ -1766,16 +1766,42 @@ const MENU = {
             "it": "Birra Pilsen Callao"
           },
           "desc": {
-            "es": "Cerveza rubia peruana tradicional bien helada. Precio sujeto a confirmación en mesa.",
-            "en": "Classic Peruvian golden lager served ice-cold. Price confirmed at table.",
-            "fr": "Bière blonde péruvienne traditionnelle bien fraîche. Prix à confirmer.",
-            "it": "Classica birra chiara peruviana servita ghiacciata. Prezzo da confermare."
+            "es": "Cerveza rubia peruana tradicional bien helada. Disponible en 630 ml (unidad, media caja x6, caja x12) y 305 ml (unidad).",
+            "en": "Classic Peruvian golden lager served ice-cold. Available in 630ml (single, 6-pack, 12-pack box) & 305ml (single).",
+            "fr": "Bière blonde péruvienne traditionnelle bien fraîche (305 ml, 630 ml unité, pack x6 ou caisse x12).",
+            "it": "Classica birra chiara peruviana ghiacciata (305 ml, 630 ml singola, mezza cassa x6 o cassa x12)."
           },
-          "price": "0.00",
-          "priceTbd": true,
+          "price": "12.00",
           "badge": "🍺 Clásica",
-          "weight": "Por confirmar",
+          "weight": "630 ml (Unidad)",
           "hasCooking": false,
+          "hasSizes": true,
+          "sizes": [
+            {
+              "label": "630 ml (Unidad)",
+              "price": "12.00",
+              "priceDisplay": "S/ 12.00",
+              "weight": "630 ml · Unidad"
+            },
+            {
+              "label": "630 ml (Media caja x6)",
+              "price": "70.00",
+              "priceDisplay": "S/ 70.00",
+              "weight": "630 ml · Media caja x6"
+            },
+            {
+              "label": "630 ml (Caja x12)",
+              "price": "120.00",
+              "priceDisplay": "S/ 120.00",
+              "weight": "630 ml · Caja x12"
+            },
+            {
+              "label": "305 ml (Unidad)",
+              "price": "7.00",
+              "priceDisplay": "S/ 7.00",
+              "weight": "305 ml · Unidad"
+            }
+          ],
           "img": "https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=800&h=540&fit=crop&auto=format"
         },
         {
@@ -1786,16 +1812,30 @@ const MENU = {
             "it": "Birra Cusqueña Premium"
           },
           "desc": {
-            "es": "Cerveza artesanal peruana 100% malta de cebada (Dorada, Trigo o Negra) bien fría.",
-            "en": "100% pure malt Peruvian premium beer (Golden, Wheat or Dark) served ice-cold.",
-            "fr": "Bière péruvienne pur malt (Dorée, Blanche ou Brune) servie bien fraîche.",
-            "it": "Birra peruviana puro malto (Dorata, Frumento o Scura) servita ghiacciata."
+            "es": "Cerveza peruana 100% malta de cebada en variedades Trigo o Dorada (310 ml) bien fría.",
+            "en": "100% pure malt Peruvian premium beer in Wheat (Trigo) or Golden (Dorada) 310ml bottles served ice-cold.",
+            "fr": "Bière péruvienne pur malt en variétés Blé (Trigo) ou Dorée (Dorada) 310 ml servie bien fraîche.",
+            "it": "Birra peruviana puro malto nelle varietà Trigo o Dorada (310 ml) servita ghiacciata."
           },
-          "price": "0.00",
-          "priceTbd": true,
+          "price": "8.00",
           "badge": "🍺 Peruana",
-          "weight": "Por confirmar",
+          "weight": "310 ml (Trigo o Dorada)",
           "hasCooking": false,
+          "hasSizes": true,
+          "sizes": [
+            {
+              "label": "Trigo 310 ml",
+              "price": "8.00",
+              "priceDisplay": "S/ 8.00",
+              "weight": "310 ml · Trigo"
+            },
+            {
+              "label": "Dorada 310 ml",
+              "price": "8.00",
+              "priceDisplay": "S/ 8.00",
+              "weight": "310 ml · Dorada"
+            }
+          ],
           "img": "https://images.unsplash.com/photo-1566633806327-68e152aaf26d?w=800&h=540&fit=crop&auto=format"
         },
         {
@@ -1844,16 +1884,50 @@ const MENU = {
             "it": "Bibita Inca Kola"
           },
           "desc": {
-            "es": "Gaseosa dorada peruana bien helada con hielo y rodaja de limón. Presentaciones: Personales, Litro, 2 Litros, 2 Litros y medio y 3 Litros.",
-            "en": "Ice-cold Peruvian golden soda served chilled with ice and fresh lime. Sizes: Personal, 1 Liter, 2 Liters, 2.5 Liters & 3 Liters.",
-            "fr": "Soda péruvien doré bien frais servi avec glaçons et citron vert. Formats : Individuel, 1 Litre, 2 Litres, 2,5 Litres et 3 Litres.",
-            "it": "Storica bibita dorata peruviana ghiacciata con ghiaccio e lime. Formati: Personale, 1 Litro, 2 Litri, 2,5 Litri e 3 Litri."
+            "es": "Gaseosa dorada peruana bien helada con hielo y rodaja de limón. Presentaciones: Personal 296 ml, 600 ml, 1 Litro, 1 Litro y medio y 2 Litros.",
+            "en": "Ice-cold Peruvian golden soda served chilled with ice and fresh lime. Sizes: Personal 296ml, 600ml, 1 Liter, 1.5 Liters & 2 Liters.",
+            "fr": "Soda péruvien doré bien frais servi avec glaçons et citron vert. Formats : 296 ml, 600 ml, 1 L, 1,5 L et 2 L.",
+            "it": "Storica bibita dorata peruviana ghiacciata con ghiaccio e lime. Formati: 296 ml, 600 ml, 1 L, 1,5 L e 2 L."
           },
-          "price": "0.00",
-          "priceTbd": true,
+          "price": "4.00",
           "badge": "🥤 Gaseosa",
-          "weight": "Personales · Litro · 2L · 2.5L · 3L",
+          "weight": "Personal 296 ml",
           "hasCooking": false,
+          "hasSizes": true,
+          "sizes": [
+            {
+              "label": "Personal 296 ml",
+              "price": "4.00",
+              "priceDisplay": "S/ 4.00",
+              "weight": "296 ml"
+            },
+            {
+              "label": "600 ml",
+              "price": "6.00",
+              "priceDisplay": "S/ 6.00",
+              "weight": "600 ml"
+            },
+            {
+              "label": "1 Litro",
+              "price": "9.00",
+              "priceDisplay": "S/ 9.00",
+              "weight": "1 Litro"
+            },
+            {
+              "label": "1 Litro y medio",
+              "price": "0.00",
+              "priceDisplay": "",
+              "weight": "1.5 Litros",
+              "priceTbd": true
+            },
+            {
+              "label": "2 Litros",
+              "price": "0.00",
+              "priceDisplay": "",
+              "weight": "2 Litros",
+              "priceTbd": true
+            }
+          ],
           "img": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=800&h=540&fit=crop&auto=format"
         },
         {
@@ -1864,16 +1938,50 @@ const MENU = {
             "it": "Coca-Cola"
           },
           "desc": {
-            "es": "Coca-Cola original o sin azúcar bien helada con hielo y rodaja de limón. Presentaciones: Personales, Litro, 2 Litros, 2 Litros y medio y 3 Litros.",
-            "en": "Ice-cold Coca-Cola (original or zero sugar) served with ice and lime slice. Sizes: Personal, 1 Liter, 2 Liters, 2.5 Liters & 3 Liters.",
-            "fr": "Coca-Cola glacé (original ou zéro) servi avec glaçons et rondelle de citron. Formats : Individuel, 1 Litre, 2 Litres, 2,5 Litres et 3 Litres.",
-            "it": "Coca-Cola ghiacciata (classica o zero) con ghiaccio e fetta di limone. Formati: Personale, 1 Litro, 2 Litri, 2,5 Litri e 3 Litri."
+            "es": "Coca-Cola original o sin azúcar bien helada con hielo y rodaja de limón. Presentaciones: Personal 296 ml, 600 ml, 1 Litro, 1 Litro y medio y 2 Litros.",
+            "en": "Ice-cold Coca-Cola (original or zero sugar) served with ice and lime slice. Sizes: Personal 296ml, 600ml, 1 Liter, 1.5 Liters & 2 Liters.",
+            "fr": "Coca-Cola glacé (original ou zéro) servi avec glaçons et rondelle de citron. Formats : 296 ml, 600 ml, 1 L, 1,5 L et 2 L.",
+            "it": "Coca-Cola ghiacciata (classica o zero) con ghiaccio e limone. Formati: 296 ml, 600 ml, 1 L, 1,5 L e 2 L."
           },
-          "price": "0.00",
-          "priceTbd": true,
+          "price": "4.00",
           "badge": "🥤 Gaseosa",
-          "weight": "Personales · Litro · 2L · 2.5L · 3L",
+          "weight": "Personal 296 ml",
           "hasCooking": false,
+          "hasSizes": true,
+          "sizes": [
+            {
+              "label": "Personal 296 ml",
+              "price": "4.00",
+              "priceDisplay": "S/ 4.00",
+              "weight": "296 ml"
+            },
+            {
+              "label": "600 ml",
+              "price": "6.00",
+              "priceDisplay": "S/ 6.00",
+              "weight": "600 ml"
+            },
+            {
+              "label": "1 Litro",
+              "price": "9.00",
+              "priceDisplay": "S/ 9.00",
+              "weight": "1 Litro"
+            },
+            {
+              "label": "1 Litro y medio",
+              "price": "0.00",
+              "priceDisplay": "",
+              "weight": "1.5 Litros",
+              "priceTbd": true
+            },
+            {
+              "label": "2 Litros",
+              "price": "0.00",
+              "priceDisplay": "",
+              "weight": "2 Litros",
+              "priceTbd": true
+            }
+          ],
           "img": "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=800&h=540&fit=crop&auto=format"
         },
         {
