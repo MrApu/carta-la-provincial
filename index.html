@@ -7,7 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Cinzel:wght@700;900&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="css/styles.css"/>
 </head>
-<body>
+<body data-cart-mode="menu">
 
 <header class="hero-header">
   <div class="hero-inner">
@@ -112,19 +112,12 @@
   </div>
   <div class="cart-items" id="cart-items-container"></div>
   <div class="cart-footer">
-    <div class="cart-order-opts" id="cart-order-opts" style="display:none;">
-      <div class="cart-table-detected-banner" id="cart-table-detected-banner" style="display:none;"></div>
-      <div class="cart-mode-pills" id="cart-mode-pills"></div>
-      <input type="text" class="cart-opt-input" id="cart-ref-input" placeholder="N° de mesa o tu nombre"/>
-      <input type="text" class="cart-opt-input" id="cart-note-input" placeholder="Notas (ej. sin cebolla, chimichurri aparte)"/>
-    </div>
+    <div class="cart-table-detected-banner" id="cart-table-detected-banner" style="display:none;"></div>
+    <div class="cart-inhouse-note" id="cart-inhouse-note" style="display:none;"></div>
     <div class="cart-total">
       <span class="cart-total-label" id="cart-total-label">Total</span>
       <span class="cart-total-price" id="cart-total-price">S/ 0.00</span>
     </div>
-    <div class="cart-min-warn" id="cart-min-warn"></div>
-    <div class="cart-wa-preview" id="cart-wa-preview" style="display:none;"></div>
-    <button type="button" class="cart-wa-btn" id="cart-send-wa-btn" style="display:none;">💬 Enviar pedido por WhatsApp</button>
     <button type="button" class="cart-clear-btn" id="cart-clear-btn" style="display:none;">🗑️ Vaciar pedido</button>
   </div>
 </aside>

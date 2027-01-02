@@ -98,8 +98,9 @@
 
       this.isAdmin = readStore(global.sessionStorage || global.localStorage, STORAGE_KEYS.ADMIN_SESSION, false) === true;
 
-      // URL state: ?mesa=08, #admin / #gestion
+      // URL & Page Cart Mode state: ?mesa=08, #admin / #gestion, body[data-cart-mode]
       const locInfo = this.parseLocationContext();
+      this.cartMode = this.detectPageCartMode();
       this.detectedTable = locInfo.table;
       this.openAdminOnBoot = locInfo.openAdmin;
       if (locInfo.lang && this.data.UI[locInfo.lang]) {
@@ -107,8 +108,8 @@
       }
 
       this.orderMeta = {
-        mode: 'mesa',
-        ref: this.detectedTable ? `Mesa ${this.detectedTable}` : '',
+        mode: this.cartMode === 'delivery' ? 'llevar' : 'mesa',
+        ref: (this.cartMode !== 'delivery' && this.detectedTable) ? `Mesa ${this.detectedTable}` : '',
         note: ''
       };
 
@@ -144,8 +145,20 @@
       };
     }
 
+    detectPageCartMode() {
+      const doc = global.document;
+      const bodyMode = doc && doc.body && doc.body.dataset ? doc.body.dataset.cartMode : '';
+      if (bodyMode === 'delivery' || bodyMode === 'menu') return bodyMode;
+      const path = (global.location && global.location.pathname) || '';
+      return /deliveryprovincial/i.test(path) ? 'delivery' : 'menu';
+    }
+
     setDetectedTable(tableVal) {
       this.detectedTable = normalizeTableNum(tableVal);
+      if (this.cartMode === 'delivery') {
+        this.orderMeta.mode = 'llevar';
+        return;
+      }
       if (this.detectedTable) {
         this.orderMeta.mode = 'mesa';
         this.orderMeta.ref = `Mesa ${this.detectedTable}`;
@@ -702,6 +715,13 @@
       return item ? (item.name[this.currentLang] || item.name.es) : 'Plato';
     }
 
+    getCartItemEsName(c) {
+      if (c.customName) return c.customName.es || '';
+      const key = c.dishKey || (c.secIdx !== null && c.itemIdx !== null ? `${c.secIdx}-${c.itemIdx}` : null);
+      const item = key ? this.getEffectiveDishByKey(key) : null;
+      return (item && item.name && item.name.es) ? item.name.es : '';
+    }
+
     getCookLabel(cookId) {
       if (!cookId) return '';
       const lvl = this.data.COOKING_LEVELS.find(c => c.id === cookId);
@@ -754,7 +774,7 @@
       if (this.detectedTable && this.orderMeta.mode === 'mesa') {
         metaLines.push(`• 🪑 ${u.waTableLabel}: ${this.detectedTable}`);
       }
-      metaLines.push(`• ${u.waModeLabel}: ${u.orderModes[this.orderMeta.mode] || u.orderModes.mesa}`);
+      metaLines.push(`• ${u.waModeLabel}: ${u.orderModes[this.orderMeta.mode] || u.orderModes.llevar || u.orderModes.mesa}`);
       if (this.orderMeta.ref.trim() && !(this.detectedTable && this.orderMeta.mode === 'mesa' && this.orderMeta.ref.trim() === `Mesa ${this.detectedTable}`)) {
         metaLines.push(`• ${u.waRefLabel}: ${this.orderMeta.ref.trim()}`);
       }

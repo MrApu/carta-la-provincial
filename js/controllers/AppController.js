@@ -803,6 +803,7 @@
 
       const sendWa = document.getElementById('cart-send-wa-btn');
       if (sendWa) sendWa.addEventListener('click', () => {
+        if (m.cartMode !== 'delivery') return;
         const totals = m.getCartTotals();
         if (!totals.canSend) return;
         const msg = m.buildWhatsAppOrderMessage();

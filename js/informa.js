@@ -23,7 +23,8 @@
     const qp = [];
     if (mesa) qp.push(`mesa=${encodeURIComponent(mesa)}`);
     if (currentLang && currentLang !== 'es') qp.push(`lang=${encodeURIComponent(currentLang)}`);
-    return 'index.html' + (qp.length ? `?${qp.join('&')}` : '');
+    const basePage = params.get('from') === 'delivery' ? 'deliveryprovincial.html' : 'index.html';
+    return basePage + (qp.length ? `?${qp.join('&')}` : '');
   }
 
   function renderLangDropdown() {
@@ -71,6 +72,7 @@
       const sideCls = idx % 2 === 0 ? 'provi-side-left' : 'provi-side-right';
       const rowNum = idx + 1;
       const title = (lvl.name[currentLang] || lvl.name.es).replace('\n', ' ');
+      const esTitle = (lvl.name.es || '').replace('\n', ' ');
       const desc = termDescs[lvl.id] || (data.COOK_HINTS[lvl.id] && (data.COOK_HINTS[lvl.id][currentLang] || data.COOK_HINTS[lvl.id].es)) || '';
       return `
         <button type="button" class="provi-callout ${sideCls} provi-row-${rowNum} ${active ? 'active' : ''}" data-term="${lvl.id}">
@@ -80,6 +82,7 @@
               <strong class="provi-callout-title">${esc(title)}</strong>
               <span class="provi-callout-temp">${esc(lvl.temp || '')}</span>
             </span>
+            ${(currentLang !== 'es' && esTitle) ? `<span class="provi-es-sub">${esc(esTitle)}</span>` : ''}
             <span class="provi-callout-desc">${esc(desc)}</span>
             <span class="provi-term-flames">${[1, 2, 3, 4, 5].map(n => `<span class="flame${n <= lvl.heat ? ' on' : ''}">🔥</span>`).join('')}</span>
           </span>

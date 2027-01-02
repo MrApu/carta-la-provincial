@@ -137,7 +137,7 @@ const MENU = {
           "name": {
             "es": "Empanada de Matambre",
             "en": "Hand-Cut Matambre Empanada",
-            "fr": "Empanada de Matambre",
+            "fr": "Empanada au Matambre",
             "it": "Empanada di Matambre"
           },
           "desc": {
@@ -157,7 +157,7 @@ const MENU = {
             "es": "Provoleta Argentina",
             "en": "Argentine Provoleta",
             "fr": "Provoleta Argentine",
-            "it": "Provoleta Argentina"
+            "it": "Provoleta alla Brace"
           },
           "desc": {
             "es": "Cocción a la parrilla y queso provoleta con orégano y ají molido.",
@@ -454,7 +454,7 @@ const MENU = {
           "name": {
             "es": "T-Bone",
             "en": "T-Bone Steak",
-            "fr": "T-Bone",
+            "fr": "Côte T-Bone",
             "it": "Fiorentina T-Bone"
           },
           "desc": {
@@ -530,7 +530,7 @@ const MENU = {
           "name": {
             "es": "Tomahawk",
             "en": "Tomahawk Steak",
-            "fr": "Tomahawk",
+            "fr": "Côte de Bœuf Tomahawk",
             "it": "Bistecca Tomahawk"
           },
           "desc": {
@@ -1324,7 +1324,7 @@ const MENU = {
             "es": "Anticucho Mix",
             "en": "Mixed Anticuchos Combo",
             "fr": "Duo Mixte d'Anticuchos",
-            "it": "Anticucho Mix"
+            "it": "Anticucho Misto"
           },
           "desc": {
             "es": "2 carnes a elección (corazón, res o pollo) a las brasas, ají rocoto, choclo con queso y papas.",
@@ -1398,8 +1398,8 @@ const MENU = {
           "name": {
             "es": "Milanesa Fugazzeta",
             "en": "Fugazzeta Onion & Cheese Milanesa",
-            "fr": "Milanesa Fugazzeta",
-            "it": "Milanesa Fugazzeta"
+            "fr": "Milanaise Oignons & Fromage",
+            "it": "Cotoletta alla Fugazzeta"
           },
           "desc": {
             "es": "Carne apanada, queso, cebolla caramelizada, papas fritas y ensalada.",
@@ -1418,7 +1418,7 @@ const MENU = {
             "es": "Milanesa Americana",
             "en": "American BBQ & Bacon Milanesa",
             "fr": "Milanesa Américaine",
-            "it": "Milanesa Americana"
+            "it": "Cotoletta Americana"
           },
           "desc": {
             "es": "Carne apanada, queso cheddar, tocino crocante, cebolla china, papas fritas y ensalada.",
@@ -1512,7 +1512,7 @@ const MENU = {
             "es": "Burger Hawaiana",
             "en": "Hawaiian BBQ Burger",
             "fr": "Burger Hawaïen",
-            "it": "Burger Hawaiana"
+            "it": "Hamburger Hawaiano"
           },
           "desc": {
             "es": "Blend 140g a la parrilla, jamón inglés, piña glaseada a las brasas, salsa BBQ, pan de papa y papas fritas.",
@@ -1531,7 +1531,7 @@ const MENU = {
             "es": "Burger Americana",
             "en": "American Bacon & Pickles Burger",
             "fr": "Burger Américain Bacon & Pickles",
-            "it": "Burger Americana"
+            "it": "Hamburger Americano"
           },
           "desc": {
             "es": "Blend 140g, queso edam, tocino ahumado crocante, cebolla caramelizada, pepinillos, BBQ y papas fritas.",
@@ -1549,8 +1549,8 @@ const MENU = {
           "name": {
             "es": "Burger La Puneña",
             "en": "La Puneña Highland Burger",
-            "fr": "Burger La Puneña",
-            "it": "Burger La Puneña"
+            "fr": "Burger La Puneña Maison",
+            "it": "Hamburger La Puneña"
           },
           "desc": {
             "es": "Blend 140g, huevo frito, queso cheddar, jamón inglés, lechuga, tomate, salsa golf y papas fritas.",
@@ -1568,8 +1568,8 @@ const MENU = {
           "name": {
             "es": "Burger La Argenta",
             "en": "La Argenta Gaucho Burger",
-            "fr": "Burger La Argenta",
-            "it": "Burger La Argenta"
+            "fr": "Burger La Argenta au Chorizo",
+            "it": "Hamburger La Argenta"
           },
           "desc": {
             "es": "Blend 140g, chorizo criollo a la brasa, queso edam, huevo frito, lechuga, chimichurri y papas fritas.",
@@ -2369,6 +2369,7 @@ const UI = {
     cartTotal: "Total",
     cartSend: "💬 Pedir por WhatsApp",
     cartClear: "🗑️ Vaciar pedido",
+    cartInHouseHint: "🍽️ Carta principal de mesa. Muestra esta selección a tu mozo al ordenar.",
     viewCartBtn: "🛒 Ver pedido",
     favSectionTitle: "❤️ Mis favoritos",
     favSectionSub: "Lo que te gustó (guardado en este dispositivo)",
@@ -2459,6 +2460,7 @@ const UI = {
     cartTotal: "Total",
     cartSend: "💬 Order via WhatsApp",
     cartClear: "🗑️ Clear order",
+    cartInHouseHint: "🍽️ Main dine-in menu. Show this selection to your server when ordering.",
     viewCartBtn: "🛒 View order",
     favSectionTitle: "❤️ My favorites",
     favSectionSub: "Dishes you liked (saved on this device)",
@@ -2549,6 +2551,7 @@ const UI = {
     cartTotal: "Total",
     cartSend: "💬 Commander via WhatsApp",
     cartClear: "🗑️ Vider la commande",
+    cartInHouseHint: "🍽️ Carte principale sur place. Montrez cette sélection à votre serveur.",
     viewCartBtn: "🛒 Voir la commande",
     favSectionTitle: "❤️ Mes favoris",
     favSectionSub: "Vos coups de cœur (enregistrés sur cet appareil)",
@@ -2639,6 +2642,7 @@ const UI = {
     cartTotal: "Totale",
     cartSend: "💬 Ordina su WhatsApp",
     cartClear: "🗑️ Svuota ordine",
+    cartInHouseHint: "🍽️ Menu principale al tavolo. Mostra questa selezione al tuo cameriere.",
     viewCartBtn: "🛒 Vedi ordine",
     favSectionTitle: "❤️ I miei preferiti",
     favSectionSub: "I piatti che ti sono piaciuti (salvati qui)",

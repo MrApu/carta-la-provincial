@@ -61,6 +61,7 @@
       const proviBtn = document.getElementById('provi-informa-nav-btn');
       if (proviBtn) {
         const qp = [];
+        if (model.cartMode === 'delivery') qp.push('from=delivery');
         if (model.detectedTable) qp.push(`mesa=${encodeURIComponent(model.detectedTable)}`);
         if (model.currentLang && model.currentLang !== 'es') qp.push(`lang=${encodeURIComponent(model.currentLang)}`);
         proviBtn.href = 'la-provi-informa.html' + (qp.length ? `?${qp.join('&')}` : '');
@@ -83,7 +84,7 @@
       const searchInput = document.getElementById('menu-search-input');
       if (searchInput) searchInput.placeholder = u.searchPlaceholder;
       const refInput = document.getElementById('cart-ref-input');
-      if (refInput) refInput.placeholder = u.refPlaceholders[model.orderMeta.mode] || u.refPlaceholders.mesa;
+      if (refInput) refInput.placeholder = u.refPlaceholders[model.orderMeta.mode] || u.refPlaceholders.llevar || u.refPlaceholders.mesa;
       const noteInput = document.getElementById('cart-note-input');
       if (noteInput) noteInput.placeholder = u.notePlaceholder;
     }
@@ -131,6 +132,7 @@
         const rowNum = idx + 1;
         const title = (lvl.name[lang] || lvl.name.es).replace('\n', ' ');
         const desc = termDescs[lvl.id] || (model.data.COOK_HINTS[lvl.id] && (model.data.COOK_HINTS[lvl.id][lang] || model.data.COOK_HINTS[lvl.id].es)) || '';
+        const esTitle = (lvl.name.es || '').replace('\n', ' ');
         return `
           <button type="button" class="provi-callout ${sideCls} provi-row-${rowNum} ${active ? 'active' : ''}" data-action="select-provi-term" data-term="${lvl.id}">
             <span class="provi-callout-line" aria-hidden="true"><span class="provi-callout-dot" style="background:${esc(lvl.dotColor || '#e81919')}"></span></span>
@@ -139,6 +141,7 @@
                 <strong class="provi-callout-title">${esc(title)}</strong>
                 <span class="provi-callout-temp">${esc(lvl.temp || '')}</span>
               </span>
+              ${(lang !== 'es' && esTitle) ? `<span class="provi-es-sub">${esc(esTitle)}</span>` : ''}
               <span class="provi-callout-desc">${esc(desc)}</span>
               <span class="provi-term-flames">${[1, 2, 3, 4, 5].map(n => `<span class="flame${n <= lvl.heat ? ' on' : ''}">🔥</span>`).join('')}</span>
             </span>
@@ -227,6 +230,7 @@
             ${model.data.PASTA_SAUCES.map(s => `
               <div class="pasta-sauce-card">
                 <div class="pasta-sauce-name">${s.icon} ${esc(s.name[lang] || s.name.es)}</div>
+                ${(lang !== 'es' && s.name && s.name.es) ? `<div class="sauce-es-sub">${esc(s.name.es)}</div>` : ''}
                 <div class="pasta-sauce-desc">${esc(s.desc[lang] || s.desc.es)}</div>
               </div>`).join('')}
           </div>
@@ -307,6 +311,7 @@
           ${this.buildCommercialBadgesHTML(model, item)}
           <div class="card-body">
             <div class="card-name">${esc(iName)}</div>
+            ${(lang !== 'es' && item.name && item.name.es) ? `<div class="card-es-sub">${esc(item.name.es)}</div>` : ''}
             <div class="card-desc">${esc(iDesc)}</div>
             <div class="card-footer">
               ${isTbd
@@ -378,6 +383,7 @@
                 <span class="acc-icon">⭐</span>
                 <div class="acc-title-group">
                   <h2>${u.recommendedTitle}</h2>
+                  ${lang !== 'es' ? `<div class="acc-es-sub">${esc(model.data.UI.es.recommendedTitle)}</div>` : ''}
                   <div class="acc-sub">${u.recommendedSub}</div>
                 </div>
               </div>
@@ -412,6 +418,7 @@
                 <span class="acc-icon">❤️</span>
                 <div class="acc-title-group">
                   <h2>${u.favSectionTitle}</h2>
+                  ${lang !== 'es' ? `<div class="acc-es-sub">${esc(model.data.UI.es.favSectionTitle)}</div>` : ''}
                   <div class="acc-sub">${u.favSectionSub}</div>
                 </div>
               </div>
@@ -461,6 +468,7 @@
               <span class="acc-icon">${icon}</span>
               <div class="acc-title-group">
                 <h2>${esc(secTitle)}${secHidden ? ' <span class="sec-hidden-pill">Oculta</span>' : ''}</h2>
+                ${(lang !== 'es' && sec.title && sec.title.es) ? `<div class="acc-es-sub">${esc(sec.title.es)}</div>` : ''}
                 <div class="acc-sub">${esc(secSub)}</div>
               </div>
             </div>
@@ -528,12 +536,15 @@
 
     renderCart(model) {
       const u = model.getUi();
+      const lang = model.currentLang;
+      const isDeliveryPage = model.cartMode === 'delivery';
       const floatBtn = document.getElementById('float-cart-btn');
       const floatBadge = document.getElementById('float-cart-badge');
       const container = document.getElementById('cart-items-container');
       const totalEl = document.getElementById('cart-total-price');
       const optsBox = document.getElementById('cart-order-opts');
       const tableBanner = document.getElementById('cart-table-detected-banner');
+      const inHouseNote = document.getElementById('cart-inhouse-note');
       const modePills = document.getElementById('cart-mode-pills');
       const refInput = document.getElementById('cart-ref-input');
       const noteInput = document.getElementById('cart-note-input');
@@ -551,15 +562,17 @@
       }
       if (floatBtn) floatBtn.classList.toggle('has-items', totals.totalCount > 0);
 
-      if (!container || !totalEl || !sendBtn) return;
+      if (!container || !totalEl) return;
 
       if (model.cart.length === 0) {
         container.innerHTML = `<div class="cart-empty">${u.cartEmpty}</div>`;
         totalEl.textContent = 'S/ 0.00';
         if (optsBox) optsBox.style.display = 'none';
+        if (tableBanner) tableBanner.style.display = 'none';
+        if (inHouseNote) inHouseNote.style.display = 'none';
         if (minWarnEl) minWarnEl.style.display = 'none';
         if (previewEl) { previewEl.style.display = 'none'; previewEl.textContent = ''; }
-        sendBtn.style.display = 'none';
+        if (sendBtn) sendBtn.style.display = 'none';
         if (clearBtn) clearBtn.style.display = 'none';
         return;
       }
@@ -567,6 +580,7 @@
       container.innerHTML = model.cart.map((c, idx) => {
         const isAvailable = model.isCartEntryAvailable(c);
         const name = model.getCartItemName(c);
+        const esName = model.getCartItemEsName(c);
         const cookTxt = model.getCookLabel(c.cookId);
         const sauceTxt = model.getSauceLabel(c.sauceId);
         const sideTxt = model.getSideLabel(c.sideId);
@@ -582,8 +596,9 @@
 
         return `
           <div class="cart-item ${!isAvailable ? 'is-unavail' : ''}">
-            ${!isAvailable ? `<div class="cart-item-unavail-badge">⚠️ ${esc(u.soldOutBadge)} — retíralo para enviar</div>` : ''}
+            ${!isAvailable ? `<div class="cart-item-unavail-badge">⚠️ ${esc(u.soldOutBadge)}</div>` : ''}
             <div class="cart-item-name">${esc(name)}</div>
+            ${(lang !== 'es' && esName) ? `<div class="cart-es-sub">${esc(esName)}</div>` : ''}
             ${details ? `<div class="cart-item-detail">${esc(details)}</div>` : ''}
             <div class="cart-item-row">
               <div class="cart-item-price">S/ ${lineTotal.toFixed(2)}</div>
@@ -597,30 +612,48 @@
           </div>`;
       }).join('');
 
-      if (optsBox) optsBox.style.display = 'flex';
-      if (tableBanner) {
-        if (model.detectedTable && model.orderMeta.mode === 'mesa') {
-          tableBanner.innerHTML = `<span>🪑 ${u.waTableLabel} ${esc(model.detectedTable)} · Auto-asignada por QR</span>`;
-          tableBanner.style.display = 'flex';
-        } else {
-          tableBanner.style.display = 'none';
+      totalEl.textContent = `S/ ${totals.subtotal.toFixed(2)}`;
+      if (clearBtn) clearBtn.style.display = 'block';
+
+      if (!isDeliveryPage) {
+        if (optsBox) optsBox.style.display = 'none';
+        if (tableBanner) {
+          if (model.detectedTable) {
+            tableBanner.innerHTML = `<span>🪑 ${u.waTableLabel} ${esc(model.detectedTable)} · Auto-asignada por QR</span>`;
+            tableBanner.style.display = 'flex';
+          } else {
+            tableBanner.style.display = 'none';
+          }
         }
+        if (inHouseNote) {
+          inHouseNote.textContent = u.cartInHouseHint || '';
+          inHouseNote.style.display = u.cartInHouseHint ? 'block' : 'none';
+        }
+        if (minWarnEl) minWarnEl.style.display = 'none';
+        if (previewEl) { previewEl.style.display = 'none'; previewEl.textContent = ''; }
+        if (sendBtn) sendBtn.style.display = 'none';
+        return;
       }
+
+      if (inHouseNote) inHouseNote.style.display = 'none';
+      if (optsBox) optsBox.style.display = 'flex';
+      if (!['llevar', 'delivery'].includes(model.orderMeta.mode)) {
+        model.orderMeta.mode = 'llevar';
+      }
+      if (tableBanner) tableBanner.style.display = 'none';
       if (modePills) {
-        modePills.innerHTML = ['mesa', 'llevar', 'delivery'].map(m => `
+        modePills.innerHTML = ['llevar', 'delivery'].map(m => `
           <button type="button" class="cart-mode-pill ${model.orderMeta.mode === m ? 'active' : ''}" data-action="order-mode" data-mode="${m}">${u.orderModes[m]}</button>
         `).join('');
       }
       if (refInput) {
-        refInput.placeholder = u.refPlaceholders[model.orderMeta.mode] || u.refPlaceholders.mesa;
+        refInput.placeholder = u.refPlaceholders[model.orderMeta.mode] || u.refPlaceholders.llevar;
         if (refInput.value !== model.orderMeta.ref) refInput.value = model.orderMeta.ref;
       }
       if (noteInput) {
         noteInput.placeholder = u.notePlaceholder;
         if (noteInput.value !== model.orderMeta.note) noteInput.value = model.orderMeta.note;
       }
-
-      totalEl.textContent = `S/ ${totals.subtotal.toFixed(2)}`;
 
       if (minWarnEl) {
         if (totals.hasUnavailable) {
@@ -638,9 +671,10 @@
         previewEl.textContent = model.buildWhatsAppOrderMessage();
         previewEl.style.display = 'block';
       }
-      sendBtn.style.display = 'flex';
-      sendBtn.disabled = !totals.canSend;
-      if (clearBtn) clearBtn.style.display = 'block';
+      if (sendBtn) {
+        sendBtn.style.display = 'flex';
+        sendBtn.disabled = !totals.canSend;
+      }
     }
 
     refreshCartPreview(model) {
@@ -855,6 +889,7 @@
           <img src="${esc(item.img)}" alt="${esc(name)}"/>
           <div>
             <div class="custom-dish-title">${esc(name)}</div>
+            ${(lang !== 'es' && item.name && item.name.es) ? `<div class="card-es-sub">${esc(item.name.es)}</div>` : ''}
             <div class="custom-dish-base" id="custom-dish-meta">${esc(weight)} · S/ ${basePrice.toFixed(2)}</div>
           </div>
         </div>
@@ -963,6 +998,7 @@
           ${isSoldOut ? `<div class="card-soldout-tag">${u.soldOutBadge}</div>` : ''}
         </div>
         <h3 class="photo-modal-name">${esc(name)}</h3>
+        ${(lang !== 'es' && item.name && item.name.es) ? `<div class="modal-es-sub">${esc(item.name.es)}</div>` : ''}
         <p class="photo-modal-desc">${esc(desc)}</p>
         <div class="photo-modal-meta">
           ${sel.weight ? `<span id="modal-weight-pill">⚖️ ${u.modalWeight}: ${esc(sel.weight)}</span>` : ''}
@@ -1016,6 +1052,7 @@
             <img src="${esc(item.img)}" alt="${esc(name)}"/>
             <div class="promo-card-info">
               <div class="promo-card-title">${esc(name)}</div>
+              ${(lang !== 'es' && item.name && item.name.es) ? `<div class="card-es-sub">${esc(item.name.es)}</div>` : ''}
               <div class="promo-card-sub">${esc(tag)}${item.weight ? ' · ' + esc(item.weight) : ''}</div>
               <div class="promo-card-price">S/ ${esc(item.price)}</div>
             </div>

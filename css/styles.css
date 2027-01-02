@@ -1085,6 +1085,43 @@
     .pasta-sauce-name { font-size:.82rem; font-weight:700; color:#fff; margin-bottom:.2rem; }
     .pasta-sauce-desc { font-size:.75rem; color:#aaa; line-height:1.4; }
 
+    /* ═══ SUBTÍTULO EN ESPAÑOL (IDIOMAS EXTRANJEROS) ═══ */
+    .card-es-sub {
+      font-family:'Lato',sans-serif; font-size:.73rem; font-weight:400; font-style:italic;
+      color:rgba(255,255,255,0.40); letter-spacing:.2px; line-height:1.25;
+      margin:-.24rem 0 .42rem; text-transform:none; text-shadow:none;
+    }
+    .accordion-section.chef-specials .card-es-sub { color:rgba(255,255,255,0.40); text-shadow:none; }
+    .acc-es-sub {
+      font-family:'Lato',sans-serif; font-size:.74rem; font-weight:400; font-style:italic;
+      color:rgba(255,255,255,0.40); letter-spacing:.25px; line-height:1.2;
+      margin:2px 0 3px; text-transform:none; text-shadow:none;
+    }
+    .accordion-section.chef-specials .acc-es-sub { color:rgba(255,255,255,0.40); text-shadow:none; }
+    .modal-es-sub {
+      font-family:'Lato',sans-serif; font-size:.82rem; font-weight:400; font-style:italic;
+      color:rgba(255,255,255,0.40); letter-spacing:.2px; line-height:1.25;
+      margin:-.28rem 0 .5rem; text-transform:none;
+    }
+    .cart-es-sub {
+      font-family:'Lato',sans-serif; font-size:.7rem; font-weight:400; font-style:italic;
+      color:rgba(255,255,255,0.38); letter-spacing:.15px; line-height:1.2;
+      margin:-.1rem 0 .22rem;
+    }
+    .sauce-es-sub {
+      font-family:'Lato',sans-serif; font-size:.69rem; font-weight:400; font-style:italic;
+      color:rgba(255,255,255,0.38); margin:.06rem 0 .18rem;
+    }
+    .provi-es-sub {
+      display:block; font-family:'Lato',sans-serif; font-size:.66rem; font-weight:400; font-style:italic;
+      color:rgba(255,255,255,0.40); text-transform:none; letter-spacing:.2px; line-height:1.2;
+    }
+    .cart-inhouse-note {
+      background:#141414; border:1px solid #292929; border-radius:10px;
+      padding:.6rem .8rem; margin-bottom:.8rem;
+      font-size:.78rem; color:#bdbdbd; line-height:1.45;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .ember, .float-cart.has-items, .accordion-section.grill-fire.open .accordion-header::before {
         animation:none !important;
